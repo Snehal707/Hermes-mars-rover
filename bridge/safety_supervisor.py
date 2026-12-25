@@ -50,6 +50,54 @@ class SafetySample:
     lower_min_m: float | None = None
     lower_at: float | None = None
     lower_stamp: tuple[int, int] | None = None
+    obscured_columns: int | None = None
+    navcam_at: float | None = None
+    navcam_stamp: tuple[int, int] | None = None
+    low_scan_innovation: bool = False
+
+
+# Fixed simulator optics and lighting. This is a veto, never a range estimate.
+IMAGE_COLUMNS = 96
+MAX_FLAT_RUN = 12
+
+
+def parse_navcam(raw: str) -> tuple[int, tuple[int, int]] | None:
+    """Measure unusually wide, full-height low-contrast areas in the RGB view.
+
+    In the level Mars test scene clear columns span sky and terrain. A close
+    opaque surface can erase that transition. A blank frame also inhibits motion.
+    """
+    try:
+        data = json.loads(raw)
+        if (data["width"], data["height"], data["step"], data["pixelFormatType"]) != (
+                1280, 960, 3840, "RGB_INT8"):
+            return None
+        header = data["header"]
+        frames = [x["value"] for x in header["data"] if x["key"] == "frame_id"]
+        if frames != [["perseverance::base_link::navcam_left"]]:
+            return None
+        stamp = header["stamp"]
+        sec, ns = stamp.get("sec", "0"), stamp.get("nsec", 0)
+        if not isinstance(sec, str) or not re.fullmatch(r"[0-9]{1,19}", sec):
+            return None
+        if type(ns) is not int or not 0 <= ns < 1_000_000_000 or not (int(sec) or ns):
+            return None
+        pixels = base64.b64decode(data["data"], validate=True)
+        if len(pixels) != 3840 * 960:
+            return None
+        run = longest = 0
+        for col in range(IMAGE_COLUMNS):
+            x = int((col + 0.5) * 1280 / IMAGE_COLUMNS)
+            # Average 5 horizontal pixels at each of 16 heights to suppress noise.
+            levels = []
+            for y in range(7, 960, 63):
+                offset = 3840 * y + (x - 2) * 3
+                levels.append(sum(pixels[offset:offset + 15]) / 15)
+            run = run + 1 if max(levels) - min(levels) < 24 else 0
+            longest = max(longest, run)
+        return longest, (int(sec), ns)
+    except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
+        return None
 
 
 def parse_depth(raw: str) -> tuple[float, tuple[int, int]] | None:
@@ -119,18 +167,32 @@ class ScanHistory:
 
     def __init__(self):
         self._recent = deque(maxlen=16)
+        self._previous = None
+        self.low_innovation = False
 
     def accept(self, raw: str, count: int) -> bool:
+        self.low_innovation = False
         tokens = re.findall(r"(?m)^ranges:\s*([^\s]+)$", raw)
         if len(tokens) != count:
             return False
         try:
-            payload = struct.pack(f"<{count}d", *map(float, tokens))
+            values = tuple(map(float, tokens))
+            payload = struct.pack(f"<{count}d", *values)
         except (ValueError, OverflowError, struct.error):
             return False
         fingerprint = hashlib.sha256(payload).digest()
         if fingerprint in self._recent:
             return False
+        # Both simulated scanners specify independent 20 mm Gaussian noise.
+        # Count near-identical finite ray pairs without counting empty sky.
+        if self._previous is not None:
+            comparable = close = 0
+            for a, b in zip(values, self._previous):
+                if math.isfinite(a) and math.isfinite(b):
+                    comparable += 1
+                    close += abs(a - b) < 0.005
+            self.low_innovation = comparable >= 128 and close >= comparable * 0.90
+        self._previous = values
         self._recent.append(fingerprint)
         return True
 
@@ -314,6 +376,7 @@ class SafetySupervisor:
 
     def _sensor_health(self, sample: SafetySample, now: float) -> dict:
         return {
+            "navcam": self._fresh(sample.obscured_columns, sample.navcam_at, now),
             "lower": self._fresh(sample.lower_min_m, sample.lower_at, now),
             "depth": self._fresh(sample.depth_min_m, sample.depth_at, now),
             "imu": self._fresh(sample.imu_tilt_rad, sample.imu_at, now),
@@ -338,6 +401,10 @@ class SafetySupervisor:
             return "depth_inside_clearance"
         if sample.lower_min_m < MIN_CLEARANCE_M:
             return "lower_inside_clearance"
+        if sample.obscured_columns >= MAX_FLAT_RUN:
+            return "navcam_view_obscured"
+        if sample.low_scan_innovation:
+            return "scans_nearly_repeated"
         return None
 
     def _evidence(self, sample: SafetySample) -> dict:
@@ -345,6 +412,10 @@ class SafetySupervisor:
             return value if value is not None and math.isfinite(value) else None
         return {
             "sensor_health": self._sensor_health(sample, self._clock()),
+            "obscured_columns": sample.obscured_columns,
+            "navcam_stamp": sample.navcam_stamp,
+            "navcam_received_at": finite(sample.navcam_at),
+            "low_scan_innovation": sample.low_scan_innovation,
             "lower_min_m": finite(sample.lower_min_m),
             "lower_received_at": finite(sample.lower_at),
             "lower_stamp": sample.lower_stamp,

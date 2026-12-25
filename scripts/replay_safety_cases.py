@@ -25,7 +25,8 @@ def scenario(name: str) -> dict:
         now[0] += seconds
 
     def sample():
-        data = SafetySample(0.01, now[0], 5.0, now[0], 0.0, 0.0, now[0], 4.0, now[0], lower_min_m=3.0, lower_at=now[0])
+        data = SafetySample(0.01, now[0], 5.0, now[0], 0.0, 0.0, now[0], 4.0, now[0], lower_min_m=3.0, lower_at=now[0],
+                            obscured_columns=0, navcam_at=now[0])
         if name == "occupied_path" or (name == "operator_unacknowledged" and phase[0] == 0):
             return replace(data, lidar_min_m=0.4)
         if name == "critical_tilt":

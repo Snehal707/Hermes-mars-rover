@@ -33,7 +33,8 @@ def hypothetical(ranges):
     t = [100.0]
 
     def sample():
-        return SafetySample(0, t[0], minimum, t[0], 0, 0, t[0], 4, t[0], lower_min_m=3.0, lower_at=t[0])
+        return SafetySample(0, t[0], minimum, t[0], 0, 0, t[0], 4, t[0], lower_min_m=3.0, lower_at=t[0],
+                            obscured_columns=0, navcam_at=t[0])
 
     def sleep(dt):
         t[0] += dt

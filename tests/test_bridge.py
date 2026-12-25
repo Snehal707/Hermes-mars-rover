@@ -33,7 +33,8 @@ class FakeClock:
 
 
 def healthy_sample(now):
-    return SafetySample(0.01, now, 5.0, now, 0.0, 0.0, now, 4.0, now, lower_min_m=3.0, lower_at=now)
+    return SafetySample(0.01, now, 5.0, now, 0.0, 0.0, now, 4.0, now, lower_min_m=3.0, lower_at=now,
+                            obscured_columns=0, navcam_at=now)
 
 
 @pytest.fixture
@@ -109,7 +110,8 @@ async def test_drive_out_of_range_clamped(client):
 @pytest.mark.asyncio
 async def test_both_bridge_routes_deny_before_commit(client, monkeypatch):
     clock = FakeClock()
-    supervisor = SafetySupervisor(sensor_bridge._publish_twist, lambda: SafetySample(0.0, clock(), 0.4, clock(), 0.0, 0.0, clock(), 4.0, clock(), lower_min_m=3.0, lower_at=clock()),
+    supervisor = SafetySupervisor(sensor_bridge._publish_twist, lambda: SafetySample(0.0, clock(), 0.4, clock(), 0.0, 0.0, clock(), 4.0, clock(), lower_min_m=3.0, lower_at=clock(),
+                            obscured_columns=0, navcam_at=clock()),
                                   clock=clock, sleep=clock.sleep, environment="mock")
     monkeypatch.setattr(sensor_bridge, "_supervisor", supervisor)
     for route in ("/drive", "/safety/move"):

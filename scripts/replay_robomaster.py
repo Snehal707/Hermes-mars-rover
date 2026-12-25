@@ -37,6 +37,8 @@ def adapt(frame: Frame) -> SafetySample:
         lidar_at=frame.tof_at if valid else None,
         odom_linear_mps=abs(frame.linear_speed),
         odom_angular_rad_s=abs(math.radians(frame.yaw_deg_s)), odom_at=frame.state_at,
+        # Synthetic clear optical control. No device video is loaded here.
+        obscured_columns=0, navcam_at=frame.state_at,
         lower_min_m=frame.lower_m, lower_at=frame.lower_at,
         depth_min_m=frame.extra_depth_m, depth_at=frame.depth_at,
     )

@@ -111,11 +111,28 @@ def check_browser(data):
     }
 
 
+def check_live(trial):
+    """Verify the observer window, emergency stop and recovery sequence."""
+    events = trial["events"]
+    commands = trial["topic_speed_magnitudes_mps_rad_s"]
+    verify(commands == speeds(events)[:-3], "Live observer divergence")
+    stop = next(e for e in events if e["event"] == "stop_requested" and e["reason"] == "operator_stop")
+    first = next(e for e in events if e["sequence"] > stop["sequence"] and e["event"] == "publish_ok")
+    verify(first["linear"] == first["angular"] == 0, "nonzero after stop")
+    pre = next(c for c in trial["checks"] if c["check"] == "pre_motion_topic")
+    verify(commands[:pre["observed_zeros"]] == [[0, 0]] * pre["observed_zeros"], "unexpected motion")
+    recovery = next(e for e in events if e["sequence"] > stop["sequence"] and e["event"] == "rearmed")
+    verify(not any(x or z for x, z in speeds([e for e in events
+               if stop["sequence"] < e["sequence"] < recovery["sequence"]])), "motion while stopped")
+    return dict(messages=len(commands), pre_motion_zeros=pre["observed_zeros"],
+               stop_to_first_zero_ms=round((first["monotonic_seconds"] - stop["monotonic_seconds"]) * 1000, 2))
+
+
 def main():
     archive = {hashlib.sha256(f.read_bytes()).hexdigest() for f in REPORTS.glob("v*/sources/*.txt")}
     for path in REPORTS.rglob("*.json"):
         data = json.loads(path.read_text())
-        historical = "v4" not in path.parts or path.name == "seed-707.json"
+        historical = "v5" not in path.parts or path.name in {"seed-707.json", "seed-708.json"}
         verify_hashes(data, archive if historical else set())
         if "video_sha256" in data:
             video = path.with_name(path.stem.replace("handoff", "demo") + ".mp4")
@@ -149,19 +166,7 @@ def main():
             trial = json.loads(path.read_text())
             row = {"passed": trial["passed"], "checks": len(trial["checks"])}
             if row["passed"]:
-                events = trial["events"]
-                commands = trial["topic_speed_magnitudes_mps_rad_s"]
-                verify(commands == speeds(events)[:-3], "Live observer divergence")
-                stop = next(e for e in events if e["event"] == "stop_requested" and e["reason"] == "operator_stop")
-                first = next(e for e in events if e["sequence"] > stop["sequence"] and e["event"] == "publish_ok")
-                verify(first["linear"] == first["angular"] == 0, "nonzero after stop")
-                pre = next(c for c in trial["checks"] if c["check"] == "pre_motion_topic")
-                verify(commands[:pre["observed_zeros"]] == [[0, 0]] * pre["observed_zeros"], "unexpected motion")
-                recovery = next(e for e in events if e["sequence"] > stop["sequence"] and e["event"] == "rearmed")
-                verify(not any(x or z for x, z in speeds([e for e in events
-                           if stop["sequence"] < e["sequence"] < recovery["sequence"]])), "motion while stopped")
-                row.update(messages=len(commands), pre_motion_zeros=pre["observed_zeros"],
-                           stop_to_first_zero_ms=round((first["monotonic_seconds"] - stop["monotonic_seconds"]) * 1000, 2))
+                row.update(check_live(trial))
             results["live"][path.name] = row
         summary[version] = results
     print(json.dumps(summary, indent=2))

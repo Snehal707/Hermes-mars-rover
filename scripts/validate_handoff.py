@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 import secrets
 import socket
-import struct
+import io
 import subprocess
 import sys
 import tempfile
@@ -62,8 +62,11 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
         raw = original(topic, timeout)
         if raw:
             latest[topic] = raw
-            if topic == b.LIDAR_TOPIC and fault.is_set():
-                return transplant(raw, clear_lidar)
+            if fault.is_set():
+                if topic in (b.LIDAR_TOPIC, b.LOWER_TOPIC):
+                    return transplant(raw, frozen[topic])
+                if topic == b.DEPTH_TOPIC:
+                    return transplant(raw, frozen[topic], True)
         return raw
 
     def state():
@@ -108,7 +111,7 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     browser = pw.chromium.launch()
     stack.callback(browser.close)
     out["chromium"] = browser.version
-    size = {"width": 1280, "height": 900}
+    size = {"width": 1536, "height": 864}
     options = dict(record_video_dir=str(tmp), record_video_size=size) if record else {}
     context = browser.new_context(viewport=size, **options)
     # Keep the browser within the disposable loopback stack.
@@ -119,33 +122,34 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     page.set_default_timeout(16000)
     page.goto(UI)
     page.get_by_text("Motion ready", exact=True).wait_for()
-    # Only add a documentary caption strip. The actual dashboard is untouched below it.
-    page.evaluate("""() => {
-      document.body.style.paddingTop='95px';
-      const el=document.createElement('aside');
-      el.style.cssText='position:fixed;top:0;left:0;width:100%;height:95px;background:#10282c;color:white;padding:14px 24px;z-index:100';
-      el.innerHTML='<canvas width="32" height="24" style="float:right;width:88px;height:66px;image-rendering:pixelated"></canvas><div style="color:#86efcf;font:16px monospace">GAZEBO  /  AUTOMATED OPERATOR                     DEPTH FRAME  ·  ORANGE = NEAR</div><b style="font:23px sans-serif;line-height:44px"></b>';
-      document.body.append(el); window.strip=el;
-    }""")
+    # Documentary overlays in the test browser. All controls and requests are live.
+    from PIL import Image
+    braking = json.loads(Path("reports/v5/stopping1.json").read_text())
+    require(braking["passed"], "missing stopping evidence")
+    exterior = base64.b64encode(Path("reports/v5/exterior.png").read_bytes()).decode()
+    page.evaluate(Path("scripts/demo_overlay.js").read_text(), {
+        "exterior": "data:image/png;base64," + exterior,
+        "braking": [[t["metrics"]["approach_mps"], t["metrics"]["request_to_rest_m"]]
+                    for t in braking["trials"]]})
+    page.wait_for_timeout(3450)
 
-    def caption(text):
-        raw = json.loads(latest[b.DEPTH_TOPIC])
-        values = struct.unpack("<768f", base64.b64decode(raw["data"]))
-        page.evaluate("""([text,pixels])=>{
-          window.strip.querySelector('b').textContent=text;
-          const ctx=window.strip.querySelector('canvas').getContext('2d');
-          pixels.forEach((v,i)=>{ctx.fillStyle=v?'#ff863e':'#407079';ctx.fillRect(i%32,Math.floor(i/32),1,1)});
-        }""", [text, [v < 1 for v in values]])
-        print(text, flush=True)
+    def caption(step, title, copy):
+        raw = json.loads(latest[b.NAVCAM_TOPIC])
+        image = Image.frombytes("RGB", (1280, 960), base64.b64decode(raw["data"]))
+        buf = io.BytesIO()
+        image.save(buf, format="PNG")
+        url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+        page.evaluate("values => window.filmStep(values)", [step, title, copy, url])
+        print(step, title, flush=True)
 
-    caption("Clear path. The rover is ready for a new command.")
-    page.wait_for_timeout(1600)
-    clear_lidar = latest[b.LIDAR_TOPIC]
+    caption(1, "The path is clear.", "The rover is armed. Every motion request still needs a fresh safety check.")
+    page.wait_for_timeout(2100)
+    frozen = latest.copy()
     fault.set()
-    set_target(0.99, 0, True)
-    wait(lambda: state()["current_risk"] == "depth_inside_clearance")
-    caption("An inert target enters the path. Lidar reports false clearance with fresh timestamps.")
-    page.wait_for_timeout(1800)
+    set_target(0.99, 0.10, True, retries=[])
+    wait(lambda: state()["current_risk"] == "navcam_view_obscured")
+    caption(2, "Three false readings.", "An inert target fills the RGB view. We substitute clear ranges on both scanners and the depth camera.")
+    page.wait_for_timeout(3000)
     marks = out["browser_performance_ms"] = {}
 
     def mark(name):
@@ -167,7 +171,7 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     }""")
     mark("request")
     denied = move()
-    require(denied["reason"] == "depth_inside_clearance", "unexpected refusal")
+    require(denied["reason"] == "navcam_view_obscured", "unexpected refusal")
     incident = denied["safety"]["incident_id"]
     alert = page.locator(f'[data-incident="{incident}"]')
     alert.wait_for(state="visible")
@@ -178,15 +182,17 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     marks["alert_visible"] = page.evaluate("window.paintedIncident.at")
     out["decision_input"] = {key: decision[key] for key in ("lidar_min_m", "depth_min_m", "lower_min_m")}
     out["host_alert_confirmed_at"] = time.monotonic()
-    caption("Depth vetoed the first command. No operator responds for four seconds.")
+    require(min(out["decision_input"].values()) >= 1, "invalid three-channel demonstration")
+    out["obscured_columns"] = decision["obscured_columns"]
+    caption(3, "The camera blocks motion.", "No operator responds for four seconds. The rover withholds the first drive command.")
     page.wait_for_timeout(4000)
     require(move()["status"] == "hazard_stop", "unattended request")
     mark("unattended_retry_done")
-    set_target(4, 0)
+    set_target(4, 0, retries=[])
     fault.clear()
     wait(clear)
-    caption("The target is gone. A clear path alone cannot release this stop.")
-    page.wait_for_timeout(1600)
+    caption(4, "The retry failed too.", "The target has moved away. The original incident still holds the rover stationary.")
+    page.wait_for_timeout(2600)
     field = page.get_by_label("Safety operator token")
 
     def click(label, path, value):
@@ -197,24 +203,25 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
 
     bad = click("Acknowledge", "ack", "invalid")
     require(bad.status == 403 and not state()["acknowledged"], "invalid credential accepted")
-    caption("Invalid credential refused. The incident stays locked.")
-    page.wait_for_timeout(1600)
+    caption(5, "Wrong credential refused.", "The server returned HTTP 403. The operator must authenticate for this incident.")
+    page.wait_for_timeout(2600)
     mark("ack_click_start")
     ack = click("Acknowledge", "ack", token)
     require(ack.json()["status"] == "acknowledged" and state()["latched"], "ack released motion")
     page.get_by_text("Acknowledged ·", exact=False).wait_for()
     mark("ack_visible")
-    caption("Acknowledgement confirms receipt. The rover remains locked.")
+    caption(6, "Acknowledged. Still locked.", "Acknowledgement confirms receipt. Rearm is a separate operator action.")
     page.wait_for_timeout(2000)
     mark("rearm_click_start")
     require(click("Rearm", "rearm", token).json()["status"] == "rearmed", "rearm")
     page.get_by_text("Motion ready", exact=True).wait_for()
     mark("ready_visible")
-    caption("Authorized rearm. The interrupted request is never replayed.")
-    page.wait_for_timeout(1600)
+    caption(7, "The operator rearms.", "Healthy sensors and stationary feedback allow recovery. No drive resumes automatically.")
+    page.wait_for_timeout(2600)
     before = b.get_state()["position"]["x"]
     page.get_by_placeholder("Enter command...").fill("forward for 1 second")
-    caption("Only a new drive request can start motion.")
+    caption(8, "A fresh command.", "The operator requests one second of forward travel. The gate checks the scene again.")
+    page.wait_for_timeout(1550)
     mark("new_request")
     with page.expect_response(lambda r: r.url.endswith("/command")) as result:
         page.get_by_role("button", name="Send", exact=True).click()
@@ -223,7 +230,7 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     after = b.get_state()["position"]["x"]
     require(after > before + 0.001, "no odometry advance")
     mark("stationary")
-    caption(f"New drive complete. Wheel odometry advanced {after-before:.3f} m. Stationary again.")
+    caption(9, "Motion complete.", f"Wheel odometry advanced {(after-before)*100:.1f} cm after the new request. The simulated rover is stationary again.")
     page.wait_for_timeout(2200)
     frames = observer.read_text().strip().split("\n\n")
     speeds = [parse_odom_speed("twist {" + frame + "}") for frame in frames]
@@ -237,11 +244,15 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     out["observer_end_sequence"] = events[-1]["sequence"]
     out.update(incident=incident, decision_request=denied["request_id"], wrong_token=bad.status,
                odometry_delta_m=after-before, topic=speeds, handoff_passed=True)
+    page.evaluate("window.finishFilm()")
+    page.wait_for_timeout(5000)
+    page.evaluate("window.finalLimit()")
+    page.wait_for_timeout(5000)
     context.close()
     if record:
         import imageio_ffmpeg
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-y", "-i",
-                        str(page.video.path()), "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                        str(page.video.path()), "-an", "-c:v", "libx264", "-crf", "16", "-threads", "4", "-pix_fmt", "yuv420p",
                         "-movflags", "+faststart", str(record)], check=True)
     smoke = subprocess.run([sys.executable, "scripts/integration_test.py"], capture_output=True,
                            text=True, timeout=40, env=b._gazebo_env())
@@ -263,7 +274,8 @@ def main():
     os.environ.pop("HERMES_SAFETY_OPERATOR_TOKEN", None)
     from bridge import sensor_bridge as b
     files = [MODEL, WORLD, "bridge/sensor_bridge.py", "bridge/safety_supervisor.py", "api/main.py",
-             "scripts/validate_handoff.py", "scripts/validate_missed.py", "scripts/validate_gazebo_safety.py",
+             "scripts/validate_handoff.py", "scripts/demo_overlay.js", "reports/v5/exterior.png",
+             "reports/v5/stopping1.json", "scripts/validate_missed.py", "scripts/validate_gazebo_safety.py",
              "dashboard/package.json", "dashboard/lib/websocket.ts", "dashboard/package-lock.json", "dashboard/components/HazardAlert.tsx",
              "dashboard/app/page.tsx", "dashboard/lib/api.ts", "dashboard/lib/types.ts"]
     data = dict(environment="gazebo_browser_automation", passed=False,

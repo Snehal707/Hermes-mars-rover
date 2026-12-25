@@ -48,7 +48,8 @@ def supervisor():
 
     def healthy():
         t = now[0]
-        return SafetySample(0, t, 3, t, 0, 0, t, 3, t, lower_min_m=3.0, lower_at=t)
+        return SafetySample(0, t, 3, t, 0, 0, t, 3, t, lower_min_m=3.0, lower_at=t,
+                            obscured_columns=0, navcam_at=t)
 
     gate = SafetySupervisor(lambda x, z: commands.append((x, z)), healthy,
                             clock=lambda: now[0], sleep=sleep, environment="mock")

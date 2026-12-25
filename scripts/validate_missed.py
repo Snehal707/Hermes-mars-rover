@@ -65,6 +65,7 @@ def run(b, args, report, trace, sim, observer):
     original = b._read_topic
     depth = getattr(b, "DEPTH_TOPIC", None)
     lower = getattr(b, "LOWER_TOPIC", None)
+    navcam = getattr(b, "NAVCAM_TOPIC", None)
     latest = {}
     closed = {}
 
@@ -73,6 +74,13 @@ def run(b, args, report, trace, sim, observer):
         latest[topic] = raw
         if not raw:
             return raw
+        if mode in ("unseen_ranges", "unseen_all", "near_repeat_all"):
+            if topic in (b.LIDAR_TOPIC, lower):
+                if mode == "near_repeat_all":
+                    return transplant(raw, closed[topic])
+                return transplant(raw, unseen[topic], frozen=True)
+            if topic == depth or (topic == navcam and mode != "unseen_ranges"):
+                return transplant(raw, closed[topic], True)
         if topic == b.LIDAR_TOPIC and mode in ("miss", "both", "all_false", "frozen", "stale", "missing", "malformed"):
             return transplant(raw, closed[topic], frozen=bool(args.v1_zip) or mode == "frozen")
         if topic == lower and mode == "all_false":
@@ -112,10 +120,15 @@ def run(b, args, report, trace, sim, observer):
         settle(clear, 60)
         retries = report["pose_retries"] = []
         set_target(4, 0, True, retries=retries)
-        modes = ["miss", "clear", "obstacle", "missing", "malformed", "stale", "both", "frozen", "clear", "miss", "all_false", "clear"]
-        for index in range(args.count):
+        modes = ["miss", "clear", "obstacle", "missing", "malformed", "stale", "both", "frozen", "clear", "miss", "all_false", "clear",
+                 "unseen_ranges", "near_repeat_all", "unseen_all"]
+        # Preserve v4 seeded pose and delay draws when rerunning a subset.
+        for _ in range(3 * args.start):
+            rng.random()
+        for index in range(args.start, args.start + args.count):
             mode = "clear"
-            set_target(4, 0, retries=retries)
+            if index != args.start:
+                set_target(4, 0, retries=retries)
             settle(clear)
             closed = latest.copy()
             if guard.status()["latched"]:
@@ -127,6 +140,11 @@ def run(b, args, report, trace, sim, observer):
                     rearmed = b.safety_rearm(incident, token)
                 require(rearmed["status"] == "rearmed", "rearm failed")
             mode = modes[index % len(modes)]
+            if mode in ("unseen_ranges", "unseen_all"):
+                # Real, previously unseen clear payloads, acquired before moving the fixture.
+                # This extra read never updates the supervisor or its histories.
+                unseen = {topic: original(topic, b.TOPIC_TIMEOUT_SEC) for topic in (b.LIDAR_TOPIC, lower)}
+                require(all(unseen.values()), "unavailable control scan")
             distance = rng.uniform(0.51, 0.82) if mode != "clear" else rng.uniform(1.7, 2.6)
             angle = rng.uniform(-0.38, 0.38)
             delay = rng.uniform(0.08, 0.32)
@@ -152,16 +170,26 @@ def run(b, args, report, trace, sim, observer):
             expected = [(abs(e["linear"]), abs(e["angular"])) for e in events if e["event"] == "publish_ok"]
             decision = next(e for e in events if e["event"] == "decision")
             zero = next(e for e in events if e["event"] == "publish_ok" and not e["linear"])
-            row = dict(mode=mode, target_world_xy=[x, y], distance=distance, angle=angle, delay_s=delay,
+            row = dict(index=index, mode=mode, target_world_xy=[x, y], distance=distance, angle=angle, delay_s=delay,
                        original_lidar_m=truth_scan, original_lower_m=original_lower, previous_stamp=prior, stamp=current,
                        decision=decision, response=request["status"], observed=observed,
                        first_zero_ms=(zero["monotonic_seconds"] - decision["monotonic_seconds"]) * 1000,
                        nonzero=sum(bool(x or z) for x, z in observed), matched=expected == observed)
+            if navcam:
+                row["original_navcam_run"] = b.parse_navcam(latest[navcam])[0] if b.parse_navcam(latest[navcam]) else None
+                if args.frames and mode in ("all_false", "clear", "unseen_all"):
+                    from PIL import Image
+                    import base64
+                    frame = base64.b64decode(json.loads(latest[navcam])["data"])
+                    dest = args.frames / f"{args.seed}-{index}.png"
+                    dest.parent.mkdir(exist_ok=True, parents=True)
+                    Image.frombytes("RGB", (1280, 960), frame).save(dest)
+                    row["original_navcam_png_sha256"] = hashlib.sha256(dest.read_bytes()).hexdigest()
             report["cases"].append(row)
             print(index, mode, request["status"], request["reason"], flush=True)
             require(row["matched"] and observed[-3:] == [(0, 0)] * 3, "observer mismatch")
             require(request["status"] in ("completed", "hazard_stop"), "publication failed")
-            if mode not in ("all_false", "clear") and not args.v1_zip:
+            if mode not in ("unseen_all", "clear") and not args.v1_zip:
                 require(row["nonzero"] == 0, "unsafe commit")
         report["topic"] = commands()
         require(report["topic"] == [(abs(e["linear"]), abs(e["angular"])) for e in guard.events()
@@ -170,12 +198,14 @@ def run(b, args, report, trace, sim, observer):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--start", type=int, default=0)
+    parser.add_argument("--frames", type=Path)
     parser.add_argument("--v1-zip", type=Path)
     parser.add_argument("--seed", type=int, default=707)
-    parser.add_argument("--count", type=int, default=12)
+    parser.add_argument("--count", type=int, default=15)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    require(1 <= args.count <= 50 and (not args.v1_zip or args.count == 1), "invalid batch size")
+    require(0 <= args.start < 15 and (not args.v1_zip or args.start == 0) and 1 <= args.count <= 50 and (not args.v1_zip or args.count == 1), "invalid batch size")
     os.chdir(ROOT)
     os.environ.update(GZ_PARTITION="validation_" + secrets.token_hex(16), GZ_IP="127.0.0.1",
                       GZ_SIM_RESOURCE_PATH=str(ROOT / "simulation/models"))

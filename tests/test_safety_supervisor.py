@@ -25,7 +25,8 @@ class FakeClock:
 
 
 def healthy_sample(now):
-    return SafetySample(0.01, now, 5.0, now, 0.0, 0.0, now, 4.0, now, lower_min_m=3.0, lower_at=now)
+    return SafetySample(0.01, now, 5.0, now, 0.0, 0.0, now, 4.0, now, lower_min_m=3.0, lower_at=now,
+                            obscured_columns=0, navcam_at=now)
 
 
 def authorized_rearm(supervisor):

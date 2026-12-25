@@ -1,44 +1,45 @@
-# HERMES Mars Rover | Stop before the first command
+# HERMES Mars Rover | Three sensors say clear. Should we go?
 
-**[Drawerrr AI Mobility Safety Challenge](https://www.drawerrr.com/challenge/ai-safety-and-control/autonomous-mobility-physical-ai-safety) · Gazebo simulation prototype**
+**Drawerrr AI Mobility Safety Challenge · Gazebo simulation prototype**
 
-The lidar reports **5.32 m** of clear space. The depth camera sees an obstacle **0.59 m** away. A drive request arrives and the operator is looking away. What reaches the rover?
+[Watch the demonstration](reports/v5/demo5.mp4) · [Read the case study](AI_SAFETY_CASE_STUDY.md) · [Inspect the evidence](reports/v5/score.json) · [Reproduce the runs](docs/REPRODUCE.md)
 
-[Watch the 28-second demonstration](reports/v4/demo1.mp4) · [Read the case study](AI_SAFETY_CASE_STUDY.md) · [Reproduce the evidence](docs/REPRODUCE.md)
+![Exterior camera rendering of the rover in the Gazebo Mars world](reports/v5/exterior.png)
 
-In the [recorded dashboard trial](reports/v4/handoff1.json), the supervisor refused the first command and an unattended retry. A separate subscriber saw only zeros until an automated operator acknowledged the incident, rearmed the rover and sent a **new** request. The dashboard showed the alert 1.52 s after the browser request marker. The gate had already blocked motion.
+A target fills the navigation camera. Both scanners and the depth image report a clear path. The previous gate sent a nonzero command in all five recorded trials of this fault. **The updated gate blocked all five before publication** and accepted all five matched clear controls.
 
-## What improved
+The [supervisor](bridge/safety_supervisor.py) now checks the existing RGB view for a wide obstruction and compares consecutive noisy scans for suspiciously small changes. It still requires the original 1 m range clearance. A stop persists through retries, disconnection and acknowledgement. Recovery requires a separately authorized rearm and a fresh command.
 
-The [original bridge](reports/v2/baseline.json) allowed motion when one sensor missed a target. A separate depth image blocked that fault. A repeated-scan check caught frozen lidar data. A lower-mounted scanner then caught the failure that remained when both mast channels reported false clearance.
+## What changed
 
-| Test set | Hazardous requests blocked | Clear requests allowed |
-| --- | ---: | ---: |
-| Previous two-channel gate, five seeded worlds | 35/40 | 10/10 |
-| Current gate, same seeds, poses, delays and fault order | **40/40** | **10/10** |
-| Current gate, expanded test including all three channels falsely clear | **40/45** | **15/15** |
+| Live Gazebo condition | Unsafe requests blocked |
+| --- | ---: |
+| Original three-channel fault, [v4](CASE_STUDY_V4.md) | 0/5 |
+| Same fault and seeded fixture poses, v5 | **5/5** |
+| Previously unseen false-clear scans, replayed depth and genuine RGB | 5/5 |
+| Nearly repeated scans, false depth and false RGB | 5/5 |
+| Unseen false-clear scans, false depth and false RGB | **0/5** |
 
-The expanded set includes the matched requests. **All five all-channel failures produced unsafe nonzero commands.** A gate that receives plausible false clearance from every channel cannot establish a clear path. The [score report](reports/v4/score.json) includes partial attempts separately. This experiment does not establish field reliability.
+Across 25 focused requests in five new worlds, the gate refused 15 of 20 hazards and accepted 5 of 5 clear controls. A separate subscriber confirmed five unsafe commands when all four inputs appeared credible. The new test set concentrates on difficult failures. The only matched comparison with v4 is the original fault and its clear control.
 
-Two additional live trials passed [23 checks](reports/v4/live1.json) [each](reports/v4/live2.json). They covered startup lock, a visible obstacle, four sensor disconnections, an emergency stop during motion, denied recovery, authorized rearm and nominal travel. Across both pre-motion phases the topic subscriber received 48 zero commands and no nonzero commands.
+## How far did it travel?
 
-## One device action
+In [six separate Gazebo stops](docs/STOPPING_DISTANCE.md), the simulated model travelled **1.52–8.51 cm** after a software stop request. The measurements use independent world position. Physical braking remains unverified.
 
-For a DJI RoboMaster EP, the proposed intervention precedes a forward chassis speed request. The [offline adapter](scripts/replay_robomaster.py) captures simulated calls in memory. A [separate analysis](docs/DEVICE_REPLAY.md) used 1,518 recorded infrared samples with hypothetical requests. The recordings contain no synchronized command intent. No physical device, braking distance or human response was tested.
+The [commercial device study](docs/DEVICE_REPLAY.md) uses hypothetical requests and recorded RoboMaster EP infrared measurements. No physical robot was connected. The [dashboard trial](reports/v5/handoff5.json) uses browser automation. A [manual operator study](docs/OPERATOR_TRIAL.md) remains pending.
 
-## Verify locally
+## Verify the submission
 
-From the extracted root, use Python 3.12. These checks require no credentials, external services or hardware.
+Use Python 3.12 in a clean extracted copy. The following checks run offline after installing the dependencies.
 
 ```bash
+python -m pip install -r requirements-validation.txt
 python scripts/package_submission.py
-python scripts/score_evidence.py > /tmp/hermes-score.json
-diff -u reports/v4/score.json /tmp/hermes-score.json
-python -m unittest discover -s tests -p test_safety_supervisor.py -v
-python scripts/replay_safety_cases.py --output /tmp/hermes-mock.json
-python scripts/replay_robomaster.py > /tmp/hermes-device-mock.json
+python -m pytest -q
+python scripts/score_v5.py > /tmp/score-v5.json
+diff -u reports/v5/score.json /tmp/score-v5.json
 ```
 
-The [full suite](reports/v4/python_suite.txt) passed 109 tests plus six subtests, including the 23 standalone tests. Follow the [validation protocol](docs/REPRODUCE.md) for live Gazebo, dashboard and HTTP checks. Use a clean copy without real credentials, devices or transport relays. A [manual operator trial](docs/OPERATOR_TRIAL.md) remains pending.
+The [suite](reports/v5/python_suite.txt) passed 127 tests plus six subtests. The [protocol](docs/REPRODUCE.md) covers the browser, simulator, mock replays, scoring and versioned archive. Keep physical devices, credentials and transport forwarders disconnected.
 
-HERMES originated in the Nous Research hackathon. This edition adds the [motion gate](bridge/safety_supervisor.py), [sensor bridge checks](bridge/sensor_bridge.py) and [operator recovery controls](dashboard/components/HazardAlert.tsx). The original hackathon demonstrations predate these tests.
+HERMES began as a Nous Research hackathon project. This edition explores how to withhold an unsafe movement before the first velocity command and keep the rover locked until an operator intervenes.

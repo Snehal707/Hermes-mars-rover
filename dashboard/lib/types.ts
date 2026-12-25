@@ -13,6 +13,8 @@ export interface SafetyState {
   acknowledged: boolean;
   current_risk: string | null;
   lidar_min_m: number | null;
+  obscured_columns: number | null;
+  low_scan_innovation: boolean;
   lower_min_m: number | null;
   depth_min_m: number | null;
   latched: boolean;
@@ -23,7 +25,7 @@ export interface SafetyState {
   storm_active: boolean;
   zero_command_published: boolean;
   stationary_observed: boolean;
-  sensor_health: { lower: boolean; imu: boolean; depth: boolean; lidar: boolean; odometry: boolean };
+  sensor_health: { navcam: boolean; lower: boolean; imu: boolean; depth: boolean; lidar: boolean; odometry: boolean };
 }
 
 export interface Session {

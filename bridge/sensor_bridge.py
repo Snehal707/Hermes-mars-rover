@@ -16,11 +16,12 @@ from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
 from bridge.safety_supervisor import (
     SafetySample, SafetySupervisor, parse_imu_tilt, parse_lidar_clearance,
-    parse_odom_speed, accept_sensor_receipt, parse_depth, parse_lower_scan, source_stamp, ScanHistory,
+    parse_odom_speed, accept_sensor_receipt, parse_depth, parse_lower_scan, parse_navcam, source_stamp, ScanHistory,
 )
 
 ODOM_TOPIC = "/rover/odometry"
 IMU_TOPIC = "/rover/imu"
+NAVCAM_TOPIC = "/rover/navcam_left"
 LOWER_TOPIC = "/rover/lower_scan"
 DEPTH_TOPIC = "/rover/guard_depth"
 LIDAR_TOPIC = "/rover/lidar"
@@ -33,7 +34,7 @@ POLL_INTERVAL = float(os.environ.get("HERMES_BRIDGE_POLL_INTERVAL_SEC", "0.5"))
 HAZARD_TILT_RAD = 0.35
 TOPIC_TIMEOUT_SEC = float(os.environ.get("HERMES_BRIDGE_TOPIC_TIMEOUT_SEC", "2.0"))
 SIM_CONNECTED_GRACE_SEC = float(os.environ.get("HERMES_BRIDGE_SIM_GRACE_SEC", "6.0"))
-_TOPIC_POOL = ThreadPoolExecutor(max_workers=6)
+_TOPIC_POOL = ThreadPoolExecutor(max_workers=7)
 
 _state_lock = threading.Lock()
 _state = {
@@ -63,7 +64,7 @@ def _read_topic(topic: str, timeout_sec: float = TOPIC_TIMEOUT_SEC) -> str:
     try:
         result = subprocess.run(
             ["gz", "topic", "-e", "-t", topic, "-n", "1"]
-            + (["--json-output"] if topic == DEPTH_TOPIC else []),
+            + (["--json-output"] if topic in (DEPTH_TOPIC, NAVCAM_TOPIC) else []),
             env=_gazebo_env(),
             capture_output=True,
             text=True,
@@ -170,6 +171,7 @@ def _poll_once() -> None:
     lidar_future = _TOPIC_POOL.submit(timed_read, LIDAR_TOPIC)
     depth_future = _TOPIC_POOL.submit(timed_read, DEPTH_TOPIC)
     lower_future = _TOPIC_POOL.submit(timed_read, LOWER_TOPIC)
+    navcam_future = _TOPIC_POOL.submit(timed_read, NAVCAM_TOPIC)
     stats_future = _TOPIC_POOL.submit(timed_read, STATS_TOPIC)
 
     odom_raw, odom_received = odom_future.result()
@@ -179,6 +181,8 @@ def _poll_once() -> None:
     depth = parse_depth(depth_raw)
     lower_raw, lower_received = lower_future.result()
     lower_min = parse_lower_scan(lower_raw)
+    rgb_raw, rgb_received = navcam_future.result()
+    rgb = parse_navcam(rgb_raw)
     stats_raw, _ = stats_future.result()
     try:
         pos, vel = _parse_odom(odom_raw) if odom_raw else (None, None)
@@ -195,6 +199,10 @@ def _poll_once() -> None:
     cycle_now = time.monotonic()
 
     with _state_lock:
+        navcam_at = None
+        if rgb and rgb[1] > _last_source_stamps.get("navcam", (0, 0)):
+            _last_source_stamps["navcam"] = rgb[1]
+            navcam_at = rgb_received
         depth_at = None
         if depth and depth[1] > _last_source_stamps.get("depth", (0, 0)):
             _last_source_stamps["depth"] = depth[1]
@@ -202,6 +210,9 @@ def _poll_once() -> None:
         rejected = lidar_min is not None and not _scan_history.accept(lidar_raw, LIDAR_EXPECTED_RANGES)
         lower_valid = lower_min is not None and _lower_history.accept(lower_raw, 605)
         _safety_sample = SafetySample(
+            obscured_columns=rgb[0] if rgb else None, navcam_at=navcam_at,
+            navcam_stamp=rgb[1] if rgb else None,
+            low_scan_innovation=_scan_history.low_innovation and _lower_history.low_innovation,
             lower_min_m=lower_min, lower_stamp=source_stamp(lower_raw),
             lower_at=_sample_received_at("lower", lower_raw, lower_valid, lower_received),
             scan_rejected=rejected,

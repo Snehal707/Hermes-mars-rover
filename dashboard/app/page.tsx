@@ -98,6 +98,8 @@ export default function Dashboard() {
         <span>Forward depth {telemetry?.safety?.sensor_health?.depth ? telemetry.safety.depth_min_m?.toFixed(2) + " m" : "unavailable"}</span>
         <span>Lower scan {telemetry?.safety?.sensor_health?.lower ? telemetry.safety.lower_min_m?.toFixed(2) + " m" : "unavailable"}</span>
         <span>Minimum 1.00 m</span>
+        <span>RGB view {!telemetry?.safety?.sensor_health?.navcam ? "unavailable"
+          : (telemetry.safety.obscured_columns ?? 96) >= 12 ? "obscured" : "no veto"}</span>
       </section>
       {showHazardAlert && (
         <HazardAlert key={telemetry?.safety?.incident_id} safety={telemetry?.safety} connectionHealthy={wsConnected && !!telemetry?.sim_connected} onDismiss={() => setHazardDismissed(true)} />

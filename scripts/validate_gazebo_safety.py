@@ -129,7 +129,7 @@ def exercise(client, bridge, token, sim, observer, trace, report):
     deny("retained_after_clear", "obstacle_inside_clearance")
     rearm("clear_path_rearm")
 
-    for sensor in ("imu", "lidar", "depth", "lower"):
+    for sensor in ("imu", "lidar", "depth", "lower", "navcam"):
         # Disconnect just this subscription, leaving the simulator running.
         with patch.object(bridge, sensor.upper() + "_TOPIC", "/validation/disconnected"):
             def isolated_fault(state):
@@ -150,7 +150,7 @@ def exercise(client, bridge, token, sim, observer, trace, report):
         rearm(sensor + "_restored_rearm")
 
     commands = topic_commands()
-    require(len(commands) == 24 and not any(x or z for x, z in commands), "Unsafe topic trace")
+    require(len(commands) == 27 and not any(x or z for x, z in commands), "Unsafe topic trace")
     record("pre_motion_topic", observed_zeros=len(commands), observed_nonzero=0)
     with ThreadPoolExecutor(max_workers=1) as pool:
         active = pool.submit(move, 8)
