@@ -1,2 +1,4 @@
 * text=auto eol=lf
 
+# Keep the original CRLF world bytes used in the trace hashes.
+simulation/worlds/mars_terrain.sdf -text whitespace=cr-at-eol

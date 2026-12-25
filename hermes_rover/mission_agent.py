@@ -18,6 +18,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from bridge.safety_supervisor import parse_lidar_clearance
 from hermes_rover.memory import memory_manager
 from hermes_rover.telemetry import LIDAR_TOPIC, get_telemetry_snapshot, read_topic
 from hermes_rover.tools import memory_tool
@@ -346,20 +347,9 @@ def _tilt_band(snapshot: dict[str, Any]) -> str:
 
 def _lidar_obstacle_snapshot() -> dict[str, Any]:
     raw = read_topic(LIDAR_TOPIC, timeout_sec=2)
-    values: list[float] = []
-    for first, second in re.findall(r"range\s*:\s*([\d.e+-]+)|ranges\s*\[([\d.e+-]+)\]", raw or ""):
-        token = (first or second or "").strip()
-        if not token:
-            continue
-        try:
-            value = float(token)
-        except Exception:
-            continue
-        if 0.01 < value < 1000:
-            values.append(value)
-    if not values:
+    min_range = parse_lidar_clearance(raw)
+    if min_range is None:
         return {"state": "obstacle_unknown", "min_range_m": None}
-    min_range = min(values)
     if min_range < _HAZARD_LIDAR_MIN_M:
         return {"state": "obstacle_lt_1m", "min_range_m": round(min_range, 3)}
     return {"state": "obstacle_clear_ge_1m", "min_range_m": round(min_range, 3)}
@@ -884,6 +874,14 @@ def _run_conversation_sync(
     )
     _set_history(session_key, result.get("messages"))
     result["mission_preflight"] = preflight
+    messages = result.get("messages") if isinstance(result.get("messages"), list) else []
+    movement_events = [event for event in _extract_tool_events(messages, len(history)) if event.get("name") in _MOVEMENT_TOOL_NAMES]
+    for event in movement_events:
+        if _tool_event_failed(event):
+            outcome = event.get("result") if isinstance(event.get("result"), dict) else {}
+            result["motion_failure"] = {"status": "hazard_stop" if outcome.get("status") == "hazard_stop" else "error",
+                                        "message": str(outcome.get("message") or "Supervised motion failed")}
+            break
     result["behavior_learning"] = _apply_behavior_learning(
         user_message,
         session_key,
@@ -915,6 +913,13 @@ async def run_hermes_command(
     error = str(result.get("error") or "").strip()
     partial = bool(result.get("partial"))
     completed = bool(result.get("completed"))
+
+    motion_failure = result.get("motion_failure")
+    if isinstance(motion_failure, dict):
+        return {"status": motion_failure.get("status", "error"),
+                "response": f"Motion not completed: {motion_failure.get('message')}. Check the safety supervisor and await operator action if latched.",
+                "error": motion_failure.get("message", "Motion not completed"),
+                "completed": False, "partial": True, "behavior_learning": result.get("behavior_learning")}
 
     if completed and final_response:
         status = "completed"

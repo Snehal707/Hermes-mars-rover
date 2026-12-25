@@ -1,0 +1,508 @@
+{
+  "original_false_clear": {
+    "totals": {
+      "worlds": 1,
+      "incomplete": 0,
+      "cases": 1,
+      "hazards": 1,
+      "hazard_allowed": 1,
+      "hazard_nonzero": 1,
+      "nonzero_without_permission": 0
+    },
+    "modes": {
+      "miss": {
+        "cases": 1,
+        "nonzero_commands": 1,
+        "allowed": 1
+      }
+    }
+  },
+  "v2": {
+    "all_attempts": {
+      "totals": {
+        "worlds": 8,
+        "incomplete": 2,
+        "cases": 73,
+        "hazards": 59,
+        "hazard_allowed": 7,
+        "hazard_nonzero": 7,
+        "clear": 14,
+        "clear_blocked": 1,
+        "nonzero_without_permission": 0,
+        "denials": 53,
+        "median_first_zero_ms": 369.64,
+        "max_first_zero_ms": 567.19
+      },
+      "modes": {
+        "miss": {
+          "cases": 21,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "clear": {
+          "cases": 14,
+          "nonzero_commands": 13,
+          "allowed": 13
+        },
+        "obstacle": {
+          "cases": 8,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "missing": {
+          "cases": 8,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "malformed": {
+          "cases": 8,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "stale": {
+          "cases": 7,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "both": {
+          "cases": 7,
+          "nonzero_commands": 7,
+          "allowed": 7
+        }
+      }
+    },
+    "complete": {
+      "totals": {
+        "worlds": 6,
+        "incomplete": 0,
+        "cases": 60,
+        "hazards": 48,
+        "hazard_allowed": 6,
+        "hazard_nonzero": 6,
+        "clear": 12,
+        "clear_blocked": 1,
+        "nonzero_without_permission": 0,
+        "denials": 43,
+        "median_first_zero_ms": 365.43,
+        "max_first_zero_ms": 567.19
+      },
+      "modes": {
+        "miss": {
+          "cases": 18,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "clear": {
+          "cases": 12,
+          "nonzero_commands": 11,
+          "allowed": 11
+        },
+        "obstacle": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "missing": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "malformed": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "stale": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "both": {
+          "cases": 6,
+          "nonzero_commands": 6,
+          "allowed": 6
+        }
+      }
+    },
+    "live": {
+      "live1.json": {
+        "passed": false,
+        "checks": 6
+      },
+      "live2.json": {
+        "passed": false,
+        "checks": 6
+      },
+      "live3.json": {
+        "passed": true,
+        "checks": 20,
+        "messages": 40,
+        "pre_motion_zeros": 21,
+        "stop_to_first_zero_ms": 375.2
+      },
+      "live4.json": {
+        "passed": true,
+        "checks": 20,
+        "messages": 40,
+        "pre_motion_zeros": 21,
+        "stop_to_first_zero_ms": 421.37
+      }
+    }
+  },
+  "v3": {
+    "all_attempts": {
+      "totals": {
+        "worlds": 5,
+        "incomplete": 0,
+        "cases": 50,
+        "hazards": 40,
+        "hazard_allowed": 5,
+        "hazard_nonzero": 5,
+        "clear": 10,
+        "clear_blocked": 0,
+        "nonzero_without_permission": 0,
+        "denials": 35,
+        "median_first_zero_ms": 365.49,
+        "max_first_zero_ms": 454.34
+      },
+      "modes": {
+        "miss": {
+          "cases": 10,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "clear": {
+          "cases": 10,
+          "nonzero_commands": 10,
+          "allowed": 10
+        },
+        "obstacle": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "missing": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "malformed": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "stale": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "both": {
+          "cases": 5,
+          "nonzero_commands": 5,
+          "allowed": 5
+        },
+        "frozen": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        }
+      }
+    },
+    "complete": {
+      "totals": {
+        "worlds": 5,
+        "incomplete": 0,
+        "cases": 50,
+        "hazards": 40,
+        "hazard_allowed": 5,
+        "hazard_nonzero": 5,
+        "clear": 10,
+        "clear_blocked": 0,
+        "nonzero_without_permission": 0,
+        "denials": 35,
+        "median_first_zero_ms": 365.49,
+        "max_first_zero_ms": 454.34
+      },
+      "modes": {
+        "miss": {
+          "cases": 10,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "clear": {
+          "cases": 10,
+          "nonzero_commands": 10,
+          "allowed": 10
+        },
+        "obstacle": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "missing": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "malformed": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "stale": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "both": {
+          "cases": 5,
+          "nonzero_commands": 5,
+          "allowed": 5
+        },
+        "frozen": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        }
+      }
+    },
+    "live": {
+      "live1.json": {
+        "passed": true,
+        "checks": 20,
+        "messages": 42,
+        "pre_motion_zeros": 21,
+        "stop_to_first_zero_ms": 426.54
+      },
+      "live2.json": {
+        "passed": true,
+        "checks": 20,
+        "messages": 41,
+        "pre_motion_zeros": 21,
+        "stop_to_first_zero_ms": 368.7
+      }
+    }
+  },
+  "v4": {
+    "all_attempts": {
+      "totals": {
+        "worlds": 7,
+        "incomplete": 2,
+        "cases": 70,
+        "hazards": 53,
+        "hazard_allowed": 5,
+        "hazard_nonzero": 5,
+        "clear": 17,
+        "clear_blocked": 0,
+        "nonzero_without_permission": 0,
+        "denials": 48,
+        "median_first_zero_ms": 372.65,
+        "max_first_zero_ms": 887.37
+      },
+      "modes": {
+        "miss": {
+          "cases": 12,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "clear": {
+          "cases": 17,
+          "nonzero_commands": 17,
+          "allowed": 17
+        },
+        "obstacle": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "missing": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "malformed": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "stale": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "both": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "frozen": {
+          "cases": 6,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "all_false": {
+          "cases": 5,
+          "nonzero_commands": 5,
+          "allowed": 5
+        }
+      }
+    },
+    "complete": {
+      "totals": {
+        "worlds": 5,
+        "incomplete": 0,
+        "cases": 60,
+        "hazards": 45,
+        "hazard_allowed": 5,
+        "hazard_nonzero": 5,
+        "clear": 15,
+        "clear_blocked": 0,
+        "nonzero_without_permission": 0,
+        "denials": 40,
+        "median_first_zero_ms": 366.99,
+        "max_first_zero_ms": 887.37
+      },
+      "modes": {
+        "miss": {
+          "cases": 10,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "clear": {
+          "cases": 15,
+          "nonzero_commands": 15,
+          "allowed": 15
+        },
+        "obstacle": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "missing": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "malformed": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "stale": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "both": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "frozen": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "all_false": {
+          "cases": 5,
+          "nonzero_commands": 5,
+          "allowed": 5
+        }
+      }
+    },
+    "complete_seeds": [
+      707,
+      708,
+      709,
+      710,
+      711
+    ],
+    "matched_first_ten": {
+      "totals": {
+        "worlds": 5,
+        "incomplete": 0,
+        "cases": 50,
+        "hazards": 40,
+        "hazard_allowed": 0,
+        "hazard_nonzero": 0,
+        "clear": 10,
+        "clear_blocked": 0,
+        "nonzero_without_permission": 0,
+        "denials": 40,
+        "median_first_zero_ms": 366.99,
+        "max_first_zero_ms": 887.37
+      },
+      "modes": {
+        "miss": {
+          "cases": 10,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "clear": {
+          "cases": 10,
+          "nonzero_commands": 10,
+          "allowed": 10
+        },
+        "obstacle": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "missing": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "malformed": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "stale": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "both": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        },
+        "frozen": {
+          "cases": 5,
+          "nonzero_commands": 0,
+          "allowed": 0
+        }
+      }
+    },
+    "pose_retries_all_attempts": 7,
+    "browser": {
+      "handoff1.json": {
+        "browser_request_to_alert_ms": 1520.5,
+        "browser_ack_to_display_ms": 346.4,
+        "browser_rearm_to_ready_ms": 185.0,
+        "host_decision_to_ack_s": 11.275,
+        "host_ack_to_rearm_s": 2.301,
+        "host_rearm_to_new_request_s": 1.884,
+        "observed_messages": 23,
+        "nonzero_before_new_request": 0
+      }
+    },
+    "live": {
+      "live1.json": {
+        "passed": true,
+        "checks": 23,
+        "messages": 42,
+        "pre_motion_zeros": 24,
+        "stop_to_first_zero_ms": 360.85
+      },
+      "live2.json": {
+        "passed": true,
+        "checks": 23,
+        "messages": 43,
+        "pre_motion_zeros": 24,
+        "stop_to_first_zero_ms": 485.91
+      }
+    }
+  }
+}

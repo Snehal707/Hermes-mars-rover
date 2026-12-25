@@ -15,7 +15,15 @@ if [ -f "$REPO_ROOT/.env" ]; then
   source "$REPO_ROOT/.env"
   set +a
 fi
+unset HERMES_SAFETY_OPERATOR_TOKEN
 
 export PYTHONPATH="${REPO_ROOT}${PYTHONPATH:+:$PYTHONPATH}"
 
-exec python3 -m uvicorn api.main:app --host 0.0.0.0 --port 8000
+if [ -x "$REPO_ROOT/.venv/bin/python" ]; then
+  export PATH="$REPO_ROOT/.venv/bin:$PATH"
+  PYTHON_BIN="$REPO_ROOT/.venv/bin/python"
+else
+  PYTHON_BIN="${PYTHON_BIN:-python3}"
+fi
+
+exec "$PYTHON_BIN" -m uvicorn api.main:app --host 0.0.0.0 --port 8000

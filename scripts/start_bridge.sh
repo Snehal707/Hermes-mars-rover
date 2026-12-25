@@ -26,4 +26,4 @@ elif [ -f /opt/ros/humble/setup.bash ]; then
   source /opt/ros/humble/setup.bash
 fi
 
-exec "$PYTHON_BIN" -m uvicorn bridge.sensor_bridge:app --host 0.0.0.0 --port 8765
+exec "$PYTHON_BIN" -m uvicorn bridge.sensor_bridge:app --host "${HERMES_BRIDGE_HOST:-127.0.0.1}" --port 8765

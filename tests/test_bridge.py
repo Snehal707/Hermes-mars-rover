@@ -18,6 +18,22 @@ if str(ROOT) not in os.environ.get("PYTHONPATH", ""):
 
 from bridge.sensor_bridge import app
 import bridge.sensor_bridge as sensor_bridge
+from bridge.safety_supervisor import SafetySample, SafetySupervisor
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 100.0
+
+    def __call__(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.now += seconds
+
+
+def healthy_sample(now):
+    return SafetySample(0.01, now, 5.0, now, 0.0, 0.0, now, 4.0, now, lower_min_m=3.0, lower_at=now)
 
 
 @pytest.fixture
@@ -25,12 +41,16 @@ def mock_subprocess():
     """Patch subprocess.run so bridge does not call real gz."""
     mock_run = MagicMock(return_value=MagicMock(returncode=0, stdout="", stderr=""))
     with patch("bridge.sensor_bridge.subprocess.run", mock_run):
-        yield
+        yield mock_run
 
 
 @pytest_asyncio.fixture
-async def client(mock_subprocess):
+async def client(mock_subprocess, monkeypatch):
     """httpx async client against bridge app (no real server)."""
+    clock = FakeClock()
+    supervisor = SafetySupervisor(sensor_bridge._publish_twist, lambda: healthy_sample(clock()),
+                                  clock=clock, sleep=clock.sleep, environment="mock")
+    monkeypatch.setattr(sensor_bridge, "_supervisor", supervisor)
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app),
         base_url="http://testserver",
@@ -72,15 +92,44 @@ async def test_drive_valid_returns_success(client):
 
 @pytest.mark.asyncio
 async def test_drive_out_of_range_clamped(client):
-    """POST /drive with linear=5.0 is clamped; returns 200 and success."""
+    """The compatibility route shares the gate and clamps the published velocity."""
     with patch("bridge.sensor_bridge.time.sleep"):
         resp = await client.post(
             "/drive",
-            json={"linear": 5.0, "angular": 0.0, "duration": 0},
+            json={"linear": 5.0, "angular": 0.0, "duration": 0.1},
         )
     assert resp.status_code == 200
     data = resp.json()
     assert data.get("status") == "completed"
+    assert data["linear"] == 1.0
+    nonzero = [e for e in sensor_bridge._supervisor.events() if e["event"] == "publish_attempt" and (e["linear"] or e["angular"])]
+    assert nonzero and all(e["linear"] == 1.0 for e in nonzero)
+
+
+@pytest.mark.asyncio
+async def test_both_bridge_routes_deny_before_commit(client, monkeypatch):
+    clock = FakeClock()
+    supervisor = SafetySupervisor(sensor_bridge._publish_twist, lambda: SafetySample(0.0, clock(), 0.4, clock(), 0.0, 0.0, clock(), 4.0, clock(), lower_min_m=3.0, lower_at=clock()),
+                                  clock=clock, sleep=clock.sleep, environment="mock")
+    monkeypatch.setattr(sensor_bridge, "_supervisor", supervisor)
+    for route in ("/drive", "/safety/move"):
+        response = await client.post(route, json={"linear": 0.4, "angular": 0, "duration": 1})
+        assert response.json()["status"] == "hazard_stop"
+    assert all(not (event["linear"] or event["angular"]) for event in supervisor.events() if event["event"] == "publish_attempt")
+
+
+@pytest.mark.asyncio
+async def test_rearm_requires_operator_credential_and_no_automatic_resume(client, monkeypatch):
+    monkeypatch.setenv("HERMES_SAFETY_OPERATOR_TOKEN", "test-only-credential")
+    assert (await client.post("/safety/stop")).json()["status"] == "stopped"
+    assert (await client.post("/safety/rearm")).status_code == 403
+    assert (await client.post("/safety/rearm", headers={"X-Safety-Operator-Token": "wrong"})).status_code == 403
+    assert (await client.post("/safety/move", json={"linear": 0.3, "angular": 0, "duration": 1})).json()["status"] == "hazard_stop"
+    params = {"incident": (await client.get("/safety")).json()["incident_id"]}
+    headers = {"X-Safety-Operator-Token": "test-only-credential"}
+    assert (await client.post("/safety/rearm", params=params, headers=headers)).json()["status"] == "blocked"
+    assert (await client.post("/safety/ack", params=params, headers=headers)).json()["status"] == "acknowledged"
+    assert (await client.post("/safety/rearm", params=params, headers=headers)).json()["status"] == "rearmed"
 
 
 def test_poll_once_marks_sim_connected_when_topics_return(monkeypatch):
@@ -124,3 +173,14 @@ def test_poll_once_uses_world_stats_heartbeat_when_telemetry_quiet(monkeypatch):
         assert sensor_bridge._state["sim_connected"] is True
         assert sensor_bridge._state["orientation"] == {"roll": 1.0, "pitch": 2.0, "yaw": 3.0}
         assert sensor_bridge._state["hazard_detected"] is True
+
+
+def test_gazebo_subprocesses_do_not_inherit_operator_token(mock_subprocess, monkeypatch):
+    monkeypatch.setenv("HERMES_SAFETY_OPERATOR_TOKEN", "test-only")
+    monkeypatch.setenv("GZ_PARTITION", "isolated")
+    sensor_bridge._read_topic(sensor_bridge.IMU_TOPIC)
+    sensor_bridge._publish_twist(0, 0)
+    assert mock_subprocess.call_count == 2
+    for call in mock_subprocess.call_args_list:
+        assert "HERMES_SAFETY_OPERATOR_TOKEN" not in call.kwargs["env"]
+        assert call.kwargs["env"]["GZ_PARTITION"] == "isolated"

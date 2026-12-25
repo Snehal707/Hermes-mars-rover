@@ -1,0 +1,28 @@
+test_legacy_response_and_unavailable_bridge_fail_closed_without_retry (test_safety_supervisor.MotionClientTests.test_legacy_response_and_unavailable_bridge_fail_closed_without_retry) ... ok
+test_only_supervised_route_used (test_safety_supervisor.MotionClientTests.test_only_supervised_route_used) ... ok
+test_concurrent_stop_cancels_active_motion_and_busy_request (test_safety_supervisor.SafetySupervisorTests.test_concurrent_stop_cancels_active_motion_and_busy_request) ... ok
+test_hazard_during_motion_prevents_subsequent_publication (test_safety_supervisor.SafetySupervisorTests.test_hazard_during_motion_prevents_subsequent_publication) ... ok
+test_missing_imu_denied (test_safety_supervisor.SafetySupervisorTests.test_missing_imu_denied) ... ok
+test_missing_odometry_denied (test_safety_supervisor.SafetySupervisorTests.test_missing_odometry_denied) ... ok
+test_nan_sensor_is_denied (test_safety_supervisor.SafetySupervisorTests.test_nan_sensor_is_denied) ... ok
+test_nonzero_publish_failure_attempts_zero_and_latches (test_safety_supervisor.SafetySupervisorTests.test_nonzero_publish_failure_attempts_zero_and_latches) ... ok
+test_occupied_path_denied_before_first_nonzero_publication (test_safety_supervisor.SafetySupervisorTests.test_occupied_path_denied_before_first_nonzero_publication) ... ok
+test_rearm_requires_fresh_stationary_feedback_after_zero (test_safety_supervisor.SafetySupervisorTests.test_rearm_requires_fresh_stationary_feedback_after_zero) ... ok
+test_restart_begins_latched_and_requires_fresh_rearm (test_safety_supervisor.SafetySupervisorTests.test_restart_begins_latched_and_requires_fresh_rearm) ... ok
+test_safe_request_moves_and_finishes_with_zeros (test_safety_supervisor.SafetySupervisorTests.test_safe_request_moves_and_finishes_with_zeros) ... ok
+test_stale_lidar_denied_even_when_last_value_clear (test_safety_supervisor.SafetySupervisorTests.test_stale_lidar_denied_even_when_last_value_clear) ... ok
+test_storm_clear_does_not_rearm (test_safety_supervisor.SafetySupervisorTests.test_storm_clear_does_not_rearm) ... ok
+test_tilt_boundary_denied_before_first_publication (test_safety_supervisor.SafetySupervisorTests.test_tilt_boundary_denied_before_first_publication) ... ok
+test_unattended_operator_cannot_auto_resume_and_rearm_is_separate (test_safety_supervisor.SafetySupervisorTests.test_unattended_operator_cannot_auto_resume_and_rearm_is_separate) ... ok
+test_velocity_clamp_and_duration_bound (test_safety_supervisor.SafetySupervisorTests.test_velocity_clamp_and_duration_bound) ... ok
+test_zero_publish_failure_never_claims_confirmed_stop (test_safety_supervisor.SafetySupervisorTests.test_zero_publish_failure_never_claims_confirmed_stop) ... ok
+test_invalid_imu_and_odometry_not_nominal (test_safety_supervisor.SensorParsingTests.test_invalid_imu_and_odometry_not_nominal) ... ok
+test_invalid_lidar_not_clear (test_safety_supervisor.SensorParsingTests.test_invalid_lidar_not_clear) ... ok
+test_source_timestamp_is_parsed (test_safety_supervisor.SensorParsingTests.test_source_timestamp_is_parsed) ... ok
+test_stuck_missing_or_retrograde_source_timestamp_not_refreshed (test_safety_supervisor.SensorParsingTests.test_stuck_missing_or_retrograde_source_timestamp_not_refreshed) ... ok
+test_valid_protobuf_lidar_repeated_fields_and_array (test_safety_supervisor.SensorParsingTests.test_valid_protobuf_lidar_repeated_fields_and_array) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.011s
+
+OK

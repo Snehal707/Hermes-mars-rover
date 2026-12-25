@@ -66,10 +66,18 @@ class HazardDetector:
                     timeout=aiohttp.ClientTimeout(total=10),
                 ) as resp:
                     if resp.status != 200:
-                        return hazards
+                        return [{"type": "sensor_unavailable", "severity": "critical", "action": "Do not move. Safety telemetry unavailable; alert operator."}]
                     sensor_data = await resp.json()
         except Exception:
-            return hazards
+            return [{"type": "sensor_unavailable", "severity": "critical", "action": "Do not move. Safety bridge unavailable; alert operator."}]
+        if not isinstance(sensor_data, dict):
+            return [{"type": "sensor_unavailable", "severity": "critical", "action": "Do not move. Invalid safety telemetry."}]
+        safety = sensor_data.get("safety")
+        if not isinstance(safety, dict) or not safety.get("ready", False):
+            reason = safety.get("reason") if isinstance(safety, dict) else "supervisor_unavailable"
+            hazards.append({"type": "safety_supervisor", "severity": "critical", "action": "Hold motion. Notify operator and await authorized rearm if latched.", "details": {"reason": reason}})
+        if isinstance(safety, dict):
+            self.storm_active = bool(safety.get("storm_active"))
         tilt = await self.check_tilt(sensor_data)
         if tilt:
             hazards.append(tilt)

@@ -11,7 +11,6 @@ tags: [terrain, safety, navigation, mars]
 2. Classify terrain:
    - **Flat:** roll and pitch < 0.2 rad — normal max speed (1.0 m/s)
    - **Mild slope:** 0.2–0.35 rad — reduce to 0.5 m/s
-   - **Steep:** 0.35–0.52 rad — reduce to 0.2 m/s, consider reversing
-   - **Dangerous:** > 0.52 rad — STOP, reverse to safer terrain
-3. Adjust max speed based on classification (use drive_rover with clamped linear_speed)
+   - **Steep or dangerous:** at or above 0.35 rad - STOP and hand control to the operator; do not reverse automatically
+3. Adjust requested speed only when the supervisor permits movement. If latched, wait for authorized rearm.
 4. Log terrain type and location to memory for future sessions

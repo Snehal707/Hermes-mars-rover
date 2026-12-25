@@ -1,257 +1,44 @@
-# HERMES Mars Rover — AI-Powered Mars Exploration Simulation
+# HERMES Mars Rover | Stop before the first command
 
-[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org)
-[![ROS 2](https://img.shields.io/badge/ROS%202-Humble%2FJazzy-green.svg)](https://www.ros.org)
-[![Gazebo](https://img.shields.io/badge/Gazebo-Harmonic%2FJetty-orange.svg)](https://gazebosim.org)
-[![Hermes Agent](https://img.shields.io/badge/Hermes%20Agent-Nous%20Research-red.svg)](https://github.com/NousResearch/hermes-agent)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**[Drawerrr AI Mobility Safety Challenge](https://www.drawerrr.com/challenge/ai-safety-and-control/autonomous-mobility-physical-ai-safety) · Gazebo simulation prototype**
 
-AI-powered Mars rover simulation using **Hermes Agent** (Nous Research) as the brain. The rover runs **autonomous missions**: give a high-level goal in natural language (CLI, Telegram, web dashboard, or Apple Watch) and Hermes plans and executes it using navigation, hazard detection, skill learning, and persistent memory.
+The lidar reports **5.32 m** of clear space. The depth camera sees an obstacle **0.59 m** away. A drive request arrives and the operator is looking away. What reaches the rover?
 
-### Tech stack
+[Watch the 28-second demonstration](reports/v4/demo1.mp4) · [Read the case study](AI_SAFETY_CASE_STUDY.md) · [Reproduce the evidence](docs/REPRODUCE.md)
 
-| Layer       | Technologies |
-|------------|--------------|
-| **AI**     | Hermes Agent (Nous Research), OpenRouter |
-| **Backend**| Python 3.11+, FastAPI, Uvicorn, SQLite |
-| **Simulation** | Gazebo Harmonic/Jetty, ROS 2 Humble/Jazzy |
-| **Frontend** | Next.js 15, React 19, Tailwind CSS |
-| **Integrations** | python-telegram-bot, Apple Shortcuts, WebSocket |
+In the [recorded dashboard trial](reports/v4/handoff1.json), the supervisor refused the first command and an unattended retry. A separate subscriber saw only zeros until an automated operator acknowledged the incident, rearmed the rover and sent a **new** request. The dashboard showed the alert 1.52 s after the browser request marker. The gate had already blocked motion.
 
-### Demo videos
+## What improved
 
-[![Headless simulation](https://img.youtube.com/vi/DI92oX_yOjE/hqdefault.jpg)](https://youtu.be/DI92oX_yOjE) [![Visual simulation](https://img.youtube.com/vi/RNG-bEzs0pc/hqdefault.jpg)](https://youtu.be/RNG-bEzs0pc)
+The [original bridge](reports/v2/baseline.json) allowed motion when one sensor missed a target. A separate depth image blocked that fault. A repeated-scan check caught frozen lidar data. A lower-mounted scanner then caught the failure that remained when both mast channels reported false clearance.
 
-## Screenshots
+| Test set | Hazardous requests blocked | Clear requests allowed |
+| --- | ---: | ---: |
+| Previous two-channel gate, five seeded worlds | 35/40 | 10/10 |
+| Current gate, same seeds, poses, delays and fault order | **40/40** | **10/10** |
+| Current gate, expanded test including all three channels falsely clear | **40/45** | **15/15** |
 
-| Hermes CLI -- Autonomous Mission Complete | Web Dashboard -- Live Telemetry & Map |
-|---|---|
-| ![Hermes CLI](docs/screenshots/hermes_cli_mission.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+The expanded set includes the matched requests. **All five all-channel failures produced unsafe nonzero commands.** A gate that receives plausible false clearance from every channel cannot establish a clear path. The [score report](reports/v4/score.json) includes partial attempts separately. This experiment does not establish field reliability.
 
-*Left: Hermes CLI completing a full autonomous return-to-base mission. Final position X=0.21m, Y=0.07m (0.22m from origin), heading 0.015 rad. 25.3min uptime, all systems nominal, zero hazards on return. Right: Next.js mission control dashboard with real-time WebSocket telemetry stream, 2D rover path trace on map, IMU sensor readings (roll/pitch/yaw), simulation status (connected), session timeline with distance and hazard counts, and natural language command input.*
+Two additional live trials passed [23 checks](reports/v4/live1.json) [each](reports/v4/live2.json). They covered startup lock, a visible obstacle, four sensor disconnections, an emergency stop during motion, denied recovery, authorized rearm and nominal travel. Across both pre-motion phases the topic subscriber received 48 zero commands and no nonzero commands.
 
----
+## One device action
 
-## Architecture
+For a DJI RoboMaster EP, the proposed intervention precedes a forward chassis speed request. The [offline adapter](scripts/replay_robomaster.py) captures simulated calls in memory. A [separate analysis](docs/DEVICE_REPLAY.md) used 1,518 recorded infrared samples with hypothetical requests. The recordings contain no synchronized command intent. No physical device, braking distance or human response was tested.
 
-```mermaid
-flowchart TB
-  subgraph control["CONTROL LAYER"]
-    telegram["Telegram Bot"]
-    apple["Apple Watch / Siri"]
-    dash["Web Dash\n(Next.js)"]
-    cli["Hermes CLI"]
-  end
+## Verify locally
 
-  subgraph api["COMMAND API"]
-    fastapi["FastAPI"]
-  end
+From the extracted root, use Python 3.12. These checks require no credentials, external services or hardware.
 
-  subgraph ai["AI LAYER"]
-    agent["HERMES AGENT\n(Nous Hermes)\n• Tool Calling\n• Memory\n• Skills"]
-    skill["Skill DB\n(SKILL.md)"]
-    mem["Memory\n(SQLite)"]
-    sess["Session\nLogs (DB)"]
-  end
-
-  subgraph sim["SIMULATION LAYER"]
-    bridge["SENSOR BRIDGE\n(port 8765)"]
-    gazebo["GAZEBO SIM\n• Mars World\n• Perseverance\n• Sensors"]
-  end
-
-  telegram --> fastapi
-  apple --> fastapi
-  dash --> fastapi
-  cli --> fastapi
-
-  fastapi --> agent
-  agent --> skill
-  agent --> mem
-  agent --> sess
-
-  agent --> bridge
-  bridge --> gazebo
+```bash
+python scripts/package_submission.py
+python scripts/score_evidence.py > /tmp/hermes-score.json
+diff -u reports/v4/score.json /tmp/hermes-score.json
+python -m unittest discover -s tests -p test_safety_supervisor.py -v
+python scripts/replay_safety_cases.py --output /tmp/hermes-mock.json
+python scripts/replay_robomaster.py > /tmp/hermes-device-mock.json
 ```
 
----
+The [full suite](reports/v4/python_suite.txt) passed 109 tests plus six subtests, including the 23 standalone tests. Follow the [validation protocol](docs/REPRODUCE.md) for live Gazebo, dashboard and HTTP checks. Use a clean copy without real credentials, devices or transport relays. A [manual operator trial](docs/OPERATOR_TRIAL.md) remains pending.
 
-## Rover Model
-
-The rover model is **Perseverance**.
-
-```mermaid
-flowchart LR
-  subgraph pers [Perseverance]
-    path["simulation/models/perseverance/"]
-    drive[Six-wheel diff-drive]
-  end
-  subgraph topics [Sensor topics]
-    imu["/rover/imu"]
-    navcam["/rover/navcam_left"]
-    hazcam_f["/rover/hazcam_front"]
-    hazcam_r["/rover/hazcam_rear"]
-    mastcam["/rover/mastcam"]
-    lidar["/rover/lidar"]
-    contact["/rover/contact"]
-    joints["/rover/joint_states"]
-  end
-  subgraph worlds [Worlds]
-    local[mars_terrain.sdf]
-    remote[mars_terrain_websocket.sdf]
-  end
-  pers --> topics
-```
-
-- **Model path:** `simulation/models/perseverance/`
-- **Description (from repo):** NASA Perseverance rover model with NavCam, HazCam, MastCam, SuperCam LIDAR, and diff-drive.
-- **Sensors / topics:**
-  - IMU: `/rover/imu`
-  - NavCam left: `/rover/navcam_left`
-  - HazCam front: `/rover/hazcam_front`
-  - HazCam rear: `/rover/hazcam_rear`
-  - MastCam: `/rover/mastcam`
-  - LIDAR: `/rover/lidar`
-  - Contact: `/rover/contact`
-  - Joint states: `/rover/joint_states`
-- **Drive system:** Six-wheel diff-drive.
-- **Physics:** ODE rigid-body simulation with Mars gravity (3.721 m/s²), collision, friction, inertia, and wheel slip. Movement via DiffDrive joint torques, not teleportation.
-- **Local/default world:** `simulation/worlds/mars_terrain.sdf`
-- **Remote visual / websocket world:** `simulation/worlds/mars_terrain_websocket.sdf`
-
----
-
-## Quick Start
-
-1. **Clone** this repository
-2. **Install dependencies:** `make setup` (or `pip install -r requirements.txt` if present; install Gazebo, ROS 2 per build plan)
-3. **Configure Hermes:** `hermes setup` — select OpenRouter, add `OPENROUTER_API_KEY`
-4. **Configure `.env`:** Copy `.env.example` to `.env` and fill API keys (Telegram, etc.)
-5. **Run the stack** (first terminal): `./scripts/start_all.sh` or `make all` (starts Gazebo, bridge, API, gateway, and the Hermes agent in that terminal).
-6. **Hermes CLI** (use a second terminal for a dedicated prompt): From the repo root (with virtualenv active), run `python hermes_rover/rover_agent.py`. Type your mission in natural language (e.g. *"Drive forward 2 meters then return to start"*). You can also use the web dashboard or Telegram.
-7. **Dashboard env (optional):** In `dashboard/`, copy `.env.local.example` to `.env.local` and set `NEXT_PUBLIC_API_BASE_URL` if API is on another host/IP.
-
-Then open the dashboard at `http://localhost:3000` (`make dashboard` in a separate terminal) and API docs at `http://localhost:8000/docs`.
-
-### Web dashboard commands
-
-From repo root:
-
-- `make dashboard` — start Next.js dev server (dashboard at http://localhost:3000)
-
-From `dashboard/`:
-
-- `npm run dev` — start dev server
-- `npm run build` — production build
-- `npm run start` — run production build (after `npm run build`)
-- `npm run lint` — run lint
-
----
-
-## Simulation Modes
-
-- **Headless (local, no Gazebo window):** Run the core rover stack with no GUI:
-  - `./scripts/start_all.sh`
-  - `make all`
-- **Visual (VPS / remote browser)** — Runs `start_all.sh` with VPS env (websocket world, server-only, headless rendering): Gazebo, sensor bridge (8765), API (8000), Hermes gateway, Hermes agent. World: `mars_terrain_websocket.sdf` (browser viz on port 9002).
-  - `./scripts/start_all_vps.sh`
-- **Visual simulation only** — Runs `start_sim.sh` with VPS env: Gazebo only (+ ROS parameter_bridge). No sensor bridge, API, or Hermes. World: `mars_terrain_websocket.sdf`. Use when you only need the sim (e.g. rest of stack runs elsewhere).
-  - `./scripts/start_sim_vps.sh`
-
-Both full-stack modes (headless and visual) use the same rover control stack; only the simulation is headless vs visual.
-
----
-
-## GPU VPS Visualization
-
-If you want to keep the rover agent headless but still see the rover move on a GPU VPS, use the remote visualization path:
-
-- `./scripts/start_all_vps.sh` to run the full stack with Gazebo headless rendering and the websocket visualization server
-- `./scripts/start_sim_vps.sh` to launch only the Gazebo simulation for remote viewing
-- `docs/GPU_VPS_DEPLOYMENT.md` for the VPS install, SSH tunnel, and browser connection flow
-
-This keeps the Hermes control loop unchanged while exposing Gazebo visualization in a browser.
-
----
-
-## Features
-
-- **Rover tools** — Hermes uses these tools: `drive_rover`, `read_sensors`, `navigate_to`, `check_hazards`, `rover_memory`, `generate_report`, `capture_camera_image`.
-- **Autonomous missions** — Natural language goal → Hermes plans and runs the mission (navigation, sensors, hazards, reports)
-- **Hazard detection** — Cliffs, obstacles, tilt; storm protocol
-- **Skill learning** — SKILL.md skills: cliff_protocol, obstacle_avoidance, self_improvement, storm_protocol, terrain_assessment, camera_telegram_delivery
-- **Persistent memory** — SQLite for sessions, hazards, learned behaviors
-- **Automatic learned behaviors** — Successful non-trivial strategies are saved via `rover_memory` and `learned_behaviors`; later similar missions reuse ranked behaviors. All decisions use live telemetry and safety checks (IMU, hazards, obstacles, rover tools).
-- **Telegram control** — Text and voice commands via bot
-- **Web dashboard** — Live telemetry, map, sensors, command input. The dashboard now has stable simulation status, reliable live movement updates, and deduplicated session timeline entries (no duplicate `session_id` key collisions).
-- **Apple Watch / Siri** — Shortcuts for status, move, photo
-- **Session reports** — Cron jobs for periodic reports via Telegram
-
-### Learned Behaviors
-
-Hermes automatically saves successful non-trivial rover strategies through the existing `rover_memory` tool and `learned_behaviors` table, and reuses them on later similar missions with better success history. This does not bypass safety: decisions still depend on live telemetry, IMU tilt, hazard flags, obstacle checks, and the existing rover toolset.
-
----
-
-## Project Structure
-
-```
-hermes-mars-rover/
-├── simulation/       # Gazebo worlds, models
-├── hermes_rover/     # Tools, skills, memory
-├── bridge/           # Sensor bridge (port 8765)
-├── api/              # FastAPI (port 8000)
-├── telegram_bot/     # Custom bot (optional)
-├── dashboard/        # Next.js web UI
-├── apple_watch/      # Siri / Shortcuts setup
-├── scripts/          # start_all.sh, start_sim.sh, etc.
-└── tests/            # test_tools.py, test_api.py
-```
-
----
-
-## API Reference
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/status` | GET | Rover telemetry (proxies bridge) |
-| `/command` | POST | Send natural language command |
-| `/sessions` | GET | Session history |
-| `/hazards` | GET | Hazard map |
-| `/storm/activate` | POST | Enable storm mode |
-| `/storm/deactivate` | POST | Disable storm mode |
-| `/skills` | GET | List loaded skills |
-| `/ws/stream` | WebSocket | Live telemetry stream |
-| `/telemetry` | GET | Telemetry snapshot |
-| `/rover/state` | GET | Rover state |
-| `/sensors` | GET | Sensor readings |
-| `/drive` | POST | Direct drive command (proxied to bridge) |
-| `/transcribe` | POST | Speech-to-text |
-| `/session/live` | GET | Active live session |
-| `/session/live/reset` | POST | Reset live session |
-| `/sessions/{session_id}` | GET | Session by ID |
-| `/hazards/nearby` | GET | Hazards near a location |
-| `/behaviors` | GET | Learned behaviors |
-| `/report` | GET, POST | Session report (plain text) |
-| `/report/pdf` | GET | Report as PDF |
-| `/report/pdf/save` | GET | Save report PDF to disk |
-
----
-
-## Hackathon Context
-
-Built for **Nous Research hackathon** to showcase Hermes Agent capabilities: tool calling, memory, skills, and multi-modal control of a Mars rover simulation.
-
----
-
-## Credits
-
-- **Nous Research** — Hermes Agent
-- **Gazebo** — Simulation
-- **ROS 2** — Optional (sim-only bridge; main stack uses Gazebo Transport)
-- **Snehal (@SnehalRekt)** — Build plan
-
----
-
-## License
-
-MIT
+HERMES originated in the Nous Research hackathon. This edition adds the [motion gate](bridge/safety_supervisor.py), [sensor bridge checks](bridge/sensor_bridge.py) and [operator recovery controls](dashboard/components/HazardAlert.tsx). The original hackathon demonstrations predate these tests.

@@ -1,4 +1,4 @@
-import type { RoverTelemetry, Session, Hazard, Skill, CommandResponse } from "./types";
+import type { RoverTelemetry, Session, Hazard, Skill, CommandResponse, SafetyState } from "./types";
 import { getApiBaseUrl } from "./config";
 
 const API_BASE = getApiBaseUrl();
@@ -23,6 +23,20 @@ export async function sendCommand(text: string, user_id?: string): Promise<Comma
     body: JSON.stringify({ text, user_id }),
   });
   if (!res.ok) throw new Error("Failed to send command");
+  return res.json();
+}
+
+export async function safetyStop(): Promise<{ status: string; reason?: string; safety?: SafetyState }> {
+  const res = await fetch(`${API_BASE}/safety/stop`, { method: "POST", headers: headers() });
+  if (!res.ok) throw new Error("Stop publication not confirmed");
+  return res.json();
+}
+
+export async function operatorAction(action: "ack" | "rearm", incident: string, operatorToken: string): Promise<{ status: string; reason?: string; safety?: SafetyState }> {
+  const requestHeaders = new Headers(headers());
+  requestHeaders.set("X-Safety-Operator-Token", operatorToken);
+  const res = await fetch(`${API_BASE}/safety/${action}?incident=${encodeURIComponent(incident)}`, { method: "POST", headers: requestHeaders, redirect: "error" });
+  if (!res.ok) throw new Error(res.status === 403 ? "Operator credential required" : "Operator request failed");
   return res.json();
 }
 

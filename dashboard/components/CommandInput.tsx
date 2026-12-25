@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { sendCommand } from "../lib/api";
+import { sendCommand, safetyStop } from "../lib/api";
 import type { CommandResponse } from "../lib/types";
 
 type Entry = { text: string; response: CommandResponse };
@@ -10,6 +10,20 @@ export default function CommandInput() {
   const [text, setText] = useState("");
   const [history, setHistory] = useState<Entry[]>([]);
   const [loading, setLoading] = useState(false);
+  const [stopping, setStopping] = useState(false);
+  const [stopMessage, setStopMessage] = useState("");
+
+  async function handleEmergencyStop() {
+    setStopping(true);
+    try {
+      const result = await safetyStop();
+      setStopMessage(result.status === "stopped" ? "Stop commands published. Operator rearm required." : "Stop publication not confirmed. Check safety status.");
+    } catch {
+      setStopMessage("Stop publication not confirmed. Check safety status.");
+    } finally {
+      setStopping(false);
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -29,6 +43,10 @@ export default function CommandInput() {
   return (
     <div className="bg-stone-900 border border-stone-800 rounded-lg p-4">
       <h3 className="text-amber-100 font-semibold mb-3">Command</h3>
+      <button type="button" onClick={handleEmergencyStop} disabled={stopping} className="w-full mb-2 rounded bg-red-700 px-3 py-2 font-semibold text-white hover:bg-red-600 disabled:opacity-50">
+        {stopping ? "Requesting stop…" : "Emergency stop"}
+      </button>
+      {stopMessage && <p role="status" className="mb-2 text-xs text-red-300">{stopMessage}</p>}
       <form onSubmit={handleSubmit} className="flex gap-2">
         <input
           type="text"

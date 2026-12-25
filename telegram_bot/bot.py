@@ -32,12 +32,13 @@ async def _bridge_drive(linear: float, angular: float, duration: float) -> dict 
     try:
         async with aiohttp.ClientSession() as session:
             async with session.post(
-                f"{BRIDGE_URL}/drive",
-                json={"linear": linear, "angular": angular, "duration": duration},
+                f"{BRIDGE_URL.rstrip('/')}/safety/move",
+                json={"linear": linear, "angular": angular, "duration": duration, "source": "telegram"},
                 timeout=aiohttp.ClientTimeout(total=15),
             ) as resp:
                 if resp.status == 200:
-                    return await resp.json()
+                    payload = await resp.json()
+                    return payload if isinstance(payload, dict) and payload.get("request_id") and isinstance(payload.get("safety"), dict) else None
                 return None
     except Exception:
         return None
@@ -267,8 +268,10 @@ async def move_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text("Unknown direction. Use: forward, backward, left, right")
         return
     result = await _bridge_drive(linear, angular, duration)
-    if result is not None:
-        await update.message.reply_text(f"Moving {direction}.")
+    if result and result.get("status") == "completed":
+        await update.message.reply_text(f"Supervised {direction} command completed; stationary state is not implied.")
+    elif result is not None:
+        await update.message.reply_text(f"Movement not completed: {result.get('reason') or result.get('status')}. Check safety status.")
     else:
         await update.message.reply_text("Bridge unreachable. Is the sensor bridge running?")
 
@@ -340,8 +343,11 @@ async def stop_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not _allowed(update.effective_user.id):
         await update.message.reply_text("Not authorized.")
         return
-    await _bridge_drive(0.0, 0.0, 1.0)
-    await update.message.reply_text("Stopped.")
+    result = await _bridge_drive(0.0, 0.0, 0.0)
+    if result and result.get("status") == "stopped":
+        await update.message.reply_text("Stop commands published. Motion is latched off; operator rearm required. Stationary state is not implied.")
+    else:
+        await update.message.reply_text("Stop publication not confirmed. Check the rover safety status immediately.")
 
 
 async def _api_report_pdf() -> bytes | None:

@@ -1,6 +1,6 @@
 """
 Registry of Hermes rover tools: drive_rover, read_sensors, navigate_to,
-check_hazards, rover_memory, generate_report, capture_camera_image.
+check_hazards, rover_memory, generate_report.
 Provides get_all_tools() and get_tool_executor(name).
 """
 from . import drive_tool

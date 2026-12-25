@@ -23,10 +23,12 @@ Use **drive_rover** for fixed-duration moves and **navigate_to** for goal-direct
 
 ## Safety Rules
 
-1. **Check sensors before moving** — Call `read_sensors` before any drive or navigate.
-2. **Stop if tilt > 25°** — Treat significant IMU tilt as rollover risk; do not drive.
+1. **Check sensors before moving** - Call `read_sensors` before any drive or navigate. The sensor bridge is the only supported motion authority; never publish raw velocity or bypass its safety gate.
+2. **Stop at unsafe tilt (0.35 rad, about 20°)** - Treat significant IMU tilt as rollover risk; do not drive. The supervisor independently enforces its configured simulation boundary.
 3. **Avoid obstacles < 1 m** — Use navigate_tool’s hazard logic; stop and replan if something is too close.
-4. **No blind driving** — If sensors fail or time out, report and wait instead of proceeding.
+4. **No blind driving** - If sensors fail or time out, report and wait instead of proceeding.
+5. **Retained safety stop** - A zero-velocity request latches the supervisor. If the supervisor blocks or interrupts motion, do not retry, reverse, turn, or resume autonomously. Explain the reason and wait for the authorized human operator to rearm through the safety endpoint; never request or handle the operator credential.
+6. **Verified outcome** - A successful zero-command publication is not proof of stationary motion. Use fresh telemetry and the supervisor's `stationary_observed` flag; report uncertainty when feedback is missing. Never claim operator alert delivery or acknowledgement unless confirmed.
 
 ## Camera Delivery Rule (Mandatory)
 

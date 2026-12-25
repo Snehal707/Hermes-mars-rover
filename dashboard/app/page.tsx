@@ -36,8 +36,16 @@ export default function Dashboard() {
 
     const ws = new WebSocketManager();
     wsRef.current = ws;
-    ws.onState((connected) => setWsConnected(connected));
+    let watchdog: ReturnType<typeof setTimeout> | undefined;
+    let receivedStream = false;
+    ws.onState((connected) => {
+      if (!connected) setWsConnected(false);
+    });
     ws.onMessage((data) => {
+      receivedStream = true;
+      setWsConnected(true);
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => setWsConnected(false), 3000);
       setTelemetry(data);
       if (data.position) {
         const px = data.position?.x ?? 0;
@@ -49,6 +57,7 @@ export default function Dashboard() {
 
     getStatus()
       .then((data) => {
+        if (receivedStream) return;
         setTelemetry(data);
         if (data.position) {
           pushPosition(data.position.x ?? 0, data.position.y ?? 0);
@@ -61,12 +70,13 @@ export default function Dashboard() {
       .catch(() => {});
 
     return () => {
+      clearTimeout(watchdog);
       ws.disconnect();
       wsRef.current = null;
     };
   }, []);
 
-  const showHazardAlert = !!telemetry?.hazard_detected && !hazardDismissed;
+  const showHazardAlert = telemetry?.safety?.operator_required === true || ((!telemetry?.safety?.ready || !telemetry?.sim_connected || !!telemetry?.hazard_detected) && !hazardDismissed);
 
   return (
     <div className="min-h-screen bg-stone-950 text-amber-100 p-4">
@@ -80,8 +90,17 @@ export default function Dashboard() {
         </p>
       </header>
 
+      <section aria-label="Motion gate" className="mb-3 rounded border border-stone-700 bg-stone-900 px-4 py-3 flex flex-wrap justify-between gap-3">
+        <strong className={wsConnected && telemetry?.sim_connected && telemetry?.safety?.ready ? "text-green-300" : "text-amber-300"}>
+          {!wsConnected || !telemetry?.sim_connected ? "Telemetry disconnected" : telemetry?.safety?.ready ? "Motion ready" : "Motion inhibited"}
+        </strong>
+        <span>Lidar {telemetry?.safety?.sensor_health?.lidar ? telemetry.safety.lidar_min_m?.toFixed(2) + " m" : "unavailable"}</span>
+        <span>Forward depth {telemetry?.safety?.sensor_health?.depth ? telemetry.safety.depth_min_m?.toFixed(2) + " m" : "unavailable"}</span>
+        <span>Lower scan {telemetry?.safety?.sensor_health?.lower ? telemetry.safety.lower_min_m?.toFixed(2) + " m" : "unavailable"}</span>
+        <span>Minimum 1.00 m</span>
+      </section>
       {showHazardAlert && (
-        <HazardAlert onDismiss={() => setHazardDismissed(true)} />
+        <HazardAlert key={telemetry?.safety?.incident_id} safety={telemetry?.safety} connectionHealthy={wsConnected && !!telemetry?.sim_connected} onDismiss={() => setHazardDismissed(true)} />
       )}
 
       <div className="grid grid-cols-12 gap-4">

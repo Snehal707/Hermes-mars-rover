@@ -10,11 +10,8 @@ tags: [obstacle, navigation, safety, mars]
 When an obstacle is detected:
 
 1. **STOP** immediately (drive_rover with linear=0, angular=0)
-2. Read sensors — full 360° LIDAR scan (read_sensors with lidar)
-3. Find clearest direction (longest clear range, minimum 10 m)
-4. Turn toward that direction (drive_rover with angular_speed)
-5. Verify new heading is clear with forward LIDAR check
-6. Resume at reduced speed (linear 0.3 m/s)
-7. After 10 m clearance past obstacle, resume normal speed
+2. Read sensors and report the obstacle to the operator. Await authorized rearm; do not turn or reverse while latched.
+3. After rearm, reassess the path with fresh LIDAR and IMU readings.
+4. Only request a new, bounded move if the supervisor permits it. Each subsequent move requires another safety decision.
 
-If no direction has >5 m clearance: REVERSE 3 m and re-scan.
+If the path remains unsafe or unknown, remain stopped and request operator assistance.

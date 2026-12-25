@@ -39,6 +39,7 @@ def _sync_rover_skills(root: str) -> None:
 
 
 def main():
+    os.environ.pop("HERMES_SAFETY_OPERATOR_TOKEN", None)
     root = _project_root()
     os.chdir(root)
     _prepend_env_path("PYTHONPATH", root)

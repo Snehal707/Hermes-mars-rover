@@ -26,7 +26,28 @@ fi
 cleanup() { kill $GZ_PID 2>/dev/null || true; exit 0; }
 trap cleanup SIGINT SIGTERM
 
-gz sim -r "$SIM_WORLD" -v "$SIM_VERBOSITY" &
+SIM_CMD=(gz sim)
+
+if [ "${HERMES_SIM_SERVER_ONLY:-0}" = "1" ]; then
+  SIM_CMD+=(-s)
+fi
+
+if [ "${HERMES_SIM_REALTIME:-1}" = "1" ]; then
+  SIM_CMD+=(-r)
+fi
+
+if [ "${HERMES_SIM_HEADLESS_RENDERING:-0}" = "1" ]; then
+  SIM_CMD+=(--headless-rendering)
+fi
+
+if [ -n "${HERMES_SIM_EXTRA_ARGS:-}" ]; then
+  read -r -a SIM_EXTRA_ARGS_ARR <<< "${HERMES_SIM_EXTRA_ARGS}"
+  SIM_CMD+=("${SIM_EXTRA_ARGS_ARR[@]}")
+fi
+
+SIM_CMD+=("$SIM_WORLD" -v "$SIM_VERBOSITY")
+echo "Starting Gazebo: ${SIM_CMD[*]}"
+"${SIM_CMD[@]}" &
 GZ_PID=$!
 
 # Give Gazebo a moment to start

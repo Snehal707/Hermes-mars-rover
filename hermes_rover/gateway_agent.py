@@ -33,6 +33,7 @@ def _sync_rover_skills(root: str) -> None:
 
 
 def main():
+    os.environ.pop("HERMES_SAFETY_OPERATOR_TOKEN", None)
     root = _project_root()
     hermes_root = os.path.join(root, "hermes-agent")
     os.chdir(root)

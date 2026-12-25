@@ -16,22 +16,37 @@ from api.main import app, _PDF_AVAILABLE, _report_text_to_pdf_bytes
 
 
 @pytest.fixture
-def client():
-    return TestClient(app)
+def client(tmp_path, monkeypatch):
+    monkeypatch.setattr(api_main.memory_manager, "DB_PATH", str(tmp_path / "test.db"))
+    # Unit tests must never contact a running rover, even if BRIDGE_URL is set.
+    async def offline():
+        return None
+
+    async def forbidden(*args):
+        pytest.fail("Unexpected motion request")
+
+    monkeypatch.setattr(api_main, "_bridge_status", offline)
+    monkeypatch.setattr(api_main, "_bridge_drive", forbidden)
+    with TestClient(app) as test_client:
+        yield test_client
 
 
 def test_status_endpoint(client):
-    # 200 if bridge reachable, 502 if not
     resp = client.get("/status")
-    assert resp.status_code in (200, 502)
+    assert resp.status_code == 502
 
 
-def test_command_endpoint(client):
+def test_command_endpoint(client, monkeypatch):
+    async def drive(linear, angular, duration):
+        assert (linear, angular, duration) == (0.35, 0, 2)
+        return {"status": "completed"}
+
+    monkeypatch.setattr(api_main, "_bridge_drive", drive)
     resp = client.post("/command", json={"text": "forward 5"})
     assert resp.status_code == 200
     data = resp.json()
     assert "response" in data
-    assert data.get("status") in ("completed", "processing", "error", "unsupported")
+    assert data["status"] == "completed"
 
 
 def test_command_endpoint_routes_complex_mission_to_hermes(client, monkeypatch):
@@ -143,14 +158,47 @@ def test_hazards_endpoint(client):
     assert isinstance(data["hazards"], list)
 
 
-def test_storm_endpoints(client):
+def test_storm_endpoints(client, monkeypatch):
+    async def fake_safety_request(method, path, *, payload=None, token=None):
+        assert (method, path) == ("POST", "/safety/storm")
+        if payload["active"]:
+            return 200, {"status": "stopped", "safety": {"latched": True}}
+        assert token == "test-only-credential"
+        return 200, {"status": "storm deactivated", "safety": {"latched": True}}
+    monkeypatch.setattr(api_main, "_bridge_safety_request", fake_safety_request)
     resp_activate = client.post("/storm/activate")
     assert resp_activate.status_code == 200
     assert resp_activate.json().get("status") == "storm activated"
 
-    resp_deactivate = client.post("/storm/deactivate")
+    resp_deactivate = client.post("/storm/deactivate", headers={"X-Safety-Operator-Token": "test-only-credential"})
     assert resp_deactivate.status_code == 200
     assert resp_deactivate.json().get("status") == "storm deactivated"
+
+
+def test_command_reports_safety_denial(client, monkeypatch):
+    async def blocked(*args):
+        return {"status": "hazard_stop", "reason": "obstacle_inside_clearance", "safety": {"latched": True}}
+    async def no_telemetry():
+        return None
+    monkeypatch.setattr(api_main, "_bridge_drive", blocked)
+    monkeypatch.setattr(api_main, "_bridge_status", no_telemetry)
+    data = client.post("/command", json={"text": "forward 5"}).json()
+    assert data["status"] == "hazard_stop"
+    assert "not completed" in data["response"]
+
+
+def test_stop_bypasses_mission_runner_even_with_mission_words(client, monkeypatch):
+    async def forbidden(*args, **kwargs):
+        pytest.fail("Emergency stop must not wait for the mission runner")
+    async def stop_drive(linear, angular, duration):
+        assert (linear, angular) == (0, 0)
+        return {"status": "stopped", "safety": {"latched": True}}
+    async def no_telemetry():
+        return None
+    monkeypatch.setattr(api_main, "_run_hermes_command", forbidden)
+    monkeypatch.setattr(api_main, "_bridge_drive", stop_drive)
+    monkeypatch.setattr(api_main, "_bridge_status", no_telemetry)
+    assert client.post("/command", json={"text": "stop autonomous mission"}).json()["status"] == "stopped"
 
 
 @pytest.mark.skipif(not _PDF_AVAILABLE, reason="fpdf2 not installed")
@@ -175,3 +223,24 @@ def test_report_pdf_save_returns_persistent_absolute_path(client, monkeypatch, t
     assert saved_path.parent == doc_cache
     assert saved_path.suffix.lower() == ".pdf"
     assert saved_path.read_bytes().startswith(b"%PDF")
+
+
+def test_no_ready_state_from_cached_telemetry():
+    previous = {"sim_connected": True, "safety": {
+        "incident_id": "test-incident", "ready": True, "acknowledged": True,
+        "sensor_health": {"depth": True}, "stationary_observed": True}}
+    cached = api_main._fallback_telemetry_payload(previous)
+    assert previous["safety"]["ready"]
+    assert not cached["safety"]["ready"]
+    assert not cached["safety"]["stationary_observed"]
+    assert not cached["safety"]["acknowledged"]
+    assert not cached["safety"]["sensor_health"]
+    assert cached["safety"]["current_risk"] == "bridge_unavailable"
+
+
+def test_dashboard_origins(client):
+    for origin, permitted in [("http://127.0.0.1:3000", True), ("https://example.invalid", False)]:
+        response = client.options("/safety/ack", headers={
+            "Origin": origin, "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "X-Safety-Operator-Token"})
+        assert (response.headers.get("access-control-allow-origin") == origin) == permitted

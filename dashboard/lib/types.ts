@@ -5,6 +5,25 @@ export interface RoverTelemetry {
   hazard_detected: boolean;
   uptime_seconds: number;
   sim_connected: boolean;
+  safety?: SafetyState;
+}
+
+export interface SafetyState {
+  incident_id: string | null;
+  acknowledged: boolean;
+  current_risk: string | null;
+  lidar_min_m: number | null;
+  lower_min_m: number | null;
+  depth_min_m: number | null;
+  latched: boolean;
+  operator_required: boolean;
+  reason: string | null;
+  ready: boolean;
+  motion_active: boolean;
+  storm_active: boolean;
+  zero_command_published: boolean;
+  stationary_observed: boolean;
+  sensor_health: { lower: boolean; imu: boolean; depth: boolean; lidar: boolean; odometry: boolean };
 }
 
 export interface Session {

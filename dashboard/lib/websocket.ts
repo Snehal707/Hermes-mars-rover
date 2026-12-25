@@ -16,6 +16,8 @@ export class WebSocketManager {
       this.reconnectTimer = null;
     }
     if (this.ws) {
+      this.ws.onclose = null;
+      this.ws.onmessage = null;
       this.ws.close();
     }
     this.ws = new WebSocket(url);
@@ -58,6 +60,8 @@ export class WebSocketManager {
       this.reconnectTimer = null;
     }
     if (this.ws) {
+      this.ws.onclose = null;
+      this.ws.onmessage = null;
       this.ws.close();
       this.ws = null;
     }

@@ -1,7 +1,7 @@
 # HERMES Mars Rover — Makefile
 REPO_ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
-.PHONY: setup sim bridge api gateway telegram dashboard all stop test clean
+.PHONY: setup sim sim-vps bridge api gateway telegram dashboard all all-vps stop test clean
 
 setup:
 	@echo "Installing Python dependencies..."
@@ -13,6 +13,9 @@ setup:
 
 sim:
 	cd "$(REPO_ROOT)" && ./scripts/start_sim.sh
+
+sim-vps:
+	cd "$(REPO_ROOT)" && ./scripts/start_sim_vps.sh
 
 bridge:
 	cd "$(REPO_ROOT)" && ./scripts/start_bridge.sh
@@ -32,6 +35,9 @@ dashboard:
 
 all:
 	cd "$(REPO_ROOT)" && ./scripts/start_all.sh
+
+all-vps:
+	cd "$(REPO_ROOT)" && ./scripts/start_all_vps.sh
 
 stop:
 	@echo "Stopping services..."

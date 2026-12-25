@@ -200,4 +200,3 @@ async def execute(*, camera: str, output_dir: str | None = None, filename: str |
         return json.dumps({"success": False, "camera": camera_name, "error": "Timed out waiting for camera frame"})
     except Exception as exc:
         return json.dumps({"success": False, "camera": camera_name, "error": str(exc)})
-

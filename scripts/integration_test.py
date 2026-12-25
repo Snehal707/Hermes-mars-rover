@@ -46,7 +46,7 @@ def main():
     # Step 3: Drive command
     try:
         r = httpx.post(
-            f"{BRIDGE}/drive",
+            f"{BRIDGE}/safety/move",
             json={"linear": 0.3, "angular": 0.0, "duration": 1.0},
             timeout=TIMEOUT,
         )

@@ -66,14 +66,13 @@ def test_navigate_tool_stops_when_progress_stalls(monkeypatch):
     }
 
     async def _noop_publish(*args, **kwargs):
-        return None
+        return {"status": "completed"}
 
     async def _noop_sleep(*args, **kwargs):
         return None
 
     monkeypatch.setattr(navigate_tool, "get_telemetry_snapshot", lambda prefer_bridge=True: snapshot)
-    monkeypatch.setattr(navigate_tool, "_publish_for_duration", _noop_publish)
-    monkeypatch.setattr(navigate_tool, "_publish_stop_burst", _noop_publish)
+    monkeypatch.setattr(navigate_tool, "request_motion", _noop_publish)
     monkeypatch.setattr(navigate_tool, "read_topic", lambda *args, **kwargs: "")
     monkeypatch.setattr(navigate_tool, "STALL_STEP_LIMIT", 3)
     monkeypatch.setattr(navigate_tool, "POST_MOVE_SETTLE_SEC", 0.0)

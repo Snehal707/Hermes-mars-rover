@@ -1,5 +1,5 @@
-﻿"""
-Hermes Mars Rover API â€” central backend on port 8000.
+"""
+Hermes Mars Rover API — central backend on port 8000.
 Proxies bridge, exposes memory/hazards/skills/behaviors, storm toggle, command queue, WebSocket stream.
 """
 import asyncio
@@ -11,7 +11,9 @@ import subprocess
 import tempfile
 import time
 import uuid
+from urllib.parse import urlencode
 from collections import deque
+from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -29,11 +31,8 @@ except ImportError:
 
 from hermes_rover.memory import memory_manager
 
-memory_manager.init_db()
-
 # Module state
 _command_queue: deque = deque(maxlen=1000)
-_storm_active: bool = False
 BRIDGE_URL = os.environ.get("BRIDGE_URL", "http://localhost:8765")
 ROOT = Path(os.environ.get("HERMES_PROJECT_ROOT", Path(__file__).resolve().parent.parent))
 SKILLS_DIR = ROOT / "hermes_rover" / "skills"
@@ -52,11 +51,18 @@ _live_mission: dict = {
 }
 
 
-app = FastAPI(title="Hermes Mars Rover API")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Database initialization may deduplicate records. Never do it on import.
+    memory_manager.init_db()
+    yield
+
+
+app = FastAPI(title="Hermes Mars Rover API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -271,7 +277,7 @@ def _parse_drive_command(text: str) -> dict | None:
     if not t:
         return None
 
-    if "stop" in t or "halt" in t:
+    if re.match(r"^(?:please\s+)?(?:(?:emergency|immediately)\s+)?(?:stop|halt|abort)\b", t):
         return {"linear": 0.0, "angular": 0.0, "duration": 0.1, "action": "stop"}
 
     meters = _extract_first_number(t, [
@@ -335,6 +341,7 @@ def _should_try_hermes(text: str) -> bool:
         return False
 
     complex_markers = (
+        "then",
         "photo",
         "picture",
         "image",
@@ -406,13 +413,14 @@ async def _bridge_drive(linear: float, angular: float, duration: float) -> dict 
     try:
         async with aiohttp.ClientSession() as session:
             async with session.post(
-                f"{BRIDGE_URL.rstrip('/')}/drive",
-                json={"linear": linear, "angular": angular, "duration": duration},
-                timeout=aiohttp.ClientTimeout(total=max(15, int(duration) + 10)),
+                f"{BRIDGE_URL.rstrip('/')}/safety/move",
+                json={"linear": linear, "angular": angular, "duration": duration, "source": "api"},
+                timeout=aiohttp.ClientTimeout(total=max(15, min(30, int(duration)) + 15)),
             ) as resp:
                 if resp.status != 200:
                     return None
-                return await resp.json()
+                payload = await resp.json()
+                return payload if isinstance(payload, dict) and payload.get("request_id") and isinstance(payload.get("safety"), dict) else None
     except Exception:
         return None
 
@@ -429,6 +437,23 @@ async def _bridge_status() -> dict | None:
                 return await resp.json()
     except Exception:
         return None
+
+
+async def _bridge_safety_request(method: str, path: str, *, payload: dict | None = None, token: str | None = None) -> tuple[int, dict]:
+    """Forward an operator safety request without retaining credentials."""
+    headers = {"X-Safety-Operator-Token": token} if token else {}
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.request(method, f"{BRIDGE_URL.rstrip('/')}{path}", json=payload, headers=headers, allow_redirects=False,
+                                       timeout=aiohttp.ClientTimeout(total=15)) as resp:
+                if 300 <= resp.status < 400:
+                    return 502, {"status": "error", "reason": "unexpected_bridge_redirect"}
+                data = await resp.json()
+                if not isinstance(data, dict):
+                    return 502, {"status": "error", "reason": "invalid_safety_bridge_response"}
+                return resp.status, data
+    except Exception:
+        return 502, {"status": "error", "reason": "safety_bridge_unavailable"}
 
 
 def _is_report_to_telegram_command(text: str) -> bool:
@@ -538,6 +563,11 @@ def _default_telemetry_payload() -> dict:
 
 def _fallback_telemetry_payload(last_payload: dict | None, *, sim_connected: bool | None = None) -> dict:
     payload = dict(last_payload) if isinstance(last_payload, dict) else _default_telemetry_payload()
+    # A cached pose is useful for display. Cached movement authority is not.
+    if isinstance(payload.get("safety"), dict):
+        payload["safety"] = dict(payload["safety"], ready=False, acknowledged=False,
+                                 current_risk="bridge_unavailable", stationary_observed=False,
+                                 sensor_health={})
     payload.setdefault("position", {"x": 0, "y": 0, "z": 0})
     payload.setdefault("orientation", {"roll": 0, "pitch": 0, "yaw": 0})
     payload.setdefault("velocity", {"linear": 0, "angular": 0})
@@ -622,7 +652,8 @@ async def post_command(payload: dict):
     parsed = _parse_drive_command(text)
     hermes_result = None
 
-    if _should_try_hermes(text):
+    # Explicit stop must never wait for the LLM, even if the text also mentions a mission.
+    if _should_try_hermes(text) and not (parsed and parsed.get("action") == "stop"):
         before_status = await _bridge_status()
         if before_status is not None:
             _update_live_mission(before_status)
@@ -641,9 +672,12 @@ async def post_command(payload: dict):
                 "response": hermes_result["response"],
                 "status": hermes_result["status"],
             }
+        # Do not turn a failed or ambiguous mission into an automatic drive fallback.
+        return {"response": (hermes_result or {}).get("response") or (hermes_result or {}).get("error") or "Hermes mission execution not confirmed.",
+                "status": (hermes_result or {}).get("status") or "error"}
 
     if parsed:
-        before_status = await _bridge_status()
+        before_status = None if parsed.get("action") == "stop" else await _bridge_status()
         if before_status is not None:
             _update_live_mission(before_status)
         result = await _bridge_drive(parsed["linear"], parsed["angular"], parsed["duration"])
@@ -657,6 +691,11 @@ async def post_command(payload: dict):
             pos_note = ""
             if pos:
                 pos_note = f" | position x={float(pos.get('x', 0.0)):.2f}, y={float(pos.get('y', 0.0)):.2f}"
+            if result.get("status") == "stopped":
+                return {"response": "Zero-velocity stop commands published. Motion is latched off; operator rearm required. Stationary state is not implied.", "status": "stopped", "safety": result.get("safety")}
+            if result.get("status") != "completed":
+                return {"response": f"Motion not completed: {result.get('reason') or 'safety supervisor rejected or interrupted it'}. Check safety status.",
+                        "status": result.get("status") or "error", "safety": result.get("safety")}
             return {
                 "response": (
                     f"Executed {parsed['action']}: "
@@ -666,7 +705,7 @@ async def post_command(payload: dict):
                 "status": "completed",
             }
         return {
-            "response": "Drive command parsed, but bridge /drive is unreachable.",
+            "response": "Supervised drive response unavailable. Motion outcome is not confirmed; check safety status.",
             "status": "error",
         }
 
@@ -691,7 +730,7 @@ async def post_drive(body: DriveBody):
     Compatibility endpoint used by some Hermes flows.
     Proxies directly to bridge /drive.
     """
-    before_status = await _bridge_status()
+    before_status = None if body.linear == body.angular == 0 else await _bridge_status()
     if before_status is not None:
         _update_live_mission(before_status)
     result = await _bridge_drive(body.linear, body.angular, body.duration)
@@ -703,6 +742,33 @@ async def post_drive(body: DriveBody):
     else:
         _update_live_mission(None, command_sent=True)
     return result
+
+
+@app.get("/safety")
+async def get_safety():
+    code, data = await _bridge_safety_request("GET", "/safety")
+    return JSONResponse(data, status_code=code)
+
+
+@app.get("/safety/events")
+async def get_safety_events():
+    code, data = await _bridge_safety_request("GET", "/safety/events")
+    return JSONResponse(data, status_code=code)
+
+
+@app.post("/safety/stop")
+async def post_safety_stop():
+    code, data = await _bridge_safety_request("POST", "/safety/stop")
+    return JSONResponse(data, status_code=code)
+
+
+@app.post("/safety/ack")
+@app.post("/safety/rearm")
+async def operator_action(request: Request, incident: str):
+    action = "ack" if request.url.path.endswith("/ack") else "rearm"
+    path = f"/safety/{action}?" + urlencode({"incident": incident})
+    code, data = await _bridge_safety_request("POST", path, token=request.headers.get("X-Safety-Operator-Token"))
+    return JSONResponse(data, status_code=code)
 
 
 @app.post("/transcribe")
@@ -806,18 +872,18 @@ async def get_hazards_nearby(x: float = 0.0, y: float = 0.0, radius: float = 10.
 
 @app.post("/storm/activate")
 async def storm_activate():
-    """Set global storm flag to True."""
-    global _storm_active
-    _storm_active = True
-    return {"status": "storm activated"}
+    """Activate the supervised storm stop instead of a disconnected API flag."""
+    code, data = await _bridge_safety_request("POST", "/safety/storm", payload={"active": True})
+    if code == 200 and data.get("status") == "stopped":
+        return {"status": "storm activated", "safety": data.get("safety")}
+    return JSONResponse(data, status_code=code if code != 200 else 502)
 
 
 @app.post("/storm/deactivate")
-async def storm_deactivate():
-    """Set global storm flag to False."""
-    global _storm_active
-    _storm_active = False
-    return {"status": "storm deactivated"}
+async def storm_deactivate(request: Request):
+    """Clear the storm trigger with operator authorization; the latch remains."""
+    code, data = await _bridge_safety_request("POST", "/safety/storm", payload={"active": False}, token=request.headers.get("X-Safety-Operator-Token"))
+    return JSONResponse(data, status_code=code)
 
 
 @app.get("/skills")

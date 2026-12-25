@@ -28,6 +28,7 @@ if [ -f "$REPO_ROOT/.env" ]; then
 fi
 
 # If home channel is not set, default to first allowed Telegram user (DM).
+unset HERMES_SAFETY_OPERATOR_TOKEN
 if [ -z "${TELEGRAM_HOME_CHANNEL:-}" ] && [ -n "${TELEGRAM_ALLOWED_USERS:-}" ]; then
   export TELEGRAM_HOME_CHANNEL="${TELEGRAM_ALLOWED_USERS%%,*}"
 fi

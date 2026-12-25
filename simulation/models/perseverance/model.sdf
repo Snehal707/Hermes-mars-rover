@@ -16,18 +16,19 @@
       </inertial>
       <collision name="base_link_collision">
         <geometry>
-          <box><size>1.2 1.0 0.6</size></box>
+          <mesh>
+            <uri>resources/perseverance.dae</uri>
+          </mesh>
         </geometry>
-        <surface>
-          <friction>
-            <ode><mu>0.5</mu><mu2>1.0</mu2></ode>
-          </friction>
-        </surface>
       </collision>
-      <!-- Box visual so sim loads without mesh; add resources/perseverance.dae for real rover mesh -->
+      <!-- Real Perseverance mesh from NASA asset package. -->
       <visual name="base_visual">
+        <!-- Reserve bit 1 for the rover body so its own lidar sees past the mast. -->
+        <visibility_flags>2</visibility_flags>
         <geometry>
-          <box><size>1.2 1.0 0.6</size></box>
+          <mesh>
+            <uri>resources/perseverance.dae</uri>
+          </mesh>
         </geometry>
       </visual>
 
@@ -124,11 +125,60 @@
       </sensor>
 
       <!-- === SUPERCAM LIDAR === -->
+      <!-- Separate forward depth stream. Exclude only the chassis visibility bit. -->
+      <sensor name="guard_depth" type="depth_camera">
+        <pose>0.3 0 2.1 0 0.12 0</pose>
+        <always_on>1</always_on><update_rate>10</update_rate>
+        <camera name="guard_depth">
+          <visibility_mask>4294967293</visibility_mask>
+          <horizontal_fov>1.45</horizontal_fov>
+          <image><width>32</width><height>24</height><format>R_FLOAT32</format></image>
+          <clip><near>0.05</near><far>20</far></clip>
+        </camera>
+        <topic>/rover/guard_depth</topic>
+      </sensor>
+      <sensor name="lower_scan" type="gpu_lidar">
+        <pose>0.3 0 1.18 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <lidar>
+          <!-- Exclude only the body bit. Keep all rays and normal world visuals. -->
+          <visibility_mask>4294967293</visibility_mask>
+          <scan>
+            <horizontal>
+              <samples>121</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.95</min_angle>
+              <max_angle>0.95</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>5</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.26</min_angle>
+              <max_angle>0.06</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>100</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.02</stddev>
+          </noise>
+        </lidar>
+        <topic>/rover/lower_scan</topic>
+        <visualize>true</visualize>
+      </sensor>
       <sensor name="supercam_lidar" type="gpu_lidar">
         <pose>0.3 0 2.1 0 0 0</pose>
         <always_on>1</always_on>
         <update_rate>10</update_rate>
         <lidar>
+          <!-- Exclude only the body bit. Keep all rays and normal world visuals. -->
+          <visibility_mask>4294967293</visibility_mask>
           <scan>
             <horizontal>
               <samples>360</samples>
@@ -190,7 +240,12 @@
         </surface>
       </collision>
       <visual name="left_wheel1_visual">
+        <pose>0 0 0 0 1.5707963267948966 0</pose>
         <geometry><cylinder><radius>0.27</radius><length>0.33</length></cylinder></geometry>
+        <material>
+          <ambient>0.06 0.06 0.07 1</ambient>
+          <diffuse>0.11 0.11 0.12 1</diffuse>
+        </material>
       </visual>
     </link>
     <link name="left_wheel2">
@@ -213,7 +268,12 @@
         </surface>
       </collision>
       <visual name="left_wheel2_visual">
+        <pose>0 0 0 0 1.5707963267948966 0</pose>
         <geometry><cylinder><radius>0.27</radius><length>0.33</length></cylinder></geometry>
+        <material>
+          <ambient>0.06 0.06 0.07 1</ambient>
+          <diffuse>0.11 0.11 0.12 1</diffuse>
+        </material>
       </visual>
     </link>
     <link name="left_wheel3">
@@ -236,7 +296,12 @@
         </surface>
       </collision>
       <visual name="left_wheel3_visual">
+        <pose>0 0 0 0 1.5707963267948966 0</pose>
         <geometry><cylinder><radius>0.27</radius><length>0.33</length></cylinder></geometry>
+        <material>
+          <ambient>0.06 0.06 0.07 1</ambient>
+          <diffuse>0.11 0.11 0.12 1</diffuse>
+        </material>
       </visual>
     </link>
 
@@ -261,7 +326,12 @@
         </surface>
       </collision>
       <visual name="right_wheel1_visual">
+        <pose>0 0 0 0 1.5707963267948966 0</pose>
         <geometry><cylinder><radius>0.27</radius><length>0.33</length></cylinder></geometry>
+        <material>
+          <ambient>0.06 0.06 0.07 1</ambient>
+          <diffuse>0.11 0.11 0.12 1</diffuse>
+        </material>
       </visual>
     </link>
     <link name="right_wheel2">
@@ -284,7 +354,12 @@
         </surface>
       </collision>
       <visual name="right_wheel2_visual">
+        <pose>0 0 0 0 1.5707963267948966 0</pose>
         <geometry><cylinder><radius>0.27</radius><length>0.33</length></cylinder></geometry>
+        <material>
+          <ambient>0.06 0.06 0.07 1</ambient>
+          <diffuse>0.11 0.11 0.12 1</diffuse>
+        </material>
       </visual>
     </link>
     <link name="right_wheel3">
@@ -307,46 +382,63 @@
         </surface>
       </collision>
       <visual name="right_wheel3_visual">
+        <pose>0 0 0 0 1.5707963267948966 0</pose>
         <geometry><cylinder><radius>0.27</radius><length>0.33</length></cylinder></geometry>
+        <material>
+          <ambient>0.06 0.06 0.07 1</ambient>
+          <diffuse>0.11 0.11 0.12 1</diffuse>
+        </material>
       </visual>
     </link>
 
-    <!-- Revolute joints: parent base_link, child wheel, axis Y for rolling -->
+    <!-- Revolute joints: parent base_link, child wheel, axis X for rolling -->
     <joint name="left_wheel1_j" type="revolute">
       <parent>base_link</parent>
       <child>left_wheel1</child>
-      <axis><xyz expressed_in="__model__">0 1 0</xyz></axis>
-      <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
     </joint>
     <joint name="left_wheel2_j" type="revolute">
       <parent>base_link</parent>
       <child>left_wheel2</child>
-      <axis><xyz expressed_in="__model__">0 1 0</xyz></axis>
-      <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
     </joint>
     <joint name="left_wheel3_j" type="revolute">
       <parent>base_link</parent>
       <child>left_wheel3</child>
-      <axis><xyz expressed_in="__model__">0 1 0</xyz></axis>
-      <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
     </joint>
     <joint name="right_wheel1_j" type="revolute">
       <parent>base_link</parent>
       <child>right_wheel1</child>
-      <axis><xyz expressed_in="__model__">0 1 0</xyz></axis>
-      <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
     </joint>
     <joint name="right_wheel2_j" type="revolute">
       <parent>base_link</parent>
       <child>right_wheel2</child>
-      <axis><xyz expressed_in="__model__">0 1 0</xyz></axis>
-      <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
     </joint>
     <joint name="right_wheel3_j" type="revolute">
       <parent>base_link</parent>
       <child>right_wheel3</child>
-      <axis><xyz expressed_in="__model__">0 1 0</xyz></axis>
-      <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+      </axis>
     </joint>
 
     <!-- === DIFFERENTIAL DRIVE PLUGIN === -->

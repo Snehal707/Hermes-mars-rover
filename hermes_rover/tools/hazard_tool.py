@@ -25,5 +25,5 @@ async def execute(**kwargs) -> str:
         actions.append(h.get("action", "Stop and assess."))
     return json.dumps({
         "hazards": hazards,
-        "recommended_actions": actions if actions else ["No hazards detected. Safe to proceed."],
+        "recommended_actions": actions if actions else ["No hazard reported by the current supervisor snapshot. Every movement still requires a fresh supervisor decision."],
     })
