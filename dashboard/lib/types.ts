@@ -9,6 +9,11 @@ export interface RoverTelemetry {
 }
 
 export interface SafetyState {
+  navcam_repeated: boolean;
+  imu_tilt_rad: number | null;
+  sensor_age_s: Partial<Record<Channel, number | null>>;
+  recent_events: GateEvent[];
+  ack_remaining_s: number;
   incident_id: string | null;
   acknowledged: boolean;
   current_risk: string | null;
@@ -60,4 +65,15 @@ export interface Skill {
 export interface CommandResponse {
   response: string;
   status: string;
+}
+
+export type Channel = keyof SafetyState["sensor_health"];
+
+export interface GateEvent {
+  sequence: number;
+  event: string;
+  allowed?: boolean;
+  reason?: string;
+  status?: string;
+  age_s: number;
 }

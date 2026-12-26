@@ -43,6 +43,7 @@ def wait(check, timeout=30):
 
 def start(stack, app, port):
     sock = stack.enter_context(socket.socket())
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     sock.bind(("127.0.0.1", port))
     server = uvicorn.Server(uvicorn.Config(app, log_level="error", loop="asyncio"))
     thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
@@ -52,7 +53,7 @@ def start(stack, app, port):
     wait(lambda: server.started)
 
 
-def exercise(stack, b, client, token, out, tmp, record, observer):
+def exercise(stack, b, client, token, out, tmp, record, observer, screenshots):
     from bridge.safety_supervisor import parse_odom_speed
     latest = {}
     fault = threading.Event()
@@ -111,7 +112,7 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     browser = pw.chromium.launch()
     stack.callback(browser.close)
     out["chromium"] = browser.version
-    size = {"width": 1536, "height": 864}
+    size = {"width": 1600, "height": 1000}
     options = dict(record_video_dir=str(tmp), record_video_size=size) if record else {}
     context = browser.new_context(viewport=size, **options)
     # Keep the browser within the disposable loopback stack.
@@ -119,19 +120,42 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
         (UI + "/", API + "/")) else route.abort())
     stack.callback(context.close)
     page = context.new_page()
-    page.set_default_timeout(16000)
+    page.set_default_timeout(24000)
     page.goto(UI)
     page.get_by_text("Motion ready", exact=True).wait_for()
     # Documentary overlays in the test browser. All controls and requests are live.
     from PIL import Image
-    braking = json.loads(Path("reports/v5/stopping1.json").read_text())
-    require(braking["passed"], "missing stopping evidence")
-    exterior = base64.b64encode(Path("reports/v5/exterior.png").read_bytes()).decode()
+    def image_url(filename):
+        return "data:image/png;base64," + base64.b64encode(Path(filename).read_bytes()).decode()
+
+    def shot(label):
+        if screenshots:
+            screenshots.mkdir(exist_ok=True, parents=True)
+            style = page.add_style_tag(content="#narrative {display:none!important}")
+            page.screenshot(path=screenshots / (label + ".png"), full_page=True)
+            style.evaluate("el => el.remove()")
+
+    def summary(trial):
+        return dict(range=trial["original_lidar_m"], observed=[pair[0] for pair in trial["observed"]],
+                    unsafe=bool(trial["nonzero"] and trial["mode"] != "clear"))
+
+    v5 = json.loads(Path("reports/v5/focus-708.json").read_text())
+    v6 = json.loads(Path("reports/v6/worlds/708-1.json").read_text())
+    old, new = v5["cases"][4], v6["cases"][4]
+    require(old["target_world_xy"] == new["target_world_xy"] and old["nonzero"] and not new["nonzero"]
+            and new["decision"]["reason"] == "navcam_frame_replayed", "unmatched comparison")
+    control, missed = v6["cases"][1], v6["cases"][5]
+    require(control["mode"] == "clear" and control["nonzero"] and missed["mode"] == "novel_all"
+            and missed["nonzero"], "wrong control or missed case")
     page.evaluate(Path("scripts/demo_overlay.js").read_text(), {
-        "exterior": "data:image/png;base64," + exterior,
-        "braking": [[t["metrics"]["approach_mps"], t["metrics"]["request_to_rest_m"]]
-                    for t in braking["trials"]]})
-    page.wait_for_timeout(3450)
+        "exterior": image_url("reports/v5/exterior.png"),
+        "pair": [dict(summary(old), label="v5", image=image_url("reports/v5/focus/708-14.png")),
+                 dict(summary(new), label="v6", image=image_url("reports/v6/frames/1/708-14.png"))],
+        "close": image_url("reports/v6/frames/1/708-11.png"),
+        "control": summary(control), "missed": summary(missed)})
+    page.wait_for_timeout(3500)
+    page.evaluate("window.compareRuns()")
+    page.wait_for_timeout(7000)
 
     def caption(step, title, copy):
         raw = json.loads(latest[b.NAVCAM_TOPIC])
@@ -142,7 +166,7 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
         page.evaluate("values => window.filmStep(values)", [step, title, copy, url])
         print(step, title, flush=True)
 
-    caption(1, "The path is clear.", "The rover is armed. Every motion request still needs a fresh safety check.")
+    caption(1, "A separate test on the live dashboard", "The path is clear. We will now falsify three ranges and keep the real camera view.")
     page.wait_for_timeout(2100)
     frozen = latest.copy()
     fault.set()
@@ -184,6 +208,9 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     out["host_alert_confirmed_at"] = time.monotonic()
     require(min(out["decision_input"].values()) >= 1, "invalid three-channel demonstration")
     out["obscured_columns"] = decision["obscured_columns"]
+    require(page.get_by_role("button", name="Send", exact=True).is_disabled(), "drive still enabled")
+    require(page.get_by_role("button", name="Rearm", exact=True).is_disabled(), "early rearm enabled")
+    shot("locked")
     caption(3, "The camera blocks motion.", "No operator responds for four seconds. The rover withholds the first drive command.")
     page.wait_for_timeout(4000)
     require(move()["status"] == "hazard_stop", "unattended request")
@@ -216,6 +243,7 @@ def exercise(stack, b, client, token, out, tmp, record, observer):
     require(click("Rearm", "rearm", token).json()["status"] == "rearmed", "rearm")
     page.get_by_text("Motion ready", exact=True).wait_for()
     mark("ready_visible")
+    shot("ready")
     caption(7, "The operator rearms.", "Healthy sensors and stationary feedback allow recovery. No drive resumes automatically.")
     page.wait_for_timeout(2600)
     before = b.get_state()["position"]["x"]
@@ -264,7 +292,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--video", type=Path)
+    parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
+    require(not args.output.exists() and not (args.video and args.video.exists()) and
+            not (args.screenshots and args.screenshots.exists()), "Keep existing attempts")
     os.chdir(ROOT)
     require(not Path(".env").exists() and not Path("hermes_rover/memory/rover_memory.db").exists(),
             "Use a fresh disposable copy without credentials or history")
@@ -275,7 +306,11 @@ def main():
     from bridge import sensor_bridge as b
     files = [MODEL, WORLD, "bridge/sensor_bridge.py", "bridge/safety_supervisor.py", "api/main.py",
              "scripts/validate_handoff.py", "scripts/demo_overlay.js", "reports/v5/exterior.png",
-             "reports/v5/stopping1.json", "scripts/validate_missed.py", "scripts/validate_gazebo_safety.py",
+             "reports/v5/focus-708.json", "reports/v5/focus/708-14.png",
+             "reports/v6/worlds/708-1.json", "reports/v6/frames/1/708-14.png", "reports/v6/frames/1/708-11.png",
+             "dashboard/app/globals.css", "dashboard/lib/health.ts", "dashboard/components/CommandInput.tsx",
+             "dashboard/components/SafetyBoard.tsx", "dashboard/components/MapView.tsx",
+             "dashboard/components/SessionTimeline.tsx", "scripts/validate_missed.py", "scripts/validate_gazebo_safety.py",
              "dashboard/package.json", "dashboard/lib/websocket.ts", "dashboard/package-lock.json", "dashboard/components/HazardAlert.tsx",
              "dashboard/app/page.tsx", "dashboard/lib/api.ts", "dashboard/lib/types.ts"]
     data = dict(environment="gazebo_browser_automation", passed=False,
@@ -293,12 +328,15 @@ def main():
             wait(lambda: ui.poll() is None and client.get(UI).status_code == 200)
             token = secrets.token_urlsafe()
             os.environ["HERMES_SAFETY_OPERATOR_TOKEN"] = token
-            exercise(stack, b, client, token, data, tmp, args.video, observer)
+            exercise(stack, b, client, token, data, tmp, args.video, observer, args.screenshots)
         data["passed"] = True
     finally:
         data["events"] = b._supervisor.events()
         if args.video and args.video.is_file() and data.get("handoff_passed"):
             data["video_sha256"] = hashlib.sha256(args.video.read_bytes()).hexdigest()
+        if args.screenshots:
+            data["screenshots"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                                   for p in sorted(args.screenshots.glob("*.png"))}
         args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 

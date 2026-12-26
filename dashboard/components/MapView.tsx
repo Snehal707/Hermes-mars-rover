@@ -36,8 +36,8 @@ export default function MapView({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Mars brown background
-    ctx.fillStyle = "#5c4033";
+    // Local coordinates with a light grid.
+    ctx.fillStyle = "#0b141e";
     ctx.fillRect(0, 0, W, H);
 
     const cx = W / 2;
@@ -65,6 +65,24 @@ export default function MapView({
       py: cy - y * pixelsPerMeter,
     });
 
+    const grid = 10 ** Math.ceil(Math.log10(36 / pixelsPerMeter));
+    const step = grid * pixelsPerMeter;
+    ctx.strokeStyle = "#233549";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = cx % step; x < W; x += step) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+    }
+    for (let y = cy % step; y < H; y += step) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#c7d8ed";
+    ctx.font = "16px monospace";
+    ctx.fillText("Grid " + grid + " m", 16, 26);
+
     // Origin marker (0,0)
     ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
     ctx.lineWidth = 1;
@@ -77,7 +95,7 @@ export default function MapView({
 
     // Draw path (last 500 positions)
     if (positionHistory.length >= 2) {
-      ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+      ctx.strokeStyle = "#6ae3bd";
       ctx.lineWidth = 1;
       ctx.beginPath();
       const first = positionHistory[0];
@@ -120,7 +138,7 @@ export default function MapView({
   return (
     <div className="bg-stone-900 border border-stone-800 rounded-lg p-4">
       <h3 className="text-amber-100 font-semibold mb-1">Map</h3>
-      <div className="text-[11px] text-stone-400 mb-2 font-mono">
+      <div className="text-sm text-stone-400 mb-2 font-mono">
         Pos: {formatMeters(roverX)}, {formatMeters(roverY)} m
       </div>
       <canvas

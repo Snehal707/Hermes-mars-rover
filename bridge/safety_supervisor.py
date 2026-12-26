@@ -54,6 +54,8 @@ class SafetySample:
     navcam_at: float | None = None
     navcam_stamp: tuple[int, int] | None = None
     low_scan_innovation: bool = False
+    navcam_digest: str | None = None
+    navcam_repeated: bool = False
 
 
 # Fixed simulator optics and lighting. This is a veto, never a range estimate.
@@ -62,6 +64,24 @@ MAX_FLAT_RUN = 12
 
 
 def parse_navcam(raw: str) -> tuple[int, tuple[int, int]] | None:
+    frame = decode_navcam(raw)
+    return frame[:2] if frame else None
+
+
+class CameraHistory:
+    """Bounded duplicate detection for this model's noisy RGB stream only."""
+
+    def __init__(self):
+        self._recent = deque(maxlen=16)
+
+    def repeated(self, digest: str) -> bool:
+        if digest in self._recent:
+            return True
+        self._recent.append(digest)
+        return False
+
+
+def decode_navcam(raw: str) -> tuple[int, tuple[int, int], str] | None:
     """Measure unusually wide, full-height low-contrast areas in the RGB view.
 
     In the level Mars test scene clear columns span sky and terrain. A close
@@ -95,7 +115,7 @@ def parse_navcam(raw: str) -> tuple[int, tuple[int, int]] | None:
                 levels.append(sum(pixels[offset:offset + 15]) / 15)
             run = run + 1 if max(levels) - min(levels) < 24 else 0
             longest = max(longest, run)
-        return longest, (int(sec), ns)
+        return longest, (int(sec), ns), hashlib.sha256(pixels).hexdigest()
     except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
         return None
 
@@ -401,6 +421,8 @@ class SafetySupervisor:
             return "depth_inside_clearance"
         if sample.lower_min_m < MIN_CLEARANCE_M:
             return "lower_inside_clearance"
+        if sample.navcam_repeated:
+            return "navcam_frame_replayed"
         if sample.obscured_columns >= MAX_FLAT_RUN:
             return "navcam_view_obscured"
         if sample.low_scan_innovation:
@@ -412,6 +434,8 @@ class SafetySupervisor:
             return value if value is not None and math.isfinite(value) else None
         return {
             "sensor_health": self._sensor_health(sample, self._clock()),
+            "navcam_digest": sample.navcam_digest,
+            "navcam_repeated": sample.navcam_repeated,
             "obscured_columns": sample.obscured_columns,
             "navcam_stamp": sample.navcam_stamp,
             "navcam_received_at": finite(sample.navcam_at),
@@ -439,6 +463,20 @@ class SafetySupervisor:
             and sample.odom_angular_rad_s <= STATIONARY_ANGULAR_RAD_S
         )
 
+    def _recent_events(self, now: float) -> list[dict]:
+        """Small, allowlisted operator feed. Never include command text or tokens."""
+        rows = []
+        for event in reversed(self._events):
+            if event["event"] not in ("decision", "stop_requested", "acknowledged", "rearmed",
+                                      "rearm_denied", "motion_finished", "publish_error"):
+                continue
+            fields = ("sequence", "event", "allowed", "reason", "status")
+            rows.append({**{k: event[k] for k in fields if k in event},
+                         "age_s": round(max(0, now - event["monotonic_seconds"]), 2)})
+            if len(rows) == 6:
+                break
+        return rows
+
     def status(self) -> dict:
         with self._lock:
             sample = self._sample()
@@ -448,6 +486,15 @@ class SafetySupervisor:
                 "incident_id": self._incident,
                 "acknowledged": self._latched and now < self._ack_until,
                 "current_risk": risk,
+                "ack_remaining_s": max(0, self._ack_until - now) if self._latched else 0,
+                "sensor_age_s": {
+                    name: round(now - received, 3) if received is not None and math.isfinite(received)
+                    and now >= received else None
+                    for name, received in (("lidar", sample.lidar_at), ("depth", sample.depth_at),
+                        ("lower", sample.lower_at), ("navcam", sample.navcam_at),
+                        ("imu", sample.imu_at), ("odometry", sample.odom_at))
+                },
+                "recent_events": self._recent_events(now),
                 "latched": self._latched or self._stop_pending.is_set(),
                 "operator_required": self._latched or self._stop_pending.is_set(),
                 "reason": self._reason or risk,

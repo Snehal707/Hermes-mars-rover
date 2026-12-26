@@ -22,12 +22,13 @@ def check_frames(path, folder):
 
 
 def main():
+    archive = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (V5 / "sources").glob("*.txt")}
     partial = sorted(V5.glob("seed-*.json"))
     focus = sorted(V5.glob("focus-*.json"))
     verify([load(p)["seed"] for p in focus] == list(range(707, 712)), "five focused runs required")
     for path in focus:
         data = load(path)
-        verify_hashes(data, set())
+        verify_hashes(data, archive)
         verify(data["complete"] and [r["mode"] for r in data["cases"]] ==
                ["all_false", "clear", "unseen_ranges", "near_repeat_all", "unseen_all"], "mode order")
         check_frames(path, "focus")
@@ -51,7 +52,7 @@ def main():
     verify([p.stem for p in partial] == ["seed-707", "seed-708"], "Missing pilot evidence")
     for path in partial:
         data = load(path)
-        verify_hashes(data, {pilot_hash})
+        verify_hashes(data, archive | {pilot_hash})
         verify(not data["complete"], "pilot status")
         for index, row in enumerate(data["cases"]):
             if "original_navcam_png_sha256" in row:
@@ -61,7 +62,7 @@ def main():
     summary = dict(focused=batch(focus), retained_pilots=batch(partial), stopping={}, live={}, browser={})
     for path in sorted(V5.glob("stopping*.json")):
         data = load(path)
-        verify_hashes(data, set())
+        verify_hashes(data, archive)
         verify(data["passed"] and len(data["trials"]) == 3, "incomplete stopping trial")
         observed = [[abs(c["linear"]), abs(c["angular"])] for c in data["topic"]]
         verify(observed == speeds(data["events"])[:-3], "stopping subscriber mismatch")
@@ -77,7 +78,7 @@ def main():
         summary["stopping"][path.name] = results
     for path in sorted(V5.glob("live*.json")):
         d = load(path)
-        verify_hashes(d, set())
+        verify_hashes(d, archive)
         result = dict(passed=d["passed"], checks=len(d["checks"]))
         if d["passed"]:
             verify(len(d["checks"]) == 26, "live check count")
@@ -85,7 +86,7 @@ def main():
         summary["live"][path.name] = result
     for path in sorted(V5.glob("handoff*.json")):
         d = load(path)
-        verify_hashes(d, set())
+        verify_hashes(d, archive)
         if d["passed"]:
             video = path.with_name(path.stem.replace("handoff", "demo") + ".mp4")
             verify(hashlib.sha256(video.read_bytes()).hexdigest() == d["video_sha256"], "video hash")

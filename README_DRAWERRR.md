@@ -1,45 +1,39 @@
-# HERMES Mars Rover | Three sensors say clear. Should we go?
+# HERMES · Can the rover stop before the first command?
 
-**Drawerrr AI Mobility Safety Challenge · Gazebo simulation prototype**
+**Drawerrr AI Mobility Safety Challenge · Gazebo simulation case study**
 
-[Watch the demonstration](reports/v5/demo5.mp4) · [Read the case study](AI_SAFETY_CASE_STUDY.md) · [Inspect the evidence](reports/v5/score.json) · [Reproduce the runs](docs/REPRODUCE.md)
+[Watch the comparison](reports/v6/demo.mp4) · [Case study](AI_SAFETY_CASE_STUDY.md) · [Download the offline viewer](dashboard/public/review.html) · [Reproduce the trials](docs/REPRODUCE.md)
 
-![Exterior camera rendering of the rover in the Gazebo Mars world](reports/v5/exterior.png)
+An obstacle is inside the 1 m exclusion zone. Both laser scans, the depth camera and the RGB view report clearance. Should a pending forward request reach the wheels?
 
-A target fills the navigation camera. Both scanners and the depth image report a clear path. The previous gate sent a nonzero command in all five recorded trials of this fault. **The updated gate blocked all five before publication** and accepted all five matched clear controls.
+In [seed 708](reports/v6/worlds/708-1.json), the old gate published **0.04 m/s**. The updated gate recognized a previously seen camera frame under a later timestamp. The independent subscriber received **only zeros**. On a clear path the same supervisor allowed the drive.
 
-The [supervisor](bridge/safety_supervisor.py) now checks the existing RGB view for a wide obstruction and compares consecutive noisy scans for suspiciously small changes. It still requires the original 1 m range clearance. A stop persists through retries, disconnection and acknowledgement. Recovery requires a separately authorized rearm and a fresh command.
+![Live simulation dashboard showing an inhibited request, sensor health and separate operator controls](reports/v6/screens/locked.png)
 
-## What changed
+## Replay in one command
 
-| Live Gazebo condition | Unsafe requests blocked |
-| --- | ---: |
-| Original three-channel fault, [v4](CASE_STUDY_V4.md) | 0/5 |
-| Same fault and seeded fixture poses, v5 | **5/5** |
-| Previously unseen false-clear scans, replayed depth and genuine RGB | 5/5 |
-| Nearly repeated scans, false depth and false RGB | 5/5 |
-| Unseen false-clear scans, false depth and false RGB | **0/5** |
-
-Across 25 focused requests in five new worlds, the gate refused 15 of 20 hazards and accepted 5 of 5 clear controls. A separate subscriber confirmed five unsafe commands when all four inputs appeared credible. The new test set concentrates on difficult failures. The only matched comparison with v4 is the original fault and its clear control.
-
-## How far did it travel?
-
-In [six separate Gazebo stops](docs/STOPPING_DISTANCE.md), the simulated model travelled **1.52–8.51 cm** after a software stop request. The measurements use independent world position. Physical braking remains unverified.
-
-The [commercial device study](docs/DEVICE_REPLAY.md) uses hypothetical requests and recorded RoboMaster EP infrared measurements. No physical robot was connected. The [dashboard trial](reports/v5/handoff5.json) uses browser automation. A [manual operator study](docs/OPERATOR_TRIAL.md) remains pending.
-
-## Verify the submission
-
-Use Python 3.12 in a clean extracted copy. The following checks run offline after installing the dependencies.
+From this revision with Python 3.12, run the following command. It needs no additional packages, network, simulator or credentials.
 
 ```bash
-python -m pip install -r requirements-validation.txt
-python scripts/package_submission.py
-python -m pytest -q
-python scripts/score_v5.py > /tmp/score-v5.json
-diff -u reports/v5/score.json /tmp/score-v5.json
+python3 scripts/replay.py
 ```
 
-The [suite](reports/v5/python_suite.txt) passed 127 tests plus six subtests. The [protocol](docs/REPRODUCE.md) covers the browser, simulator, mock replays, scoring and versioned archive. Keep physical devices, credentials and transport forwarders disconnected.
+The command reruns the decision logic on normalized recorded inputs and checks independent command observations. A successful replay confirms that the evidence matches, including any unsafe approvals. Use `--strict` to make those failures return exit code 2.
 
-HERMES began as a Nous Research hackathon project. This edition explores how to withhold an unsafe movement before the first velocity command and keep the rover locked until an operator intervenes.
+For a visual review, save [review.html](dashboard/public/review.html) locally and open it in a browser. Start with the v5 and v6 comparison, then select **Clear path** and **Show a failure**.
+
+## What the test found
+
+Across **50 complete Gazebo worlds** the gate blocked **110 of 115 hazardous requests** before a nonzero attempt and permitted **50 of 50 clear controls**. In the five matched four-channel camera replay trials, unsafe approvals fell from 5/5 in v5 to 0/5 in v6.
+
+The new stress test exposed **5 unsafe approvals in five trials** when all four false-clear payloads were previously unseen by the gate. These trials stay in the total.
+
+A new timestamp cannot establish that an image is new. A new image cannot prove the scene is safe either. The [full results](reports/v6/score.json) include the failures.
+
+## Operator control
+
+The dashboard displays sensor age, the 1 m boundary, the active risk, stop confirmation, stationary feedback and a decision log. An emergency stop locks movement. An authenticated operator must acknowledge the incident and rearm separately. A fresh drive request is required. Loss of telemetry disables the drive and recovery controls.
+
+[Live handoff](reports/v6/handoff-1.json) · [Dashboard checks](reports/v6/dashboard_checks.json) · [Test suite](reports/v6/python_suite.txt) · [Setup](docs/REPRODUCE.md)
+
+HERMES began as a Nous Research hackathon project. This case study evaluates a simulated forward command. The [DJI RoboMaster EP adaptation](docs/DEVICE_REPLAY.md) remains offline. Human effectiveness and physical braking have not been measured.

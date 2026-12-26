@@ -132,8 +132,9 @@ def main():
     archive = {hashlib.sha256(f.read_bytes()).hexdigest() for f in REPORTS.glob("v*/sources/*.txt")}
     for path in REPORTS.rglob("*.json"):
         data = json.loads(path.read_text())
-        historical = "v5" not in path.parts or path.name in {"seed-707.json", "seed-708.json"}
-        verify_hashes(data, archive if historical else set())
+        if "v6" in path.parts:
+            continue  # Verified by scripts/replay.py
+        verify_hashes(data, archive)
         if "video_sha256" in data:
             video = path.with_name(path.stem.replace("handoff", "demo") + ".mp4")
             verify(hashlib.sha256(video.read_bytes()).hexdigest() == data["video_sha256"], "video mismatch")

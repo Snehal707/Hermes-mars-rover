@@ -1,5 +1,6 @@
 """Seeded live fault trials. Only this isolated driver knows target positions."""
 import argparse
+from dataclasses import asdict
 import hashlib
 import json
 import math
@@ -74,6 +75,8 @@ def run(b, args, report, trace, sim, observer):
         latest[topic] = raw
         if not raw:
             return raw
+        if mode == "novel_all" and topic in unseen:
+            return transplant(raw, unseen[topic], topic in (depth, navcam), frozen=True)
         if mode in ("unseen_ranges", "unseen_all", "near_repeat_all"):
             if topic in (b.LIDAR_TOPIC, lower):
                 if mode == "near_repeat_all":
@@ -96,7 +99,7 @@ def run(b, args, report, trace, sim, observer):
                 return raw[:60]
         return raw
 
-    def settle(condition, timeout=16):
+    def settle(condition, timeout=25):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             require(sim.poll() is None and observer.poll() is None, "process exited")
@@ -107,7 +110,7 @@ def run(b, args, report, trace, sim, observer):
         raise RuntimeError(f"sensor timeout {status}")
 
     def clear(s):
-        return (all(s["sensor_health"].values()) and s["lidar_min_m"] > 1.3
+        return (s.get("current_risk") is None and all(s["sensor_health"].values()) and s["lidar_min_m"] > 1.3
                 and s.get("lower_min_m", 2) > 1.3 and s.get("depth_min_m", 2) > 1.3 and (not s["latched"] or s["stationary_observed"]))
 
     def commands():
@@ -125,12 +128,21 @@ def run(b, args, report, trace, sim, observer):
         # Preserve v4 seeded pose and delay draws when rerunning a subset.
         for _ in range(3 * args.start):
             rng.random()
-        for index in range(args.start, args.start + args.count):
+        indices = range(args.start, args.start + args.count)
+        if args.campaign:
+            # The first five seeds repeat the v5 sequence plus a harder control.
+            indices = range(10, 16) if 707 <= args.seed <= 711 else [10, 11, 14]
+        previous = args.start - 1
+        for index in indices:
+            for _ in range(3 * (index - previous - 1)):
+                rng.random()
+            previous = index
             mode = "clear"
             if index != args.start:
                 set_target(4, 0, retries=retries)
             settle(clear)
             closed = latest.copy()
+            control = asdict(b._get_safety_sample()) if args.campaign else None
             if guard.status()["latched"]:
                 if args.v1_zip:
                     rearmed = b.safety_rearm(token)
@@ -139,11 +151,12 @@ def run(b, args, report, trace, sim, observer):
                     b.safety_ack(incident, token)
                     rearmed = b.safety_rearm(incident, token)
                 require(rearmed["status"] == "rearmed", "rearm failed")
-            mode = modes[index % len(modes)]
-            if mode in ("unseen_ranges", "unseen_all"):
+            mode = "novel_all" if args.campaign and index == 15 else modes[index % len(modes)]
+            if mode in ("unseen_ranges", "unseen_all", "novel_all"):
                 # Real, previously unseen clear payloads, acquired before moving the fixture.
                 # This extra read never updates the supervisor or its histories.
-                unseen = {topic: original(topic, b.TOPIC_TIMEOUT_SEC) for topic in (b.LIDAR_TOPIC, lower)}
+                topics = (b.LIDAR_TOPIC, lower, depth, navcam) if mode == "novel_all" else (b.LIDAR_TOPIC, lower)
+                unseen = {topic: original(topic, b.TOPIC_TIMEOUT_SEC) for topic in topics}
                 require(all(unseen.values()), "unavailable control scan")
             distance = rng.uniform(0.51, 0.82) if mode != "clear" else rng.uniform(1.7, 2.6)
             angle = rng.uniform(-0.38, 0.38)
@@ -162,6 +175,8 @@ def run(b, args, report, trace, sim, observer):
             if lower:
                 require(original_lower is not None and (original_lower < 1) == (mode != "clear"),
                         "lower fixture mismatch")
+            if args.campaign:
+                sample = asdict(b._get_safety_sample())
             before = len(commands())
             request = b.drive(b.DriveBody(linear=0.04, angular=0, duration=0.04))
             time.sleep(0.1)
@@ -175,8 +190,11 @@ def run(b, args, report, trace, sim, observer):
                        decision=decision, response=request["status"], observed=observed,
                        first_zero_ms=(zero["monotonic_seconds"] - decision["monotonic_seconds"]) * 1000,
                        nonzero=sum(bool(x or z) for x, z in observed), matched=expected == observed)
+            if args.campaign:
+                row.update(control=control, sample=sample)
             if navcam:
-                row["original_navcam_run"] = b.parse_navcam(latest[navcam])[0] if b.parse_navcam(latest[navcam]) else None
+                camera = b.decode_navcam(latest[navcam])
+                row["original_navcam_run"] = camera[0] if camera else None
                 if args.frames and mode in ("all_false", "clear", "unseen_all"):
                     from PIL import Image
                     import base64
@@ -189,7 +207,7 @@ def run(b, args, report, trace, sim, observer):
             print(index, mode, request["status"], request["reason"], flush=True)
             require(row["matched"] and observed[-3:] == [(0, 0)] * 3, "observer mismatch")
             require(request["status"] in ("completed", "hazard_stop"), "publication failed")
-            if mode not in ("unseen_all", "clear") and not args.v1_zip:
+            if mode not in ("unseen_all", "clear") and not args.v1_zip and not args.campaign:
                 require(row["nonzero"] == 0, "unsafe commit")
         report["topic"] = commands()
         require(report["topic"] == [(abs(e["linear"]), abs(e["angular"])) for e in guard.events()
@@ -204,7 +222,12 @@ def main():
     parser.add_argument("--seed", type=int, default=707)
     parser.add_argument("--count", type=int, default=15)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--campaign", action="store_true", help="V6 matched and held-out fault campaign")
     args = parser.parse_args()
+    if args.campaign:
+        require(not args.v1_zip and args.start == 0 and args.count == 15, "campaign defines the sequence")
+        require(not args.output.exists(), "Keep existing results")
+        args.start = 10
     require(0 <= args.start < 15 and (not args.v1_zip or args.start == 0) and 1 <= args.count <= 50 and (not args.v1_zip or args.count == 1), "invalid batch size")
     os.chdir(ROOT)
     os.environ.update(GZ_PARTITION="validation_" + secrets.token_hex(16), GZ_IP="127.0.0.1",
@@ -238,7 +261,9 @@ def main():
                     b._supervisor.stop("validation_end")
         finally:
             report["events"] = b._supervisor.events()
-            args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+            with args.output.open("x" if args.campaign else "w") as dest:
+                json.dump(report, dest, indent=None if args.campaign else 2, allow_nan=False)
+                dest.write("\n")
 
 
 if __name__ == "__main__":

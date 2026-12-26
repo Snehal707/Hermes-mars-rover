@@ -1,0 +1,153 @@
+"""Chromium layout and fail-closed UI regression checks, using local mock transport only."""
+import argparse
+from contextlib import ExitStack
+from dataclasses import replace
+import json
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from bridge.safety_supervisor import SafetySample, SafetySupervisor
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def states():
+    world = json.loads((ROOT / "reports/v6/worlds/708-1.json").read_text())
+    row = world["cases"][4]
+    sample = SafetySample(**row["sample"])
+    now = [row["decision"]["monotonic_seconds"]]
+
+    def sleep(seconds):
+        now[0] += seconds
+
+    gate = SafetySupervisor(lambda *_: None, lambda: sample, environment="mock",
+                            clock=lambda: now[0], sleep=sleep)
+    result = gate.move(.04, 0, .04)
+    incident = result["safety"]["incident_id"]
+    sample = replace(sample, odom_at=now[0])
+    locked = gate.status()
+    gate.acknowledge(incident)
+    unsafe = gate.status()
+    sample = replace(sample, navcam_repeated=False, navcam_digest=None)
+    ack = gate.status()
+    require(gate.rearm(incident)["status"] == "rearmed", "mock rearm")
+    ready = gate.status()
+    return locked, unsafe, ack, ready
+
+
+def exercise(page, url, folder):
+    streams = []
+    errors = []
+    outgoing = []
+
+    def serve(route):
+        r = route.request
+        if r.url.startswith(url + "/"):
+            return route.continue_()
+        if r.method == "POST":
+            outgoing.append(r.url.split("?")[0].split("/")[-1])
+        route.fulfill(json={"sessions": [], "hazards": [], "status": "stopped"},
+                      headers={"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*"})
+
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.route("**/*", serve)
+    page.route_web_socket("**/ws/stream", lambda ws: streams.append(ws))
+    page.goto(url)
+    page.get_by_text("Telemetry disconnected", exact=True).wait_for()
+    for _ in range(100):
+        if streams:
+            break
+        page.wait_for_timeout(50)
+    require(streams, "no socket")
+    drive = page.get_by_role("button", name="Send", exact=True)
+    stop = page.get_by_role("button", name="Emergency stop", exact=True)
+    field = page.get_by_label("Safety operator token")
+    rearm = page.get_by_role("button", name="Rearm", exact=True)
+    require(drive.is_disabled() and stop.is_enabled(), "initial state")
+
+    def send(state):
+        streams[-1].send(json.dumps(dict(safety=state, sim_connected=True,
+            position=dict(x=.123,y=0,z=0), velocity=dict(linear=.0, angular=0), uptime_seconds=123,
+            orientation=dict(roll=0,pitch=0,yaw=0), hazard_detected=not state["ready"])))
+        page.wait_for_timeout(130)
+
+    locked, unsafe, ack, armed = states()
+    sizes = [(1536, 960), (1280, 720), (1024, 768), (768, 900), (390, 844), (320, 720)]
+    for w, h in sizes:
+        page.set_viewport_size({"width": w, "height": h})
+        send(locked)
+        page.locator("[data-incident]").wait_for()
+        require(drive.is_disabled() and rearm.is_disabled(), "drive or rearm exposed")
+        require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"page overflows at {w}")
+        require(page.evaluate("""() => [...document.querySelectorAll('.range, .recovery-controls, .aux, .summary, .brand')]
+            .every(e => e.scrollWidth <= e.clientWidth + 1)"""), f"panel overflow at {w}")
+        page.evaluate("scrollTo(0, document.body.scrollHeight)")
+        require(stop.bounding_box()["y"] < 80, f"stop left viewport at {w}")
+        page.evaluate("scrollTo(0, 0)")
+        if folder:
+            page.screenshot(path=folder / f"mock-{w}.png", full_page=True)
+    field.fill("synthetic")
+    send(unsafe)
+    require(rearm.is_disabled(), "rearm during fault")
+    send(ack)
+    require(rearm.is_enabled() and drive.is_disabled(), "ack released drive")
+    send(dict(ack, current_risk="bridge_unavailable", sensor_health={}))
+    require(not field.count() and drive.is_disabled(), "cached telemetry trusted")
+    send(locked)
+    require(field.input_value() == "", "credential retained across link loss")
+    send(armed)
+    require(drive.is_enabled() and not rearm.count(), "drive unavailable after rearm")
+    page.wait_for_timeout(3300)
+    require(drive.is_disabled() and stop.is_enabled(), "stream watchdog")
+    stop.click()
+    page.get_by_text("Last stop request confirmed.", exact=False).wait_for(timeout=4000)
+    require(outgoing == ["stop"] and not errors, f"requests {outgoing}, errors {errors}")
+    print(json.dumps(dict(environment="mock_browser", widths=[w for w, _ in sizes],
+         checks=["initial lock", "no horizontal overflow", "sticky stop", "fault veto", "ack stays locked",
+                 "bridge fallback", "credential clearing", "rearmed", "stale stream", "emergency POST"],
+         passed=True), indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--screenshots", type=Path)
+    options = parser.parse_args()
+    if options.screenshots:
+        options.screenshots.mkdir(exist_ok=True, parents=True)
+    with ExitStack() as stack:
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+        url = f"http://127.0.0.1:{port}"
+        server = stack.enter_context(subprocess.Popen(
+            ["node", "node_modules/next/dist/bin/next", "start", "-p", str(port), "-H", "127.0.0.1"],
+            cwd=ROOT / "dashboard", stdout=subprocess.DEVNULL))
+        stack.callback(server.terminate)
+        for _ in range(100):
+            try:
+                with urlopen(url, timeout=1):
+                    break
+            except OSError:
+                time.sleep(.1)
+        require(server.poll() is None, "dashboard startup")
+        engine = stack.enter_context(sync_playwright())
+        browser = engine.chromium.launch()
+        stack.callback(browser.close)
+        page = browser.new_page()
+        page.set_default_timeout(6000)
+        exercise(page, url, options.screenshots)
+
+
+if __name__ == "__main__":
+    main()

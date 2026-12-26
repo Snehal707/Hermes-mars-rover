@@ -16,7 +16,7 @@ from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
 from bridge.safety_supervisor import (
     SafetySample, SafetySupervisor, parse_imu_tilt, parse_lidar_clearance,
-    parse_odom_speed, accept_sensor_receipt, parse_depth, parse_lower_scan, parse_navcam, source_stamp, ScanHistory,
+    parse_odom_speed, accept_sensor_receipt, parse_depth, parse_lower_scan, decode_navcam, source_stamp, ScanHistory, CameraHistory,
 )
 
 ODOM_TOPIC = "/rover/odometry"
@@ -48,6 +48,7 @@ _state = {
     "_last_ok_time": 0.0,
 }
 _safety_sample = SafetySample()
+_camera_history = CameraHistory()
 _scan_history = ScanHistory()
 _lower_history = ScanHistory()
 _last_source_stamps: dict[str, tuple[int, int]] = {}
@@ -182,7 +183,7 @@ def _poll_once() -> None:
     lower_raw, lower_received = lower_future.result()
     lower_min = parse_lower_scan(lower_raw)
     rgb_raw, rgb_received = navcam_future.result()
-    rgb = parse_navcam(rgb_raw)
+    rgb = decode_navcam(rgb_raw)
     stats_raw, _ = stats_future.result()
     try:
         pos, vel = _parse_odom(odom_raw) if odom_raw else (None, None)
@@ -212,6 +213,8 @@ def _poll_once() -> None:
         _safety_sample = SafetySample(
             obscured_columns=rgb[0] if rgb else None, navcam_at=navcam_at,
             navcam_stamp=rgb[1] if rgb else None,
+            navcam_digest=rgb[2] if rgb else None,
+            navcam_repeated=_camera_history.repeated(rgb[2]) if navcam_at is not None else False,
             low_scan_innovation=_scan_history.low_innovation and _lower_history.low_innovation,
             lower_min_m=lower_min, lower_stamp=source_stamp(lower_raw),
             lower_at=_sample_received_at("lower", lower_raw, lower_valid, lower_received),

@@ -89,17 +89,26 @@ export default function SessionTimeline() {
           <div
             key={`${s.session_id ?? "session"}-${s.start_time ?? "unknown"}-${i}`}
             className="border border-stone-800 rounded p-2 cursor-pointer hover:bg-stone-800/50"
+            role="button"
+            tabIndex={0}
+            aria-expanded={expanded === s.session_id}
+            onKeyDown={event => {
+              if (s.session_id && (event.key === "Enter" || event.key === " ")) {
+                event.preventDefault();
+                toggle(s.session_id);
+              }
+            }}
             onClick={() => s.session_id && toggle(s.session_id)}
           >
             <div className="flex justify-between text-amber-100">
               <span className="truncate">{(s.session_id ?? "unknown").slice(0, 8)}...</span>
-              <span className="text-stone-400 text-xs">{s.start_time?.slice(0, 19)}</span>
+              <span className="text-slate-300 text-sm">{s.start_time?.slice(0, 19)}</span>
             </div>
-            <div className="text-stone-400 text-xs mt-1">
-              dist: {(s.distance_traveled ?? 0).toFixed(1)}m, hazards: {s.hazards_encountered ?? 0}
+            <div className="text-slate-300 text-sm mt-1">
+              {(s.distance_traveled ?? 0).toFixed(1)} m travelled · {s.hazards_encountered ?? 0} hazards
             </div>
             {s.session_id && expanded === s.session_id && detail && (
-              <div className="mt-2 pt-2 border-t border-stone-700 text-stone-400 text-xs">
+              <div className="mt-2 pt-2 border-t border-stone-700 text-slate-300 text-sm">
                 <div>End: {detail.end_time ?? "—"}</div>
                 <div>Skills: {detail.skills_used || "—"}</div>
                 <div>Summary: {detail.summary || "—"}</div>

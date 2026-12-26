@@ -1,23 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { sendCommand, safetyStop } from "../lib/api";
 import type { CommandResponse } from "../lib/types";
 
 type Entry = { text: string; response: CommandResponse };
 
-export default function CommandInput() {
-  const [text, setText] = useState("");
-  const [history, setHistory] = useState<Entry[]>([]);
-  const [loading, setLoading] = useState(false);
+export function EmergencyStop() {
   const [stopping, setStopping] = useState(false);
   const [stopMessage, setStopMessage] = useState("");
 
+  useEffect(() => {
+    if (!stopMessage) return;
+    const timer = setTimeout(() => setStopMessage(""), 6000);
+    return () => clearTimeout(timer);
+  }, [stopMessage]);
+
   async function handleEmergencyStop() {
+    setStopMessage("");
     setStopping(true);
     try {
       const result = await safetyStop();
-      setStopMessage(result.status === "stopped" ? "Stop commands published. Operator rearm required." : "Stop publication not confirmed. Check safety status.");
+      setStopMessage(result.status === "stopped" ? "Last stop request confirmed. Check current gate state." : "Stop publication not confirmed. Check safety status.");
     } catch {
       setStopMessage("Stop publication not confirmed. Check safety status.");
     } finally {
@@ -25,9 +29,22 @@ export default function CommandInput() {
     }
   }
 
+  return <div className="emergency">
+    <button type="button" onClick={handleEmergencyStop} disabled={stopping}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8Z" stroke="currentColor" fill="none" strokeWidth="2"/><path fill="currentColor" d="M8 8h8v8H8z"/></svg>
+      {stopping ? "Requesting stop…" : "Emergency stop"}
+    </button>
+    {stopMessage && <p role="status">{stopMessage}</p>}
+  </div>;
+}
+
+export default function CommandInput({ enabled }: { enabled: boolean }) {
+  const [text, setText] = useState("");
+  const [history, setHistory] = useState<Entry[]>([]);
+  const [loading, setLoading] = useState(false);
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!text.trim() || loading) return;
+    if (!enabled || !text.trim() || loading) return;
     setLoading(true);
     try {
       const res = await sendCommand(text.trim());
@@ -41,26 +58,22 @@ export default function CommandInput() {
   }
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-lg p-4">
-      <h3 className="text-amber-100 font-semibold mb-3">Command</h3>
-      <button type="button" onClick={handleEmergencyStop} disabled={stopping} className="w-full mb-2 rounded bg-red-700 px-3 py-2 font-semibold text-white hover:bg-red-600 disabled:opacity-50">
-        {stopping ? "Requesting stop…" : "Emergency stop"}
-      </button>
-      {stopMessage && <p role="status" className="mb-2 text-xs text-red-300">{stopMessage}</p>}
+    <div className="panel command">
+      <div className="section-head"><h2>Drive command</h2><span>{enabled ? "Available" : "Inhibited"}</span></div>
       <form onSubmit={handleSubmit} className="flex gap-2">
         <input
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Enter command..."
+          aria-label="Drive command" placeholder="Enter command..."
           className="flex-1 bg-stone-800 border border-stone-700 rounded px-3 py-2 text-amber-100 placeholder-stone-500 text-sm"
-          disabled={loading}
+          disabled={loading || !enabled}
           suppressHydrationWarning
         />
         <button
           type="submit"
           className="px-4 py-2 bg-red-500/20 text-red-400 rounded hover:bg-red-500/30 text-sm font-medium"
-          disabled={loading}
+          disabled={loading || !enabled}
           suppressHydrationWarning
         >
           Send
