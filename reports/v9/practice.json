@@ -1,0 +1,12 @@
+{
+  "environment": "automated mock",
+  "participants": 0,
+  "checks": [
+    "before drive",
+    "before cue",
+    "after cue",
+    "missed",
+    "interrupted"
+  ],
+  "page_sha256": "9462b00c6746de9c0080724ad723e73d3d92158e42f41f3aad5a3aac53c02101"
+}

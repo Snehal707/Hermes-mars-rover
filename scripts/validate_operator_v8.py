@@ -20,6 +20,7 @@ from scripts.world_v7 import build
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--check-alerts", action="store_true", help="Exercise the v9 Web Audio control")
     args = parser.parse_args()
     os.chdir(ROOT)
     require(not args.output.exists() and not Path(".env").exists() and
@@ -33,6 +34,8 @@ def main():
              "bridge/witness_v8.py", "dashboard/components/Flight.tsx", "dashboard/app/globals.css", "scripts/world_v7.py", "api/main.py",
              "dashboard/app/page.tsx", "dashboard/components/GuardedDrive.tsx",
              "dashboard/components/HazardAlert.tsx", "dashboard/components/CommandInput.tsx"]
+    if args.check_alerts:
+        files.extend(["dashboard/components/OperatorSignal.tsx", "dashboard/components/OperatorSignal.module.css"])
     result = dict(environment="gazebo_browser_automation", passed=False,
                   sha256={name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in files})
     try:
@@ -60,6 +63,15 @@ def main():
             page.route("**/*", lambda r: r.continue_() if r.request.url.startswith((UI+"/", API+"/")) else r.abort())
             token = secrets.token_urlsafe()
             os.environ["HERMES_SAFETY_OPERATOR_TOKEN"] = token
+            if args.check_alerts:
+                page.add_init_script("""(() => {
+                    window.cues = 0;
+                    const start = OscillatorNode.prototype.start;
+                    OscillatorNode.prototype.start = function(...args) {
+                        start.apply(this, args);
+                        window.cues++;
+                    };
+                })()""")
             page.goto(UI)
             wait(lambda: gate.status()["current_risk"] is None and gate.status()["stationary_observed"], 45)
             preset = page.get_by_role("button", name="Request forward", exact=False)
@@ -67,6 +79,11 @@ def main():
             page.locator("img[alt='Gazebo navigation camera']").wait_for(timeout=10000)
             page.get_by_text("Mast subscribers agree", exact=True).wait_for(timeout=10000)
             result["preview_and_witness"] = True
+            if args.check_alerts:
+                require(page.evaluate("window.cues") == 0, "unexpected sound")
+                page.get_by_role("button", name="Sound off").click()
+                page.get_by_role("button", name="Sound on").wait_for()
+                require(page.evaluate("window.cues") == 1, "test sound missing")
             page.screenshot(path=args.output.with_suffix(".png"), full_page=True)
             require(preset.is_disabled(), "drive before rearm")
             field = page.get_by_label("Safety operator token")
@@ -79,6 +96,7 @@ def main():
 
             def capture(name):
                 require(not field.count() or field.input_value() == "", "credential not cleared")
+                page.evaluate("scrollTo(0,0)")
                 page.screenshot(path=args.output.with_name(name+".png"), full_page=True)
 
             result["invalid_status"] = action("Acknowledge", "ack", "invalid").status
@@ -90,6 +108,8 @@ def main():
             require(action("Rearm", "rearm", token).json()["status"] == "rearmed", "rearm refused")
             page.get_by_text("Motion ready", exact=True).wait_for()
             capture("rearmed")
+            if args.check_alerts:
+                require(page.evaluate("window.cues") == 1, "duplicate alert")
             with page.expect_response(lambda r: r.url.endswith("/drive") and r.request.method == "POST") as drive:
                 preset.click()
             result["drive"] = drive.value.json()["status"]
@@ -99,6 +119,11 @@ def main():
             require(stop.value.json()["status"] == "stopped", "stop unconfirmed")
             page.get_by_text("Motion inhibited", exact=True).wait_for()
             require(preset.is_disabled() and gate.status()["latched"], "stop did not lock")
+            if args.check_alerts:
+                page.get_by_text("Locked · review", exact=True).wait_for(timeout=5000)
+                page.wait_for_timeout(550)
+                result["scheduled_cues"] = page.evaluate("window.cues")
+                require(result["scheduled_cues"] == 2, "missing or duplicated incident alert")
             capture("stopped")
             result["events"] = gate.events()
             result["monitor"] = link.call("events")["events"]

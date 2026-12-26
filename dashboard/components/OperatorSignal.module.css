@@ -1,0 +1,29 @@
+.signal { display:flex; align-items:center; gap:14px }
+.state { display:grid; line-height:1.25 }
+.state small { color:#cbdbe6; font-size:13px }
+.state strong { color:#86e4c5; font-size:14px }
+.state[data-warning=true] strong { color:#ffbe8b }
+.sound { background:#18394d; border:1px solid #7493a5; color:white; padding:6px 10px; font-size:14px }
+.sound[aria-pressed=true] { background:#e5f2fb; color:#102535 }
+@media (max-width: 1150px) {
+  .signal { gap:8px }
+  .state { max-width:114px }
+  .signal .sound { padding-inline:6px }
+  :global(.mast-inner):has(.signal) { gap:10px }
+  :global(.mast-inner):has(.signal) > :global(.source) { display:none }
+}
+@media (max-width: 970px) {
+  :global(.mast-inner):has(.signal) nav [aria-current] { display:none }
+}
+@media (max-width: 700px) {
+  .signal { grid-area:2/1/3/3; justify-content:space-between; padding-right:108px }
+  .state { max-width:none }
+  .state strong { font-size:13px }
+  :global(.mast-inner):has(.signal) { gap:6px }
+  :global(.mast-inner):has(.signal) nav { grid-area:2/2; z-index:1 }
+}
+@media (max-width: 410px) {
+  .signal { padding-right:97px }
+  .state { max-width:100px }
+  .signal .sound { font-size:13px; padding-inline:5px }
+}

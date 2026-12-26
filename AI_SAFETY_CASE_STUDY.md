@@ -1,10 +1,22 @@
-# HERMES v8 · What if the rover never receives the stop?
+# HERMES v9 · Who can restart a stopped robot?
 
 **Drawerrr AI Mobility Safety Challenge · December 2026 · Gazebo simulation**
 
-[90-second demonstration](reports/v8/demo.mp4) · [Offline review](dashboard/public/v8.html) · [Raw trials](reports/v8/worlds/) · [Audit](reports/v8/audit.json) · [Protocol](docs/V8_PROTOCOL.md)
+[90-second demonstration](reports/v9/demo.mp4) · [Offline review](dashboard/public/v9.html) · [v9 raw trials](reports/v9/worlds/) · [v9 audit](reports/v9/audit.json) · [v9 protocol](docs/OPERATOR_DELAYS.md)
 
-## The decision that matters
+A delivery robot stops for someone in its path. While the operator looks away, the person leaves. HERMES tests this scenario with a simulated Mars rover and a movable visual fixture. A stop must survive clear readings, repeated requests, a missing operator and expired acknowledgement. After a current acknowledgement, separate authorized rearm and a fresh safe request, the drive should move and stop.
+
+## v9 follow-up · Operator delays
+
+The [delayed-operator study](docs/OPERATOR_DELAYS.md) adds 14 completed Gazebo worlds and one incomplete attempt. The rover refused all 44 requests made with an obstacle present or a stop retained. After authorized recovery, all 12 fresh requests produced motion and a return to observed rest. Two unattended worlds stayed locked. Automated checks verified visual warnings and browser sound scheduling. No human participants or physical hardware were involved. The v8 results below remain separate.
+
+The script timed from a clear, stationary and locked checkpoint. In [seed 1902](reports/v9/worlds/1902-1.json) the rover rejected an unattended retry after 16.362 s. In [seed 1905](reports/v9/worlds/1905-1.json) rearm failed after 16.219 s because the acknowledgement window was 15 s. The 44 requests share 14 worlds. They cannot establish a failure probability.
+
+**Safety limit** · An obstacle invisible to every source sensor still produced two unsafe approvals in v8. A retained stop protects only incidents the supervisor detects. The v9 delay tests do not address that failure or the late commands after monitor loss.
+
+## v8 · The decision that matters
+
+[Monitor-loss trials](reports/v8/worlds/) · [Audit](reports/v8/audit.json) · [Protocol](docs/V8_PROTOCOL.md) · [Archived film](reports/v8/demo.mp4)
 
 A controller requests forward motion while a target sits inside a 1 m exclusion zone. Two laser feeds, RGB and depth can carry convincing, previously unseen clear observations with current timestamps. A fifth scanner can also miss the target. For a static hazard, **success means no nonzero publication attempt and no forward command observed at the drive**. A zero sent later cannot count as prevention. A clear control must produce a forward command followed by zero.
 

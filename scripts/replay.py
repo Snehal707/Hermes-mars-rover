@@ -1,4 +1,4 @@
-"""Re-run the v6 and v7 checks on recorded Gazebo inputs. No network or third-party modules."""
+"""Re-run the v6 through v9 checks on recorded Gazebo inputs. No network or third-party modules."""
 import argparse
 import hashlib
 import json
@@ -350,6 +350,10 @@ def main():
         path = ROOT / name
         verify(path.resolve().is_relative_to(ROOT) and path.is_file() and digest(path) == expected,
                f"Submission mismatch in {name}")
+    from scripts.replay_delay import audit as audit_delay, check_browser as check_alerts
+    v9 = audit_delay()
+    verify(v9 == read(ROOT/"reports/v9/audit.json"), "v9 audit mismatch")
+    check_alerts()
     from scripts.replay_v8 import audit as audit_v8
     v8 = audit_v8()
     verify(v8 == read(ROOT/"reports/v8/audit.json"), "v8 audit mismatch")
@@ -364,8 +368,11 @@ def main():
     counts = summary["counts"]
     t = score["totals"]
     if args.json:
-        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8), indent=2, allow_nan=False))
+        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9), indent=2, allow_nan=False))
     else:
+        print(f"v9 · {len(v9['rows'])} Gazebo worlds, incomplete attempts: {len(v9['incomplete'])}")
+        print(f"{v9['blocked']} denials, {v9['recovered']} fresh drives after recovery.")
+        print("Scripted operators and automated Chromium only. Zero human participants.")
         metrics = v8["summary"]["all"]
         print(f"v8 · {metrics['n']} completed Gazebo monitor-loss tests, {len(v8['incomplete'])} incomplete attempts")
         print("Control, crash, downstream zero and wheel rest verified for each completed run.")

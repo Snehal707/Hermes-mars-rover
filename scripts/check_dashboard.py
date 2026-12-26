@@ -65,6 +65,15 @@ def exercise(page, url, folder):
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.route("**/*", serve)
     page.route_web_socket("**/ws/stream", lambda ws: streams.append(ws))
+    # Observe real Web Audio scheduling without assuming a working speaker.
+    page.add_init_script("""(() => {
+        window.cues = 0;
+        const start = OscillatorNode.prototype.start;
+        OscillatorNode.prototype.start = function(...args) {
+            start.apply(this, args);
+            window.cues++;
+        };
+    })()""")
     page.goto(url)
     page.get_by_text("Telemetry disconnected", exact=True).wait_for()
     for _ in range(100):
@@ -85,6 +94,32 @@ def exercise(page, url, folder):
         page.wait_for_timeout(130)
 
     locked, unsafe, ack, armed = states()
+    sound = page.get_by_role("button", name="Sound off", exact=True)
+    send(armed)
+    page.locator("header").get_by_text("Ready", exact=True).wait_for()
+    send(dict(armed, current_risk="depth_inside_clearance", ready=False))
+    page.locator("header").get_by_text("Inhibited", exact=True).wait_for()
+    require(drive.is_disabled() and not field.count(), "stale incident shown as a recovery lock")
+    send(armed)
+    require(page.evaluate("window.cues") == 0, "sound without opt-in")
+    sound.click()
+    page.get_by_role("button", name="Sound on", exact=True).wait_for()
+    require(page.evaluate("window.cues") == 1, "no test sound")
+    send(locked)
+    send(locked)
+    send(unsafe)
+    require(page.evaluate("window.cues") == 2, "repeated or missing incident sound")
+    send(dict(locked, incident_id="mock-new-incident"))
+    require(page.evaluate("window.cues") == 3, "missed new incident")
+    send(dict(locked, current_risk="bridge_unavailable"))
+    require(page.evaluate("window.cues") == 4, "stream loss warning")
+    page.get_by_role("button", name="Sound on", exact=True).click()
+    send(locked)
+    require(page.evaluate("window.cues") == 4, "sound while muted")
+    page.evaluate("window.AudioContext = undefined")
+    sound.click()
+    page.get_by_role("button", name="Retry sound").wait_for()
+    require(drive.is_disabled() and stop.is_enabled(), "missing audio changed authority")
     sizes = [(1536, 960), (1280, 720), (1024, 768), (768, 900), (390, 844), (320, 720)]
     for w, h in sizes:
         page.set_viewport_size({"width": w, "height": h})
@@ -98,6 +133,11 @@ def exercise(page, url, folder):
             decision = page.get_by_text("Drive blocked", exact=True).bounding_box()
             require(decision["y"] + decision["height"] <= h, f"Decision below fold at {w}")
         page.evaluate("scrollTo(0, document.body.scrollHeight)")
+        retry = page.get_by_role("button", name="Retry sound")
+        link = page.get_by_role("link", name="Trial review")
+        require(retry.evaluate("""el=>{const r=el.getBoundingClientRect();
+            return document.elementFromPoint(r.right-3,r.top+10)===el}"""), f"sound occluded at {w}")
+        require(link.bounding_box()["x"] >= 0, "hidden review link")
         require(stop.bounding_box()["y"] < 80, f"stop left viewport at {w}")
         page.evaluate("scrollTo(0, 0)")
         if folder:
@@ -171,7 +211,8 @@ def exercise(page, url, folder):
     page.get_by_text("Last stop request confirmed.", exact=False).wait_for(timeout=4000)
     require(outgoing == ["drive", "stop"] and not errors, f"requests {outgoing}, errors {errors}")
     print(json.dumps(dict(environment="mock_browser", widths=[w for w, _ in sizes],
-         checks=["initial lock", "no horizontal overflow", "decision visible at desktop widths",
+         checks=["prior incident cleared", "opt-in sound", "incident deduplication", "new incident", "link loss sound",
+                 "mute", "audio unavailable", "initial lock", "no horizontal overflow", "decision visible at desktop widths",
                  "detail navigation", "sub-metre rounding", "clearance history reset", "sticky stop", "fault veto", "ack stays locked",
                  "bridge fallback", "credential clearing", "rearmed", "stale stream", "emergency POST", "monitored forward preset",
                  "witness mismatch", "stale proximity", "extended display at six widths"],

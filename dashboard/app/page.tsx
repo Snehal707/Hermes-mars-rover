@@ -12,6 +12,7 @@ import MapView from "../components/MapView";
 import { Activity, Clearance, Sensors, explain } from "../components/SafetyBoard";
 import CommandInput, { EmergencyStop } from "../components/CommandInput";
 import SessionTimeline from "../components/SessionTimeline";
+import OperatorSignal from "../components/OperatorSignal";
 import HazardAlert from "../components/HazardAlert";
 
 function positionLabel(value: number) {
@@ -135,7 +136,8 @@ export default function Dashboard() {
           <span aria-current="page">Mission control</span>
           <a href="/v8.html" target="_blank" rel="noreferrer">Trial review <span aria-hidden>↗</span></a>
         </nav>
-        <span className="link-state"><i/>{online ? "Live" : "Offline"} · Gazebo</span>
+        <OperatorSignal online={online} ready={ready} active={Boolean(active)}
+          incident={s?.operator_required ? s.incident_id : null} acknowledged={s?.acknowledged}/>
         <EmergencyStop/>
       </div>
     </header>

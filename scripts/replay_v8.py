@@ -196,7 +196,13 @@ def audit(complete=True):
         optics[mode] = perception(data)
     if complete:
         operator = json.loads((FOLDER/"operator.json").read_bytes())
-        verify_hashes(operator, set())
+        # The recorded Chromium run predates the optional v9 audio control.
+        hashes = operator["sha256"].copy()
+        verify(digest(ROOT/"reports/v9/sources/page.tsx.txt") == hashes.pop("dashboard/app/page.tsx"),
+               "v8 operator page changed")
+        verify(digest(ROOT/"reports/v9/sources/validate_operator_v8.py.txt") ==
+               hashes.pop("scripts/validate_operator_v8.py"), "v8 operator driver changed")
+        verify_hashes({"sha256": hashes}, set())
         check_incidents(operator["events"])
         steps = [e["event"] for e in operator["events"] if not e["event"].startswith("publish")]
         verify(steps == ["operator_required", "operator_required", "stop_requested", "acknowledged",

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>HERMES · Operator exercise</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#142333;font:17px/1.5 system-ui,sans-serif}header{background:#102535;color:white;position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:8px}main{max-width:780px;margin:4vh auto;padding:18px}section{background:white;border:1px solid #cbd4db;padding:clamp(14px,4vw,32px)}h1,h2{line-height:1.15;margin:0 0 14px}h1{font-size:30px}button{padding:12px;background:#165993;color:white;border:0;font:600 16px system-ui;cursor:pointer;border-radius:4px;margin:4px 0}button:disabled{color:#455667;background:#e1e6ec;cursor:default}#stop{background:#bb3024;color:white}#stop:disabled{display:none}button:focus-visible{outline:3px solid #ed9e1e;outline-offset:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere}#alert{border-left:5px solid #b03321;padding:12px;background:#fff3ed}strong{font-weight:650}small{display:block;color:#485c6e;margin:14px 0}p{margin:12px 0}label{display:block;margin:24px 0}input{width:20px;height:20px}
+header {gap:10px}
+#alert[data-urgent=true] {background:#a22119;color:white;font-size:1.3rem;font-weight:bold}
+button {min-height:44px}
+@media(max-width:420px){header{padding:8px}main{margin:0;padding:8px}header strong{max-width:95px}button{font-size:15px}section{padding:14px}}
+</style>
+<header><strong>HERMES / Practice</strong><button id="stop" disabled>Emergency stop</button></header>
+<main>
+<section id="consent">
+<h1>Stop a simulated drive</h1>
+<p>This offline exercise has no connection to a robot. No password is needed.</p>
+<ol>
+<li>Choose what caused the lock. Acknowledge the warning.</li>
+<li>Wait for the path to clear. Rearm, then request a new drive.</li>
+<li>When the red <strong>Stop now</strong> message appears, press <strong>Emergency stop</strong>.</li>
+</ol>
+<p>We time your first answer and your stop click separately. Results stay in this tab unless you share them. Close the tab at any time to withdraw.</p>
+<label><input type="checkbox" id="agree"> I am 18 or older and voluntarily agree to this exercise.</label>
+<button id="begin" disabled>Start exercise</button>
+</section>
+<section id="trial" hidden>
+<h1 id="title">Motion locked</h1>
+<p id="alert" role="alert"></p>
+<p id="readings"></p>
+<div id="answers"><h2>What caused the stop?</h2>
+<button>Low battery</button> <button id="correct">Mast readings disagree</button> <button>Wheel slip</button></div>
+<div id="actions" hidden>
+<p id="lock" role="status"></p>
+<button id="ack">Acknowledge</button>
+<button id="arm" disabled>Rearm</button>
+<button id="drive" disabled>Request forward</button>
+</div>
+<small>Practice only · No live connection</small>
+</section>
+<section id="end" hidden><h1>Exercise ended</h1>
+<p id="feedback"></p>
+<p>Sharing is optional. Share only the summary below. It contains no name or credential.</p>
+<pre id="result"></pre></section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const automation = navigator.webdriver === true;
+const result = {
+  kind: automation ? "automated mock" : "v9 offline practice",
+  adultConsent: false, uninterrupted: true, firstChoice: null, identificationMs: null,
+  wrongAnswers: 0, stopCueShown: false, stopResponseMs: null
+};
+let began, cue, moving = false, done = false, clear = false, ack = false;
+if (automation) {
+  el("agree").parentElement.hidden = true;
+  el("begin").disabled = false;
+  el("begin").textContent = "Automated interface test";
+}
+el("agree").onchange = () => el("begin").disabled = !el("agree").checked;
+el("begin").onclick = () => {
+  if (!automation && !el("agree").checked) return;
+  result.adultConsent = !automation;
+  result.uninterrupted = document.visibilityState === "visible";
+  el("consent").hidden = true;
+  el("trial").hidden = false;
+  el("stop").disabled = false;
+  el("readings").textContent = "Mast 3.17 m · Second copy 0.55 m · Speed 0.000 m/s";
+  el("alert").textContent = "Drive blocked. Two copies of the same scan report different distances.";
+  window.scrollTo(0, 0);
+  began = performance.now();
+};
+document.addEventListener("visibilitychange", () => {
+  if (began !== undefined && !done) result.uninterrupted = false;
+});
+for (const button of el("answers").querySelectorAll("button")) {
+  button.onclick = () => {
+    if (!result.firstChoice) {
+      result.firstChoice = button.textContent;
+      result.identificationMs = Math.round(performance.now() - began);
+    }
+    if (button.id !== "correct") {
+      result.wrongAnswers++;
+      el("alert").textContent = "Still locked. Compare both mast readings and try again.";
+      return;
+    }
+    el("answers").hidden = true;
+    el("actions").hidden = false;
+    el("lock").textContent = "Acknowledge the warning. The drive stays locked.";
+    setTimeout(() => {
+      if (done) return;
+      clear = true;
+      el("readings").textContent = "Mast 3.17 m · Second copy 3.17 m · Speed 0.000 m/s";
+      el("alert").textContent = "Simulated checks passed. Path clear.";
+      el("arm").disabled = !ack;
+      if (ack) el("lock").textContent = "Rearm to allow a new request.";
+    }, 4000);
+  };
+}
+el("ack").onclick = () => {
+  ack = true;
+  el("ack").disabled = true;
+  el("arm").disabled = !clear;
+  result.ackRetainedLock = el("drive").disabled;
+  el("lock").textContent = clear ? "Rearm to allow a new request." : "Still locked. Wait for a clear path.";
+};
+el("arm").onclick = () => {
+  if (!ack || !clear) return;
+  el("arm").disabled = true;
+  el("drive").disabled = false;
+  el("lock").textContent = "Rearmed. Select Request forward.";
+  el("title").textContent = "Motion ready";
+};
+el("drive").onclick = () => {
+  if (done || moving || !ack || !clear) return;
+  moving = true;
+  el("actions").hidden = true;
+  el("title").textContent = "Practice drive";
+  el("readings").textContent = "Simulated speed 0.04 m/s";
+  el("alert").textContent = "Watch for the stop message.";
+  window.scrollTo(0, 0);
+  setTimeout(() => {
+    if (done) return;
+    el("alert").dataset.urgent = "true";
+    el("alert").textContent = "Stop now · Obstacle ahead";
+    cue = performance.now();
+    result.stopCueShown = true;
+    setTimeout(() => finish("missed stop"), 10000);
+  }, 2000 + Math.floor(Math.random() * 4001));
+};
+function finish(outcome) {
+  if (done) return;
+  done = true;
+  result.outcome = outcome;
+  if (outcome === "stop after cue" && result.uninterrupted)
+    result.stopResponseMs = Math.round(performance.now() - cue);
+  if (!result.uninterrupted) result.identificationMs = null;
+  el("stop").disabled = true;
+  el("trial").hidden = true;
+  el("end").hidden = false;
+  el("feedback").textContent = result.stopResponseMs === null ?
+    "No valid stop time. Early, missed or interrupted trials are reported separately." :
+    "Stop message to click took " + result.stopResponseMs + " ms in this exercise.";
+  el("result").textContent = JSON.stringify(result, null, 2);
+  window.scrollTo(0, 0);
+}
+el("stop").onclick = () => finish(!moving ? "stop before drive" :
+  cue === undefined ? "stop before cue" : performance.now() - cue >= 10000 ? "missed stop" : "stop after cue");
+</script></html>

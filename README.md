@@ -1,8 +1,24 @@
-# HERMES · Can a rover refuse a false “all clear”?
+# HERMES · Who can restart a stopped robot?
 
-**[Open the interactive safety review](https://snehal707.github.io/Hermes-mars-rover/)** · [Watch the 90-second film](https://snehal707.github.io/Hermes-mars-rover/demo.mp4) · [Read the safety case](AI_SAFETY_CASE_STUDY.md) · [Inspect the logs](reports/v8/)
+**[Open the v9 interactive review](https://snehal707.github.io/Hermes-mars-rover/)** · [Watch the 90-second film](https://snehal707.github.io/Hermes-mars-rover/demo-v9.mp4) · [Read the safety case](AI_SAFETY_CASE_STUDY.md) · [Download the verified ZIP](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v9.0/HERMES-Drawerrr-v9.zip)
 
-*Drawerrr AI Mobility Safety Challenge · v8 · Gazebo simulation*
+*Drawerrr AI Mobility Safety Challenge · v9 operator study · Gazebo simulation*
+
+A delivery robot stops for a person in a hallway. The person walks away while the operator is distracted. Can the robot restart by itself?
+
+[![Recorded simulation showing a refused drive request after acknowledgement](docs/v9-preview.png)](https://snehal707.github.io/Hermes-mars-rover/demo-v9.mp4)
+
+## What if the operator looks away?
+
+The rover stayed locked after the obstacle cleared in **14 completed Gazebo worlds**. Two trials received no operator response for over 16 seconds. Two more rejected expired acknowledgements. All 12 newly authorized controls moved and stopped. One incomplete attempt remains in the records.
+
+[Read the delay study and research](docs/OPERATOR_DELAYS.md) · [Inspect the logs](reports/v9/worlds/) · [Download the offline exercise](docs/operator-practice-v9.html)
+
+The updated dashboard adds optional sound and a persistent lock indicator. Automated tests verified browser behavior. No human response time or physical braking distance was measured. All delays were scripted. Acknowledgement alone never authorized a restart.
+
+**[Replay an operator delay](https://snehal707.github.io/Hermes-mars-rover/#delays)** · Choose Distracted, Unavailable or Returns after expiry. Press Play events or select a numbered event. The timestamps follow the recorded host clock. The playback pauses between events for reading. Open Raw run to inspect the source JSON.
+
+## What if the sensors miss the obstacle?
 
 Imagine a delivery robot about to move toward someone in a hallway. Its controller says the path is clear. What could catch a bad reading before the wheels turn?
 
@@ -12,9 +28,9 @@ Try **False reading**, **Clear path** and **Hidden obstacle** in the [read-only 
 
 ## What happens if the monitor dies mid-drive?
 
-[![Watch the film. Two seconds after monitor loss the stock drive still reports 0.12 m/s. In the paired watchdog run the wheels reached rest at 611 ms.](docs/demo-preview.png)](https://snehal707.github.io/Hermes-mars-rover/demo.mp4)
+[![Watch the film. Two seconds after monitor loss the stock drive still reports 0.12 m/s. In the paired watchdog run the wheels reached rest at 611 ms.](docs/demo-preview.png)](https://snehal707.github.io/Hermes-mars-rover/demo-v9.mp4)
 
-The preview shows one [paired comparison](docs/MONITOR_LOSS.md). Locking the bridge prevented new requests, but the stock drive kept executing its last command. A watchdog inside Gazebo sent zero when the monitor stopped renewing permission to move.
+This v7 preview shows one [paired comparison](docs/MONITOR_LOSS.md). Locking the bridge prevented new requests, but the stock drive kept executing its last command. A watchdog inside Gazebo sent zero when the monitor stopped renewing permission to move.
 
 | Test | Recorded outcome |
 |---|---|
@@ -28,20 +44,20 @@ Four incomplete attempts remain in the logs. The monitor-loss campaign, camera e
 
 ## Who can restart the rover?
 
-In the [automated operator test](reports/v8/operator.json), a wrong credential received HTTP 403. Acknowledgement kept motion locked. An authorized rearm allowed a fresh request. Emergency stop locked the controls again. A watchdog trip requires a new simulation world.
+In the [automated operator test](reports/v9/browser/operator.json), a wrong credential received HTTP 403. Acknowledgement kept motion locked. An authorized rearm allowed a fresh request. Emergency stop locked the controls again. A watchdog trip requires a new simulation world.
 
-[![Recorded HERMES dashboard with range readings, camera preview and operator recovery](reports/v8/operator.png)](reports/v8/operator.png)
+[![Recorded HERMES dashboard with range readings, camera preview and operator recovery](reports/v9/browser/operator.png)](reports/v9/browser/operator.png)
 
 The [consumer robot example](docs/DEVICE_REPLAY.md) shows where a similar check could intercept a chassis command. Hardware braking and human response times remain unverified.
 
 ## Replay the evidence
 
-Download the [reviewed ZIP](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v8.0/HERMES-Drawerrr-v8.zip), extract it, and run this command from its root with Python 3.12. Replay works offline with the standard library.
+From the root of this v9 checkout or extracted v9 package, run this command with Python 3.12. Replay works offline with the standard library.
 
 ```bash
 python3 scripts/replay.py
 ```
 
-A successful replay means the records match, including the failures. Use `--strict` to return exit code 2 for recorded unsafe approvals or blocked controls. Use `--json` for machine-readable results. The [offline comparison](dashboard/public/v8.html) opens locally after download.
+A successful replay means the records match, including the failures. Use `--strict` to return exit code 2 for recorded unsafe approvals or blocked controls. Use `--json` for machine-readable results. The [offline comparison](dashboard/public/v9.html) opens locally after download.
 
-[Reproduction guide](docs/V8_PROTOCOL.md) · [v7 study](CASE_STUDY_V7.md) · [v7 viewer](dashboard/public/v7.html) · [v6 study](CASE_STUDY_V6.md) · [Original Nous project](https://github.com/Snehal707/Hermes-mars-rover/tree/main)
+[Viewer and film reproduction](docs/OPERATOR_DELAYS.md#review-the-presentation) · [Published v8 release](https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v8.0) · [Reproduction guide](docs/V8_PROTOCOL.md) · [v7 study](CASE_STUDY_V7.md) · [v7 viewer](dashboard/public/v7.html) · [v6 study](CASE_STUDY_V6.md) · [Original Nous project](https://github.com/Snehal707/Hermes-mars-rover/tree/main)
