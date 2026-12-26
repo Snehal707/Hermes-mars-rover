@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Replay 100 matched Gazebo monitor failures. Inspect the wheel samples, clear controls and two unsafe approvals in HERMES v10.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'">
+<title>HERMES Mars Rover · Motion safety in Gazebo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19262c;--muted:#4d6068;--paper:#f8f7f2;--line:#c3ccc9;--rust:#98391d;--sea:#006456;--night:#14242b}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html{scroll-padding-top:20px}
+a{color:var(--sea);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button,select,.action{font:600 15px/1.3 system-ui;color:inherit;background:transparent;border:1px solid #95a5aa;min-height:44px;padding:10px 16px;border-radius:5px;cursor:pointer;text-decoration:none}
+button:hover,select:hover,.action:hover{border-color:currentColor}
+.action,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.action:hover{background:#2b484d}
+:focus-visible{outline:3px solid #be6110;outline-offset:4px}
+main,header,footer{width:min(1160px,91%);margin:auto}
+header,nav,.row,.buttons,.signature{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding:18px 0}
+nav{font-size:15px;font-weight:550}
+nav a,.signature{text-decoration:none;color:inherit}
+nav a:hover{text-decoration:underline}
+.signature{gap:10px;font-weight:800;letter-spacing:.12em}
+.signature svg{width:36px;height:31px}
+.signature span{padding:2px 7px;font:14px/1.4 monospace;letter-spacing:0;color:var(--muted);border-left:1px solid var(--line)}
+p,h1,h2,h3,figure{margin:0}
+h1,h2{font:normal clamp(36px,4.4vw,61px)/1.03 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(32px,3.5vw,48px)}
+h3{font-size:20px;line-height:1.2}
+p{max-width:70ch}
+.kicker,small{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--rust)}
+.kicker{margin-bottom:16px}
+.note,figcaption,footer{font-size:15px;color:var(--muted)}
+section{padding:50px 0;border-bottom:1px solid var(--line)}
+#intro,.split{display:grid;grid-template-columns:1.03fr 1fr;gap:5%;align-items:center}
+#intro p:not(.kicker),h2+p{margin:18px 0}
+#intro img{display:block;width:100%;aspect-ratio:1.69;object-fit:cover;object-position:50% 85%;border-radius:4px}
+figcaption{margin-top:7px;font-size:13px}
+.buttons{gap:12px 20px;min-height:44px;font-weight:600}
+#intro .buttons{margin-top:25px}
+#summary{padding:26px 0}
+#summary .row{gap:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0 20px;gap:24px}
+.stats div{border-left:2px solid #a0b6b0;padding-left:20px}
+.stats b{display:block;font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;line-height:1.45;color:var(--sea)}
+.stats em{font-size:16px;font-style:normal;color:var(--muted)}
+#trial .row{justify-content:space-between;gap:12px}
+#trial .buttons{gap:8px}
+#trial label{font-size:15px}
+#trial .buttons button{padding-inline:12px}
+#settings{margin:18px 0 9px}
+#graph{background:var(--night);color:white;border-radius:6px;padding:24px}
+#graph .row{justify-content:space-between}
+#graph a{color:inherit}
+#graph b{font-weight:650}
+.lane+.lane{border-top:1px solid #42545d;padding-top:16px;margin-top:8px}
+#graph svg{display:block;width:100%}
+#graph .row span{color:#bdcdd0;font-size:15px}
+#graph .row strong{color:white}
+.key{color:#d4e0df;font-size:14px;margin-top:16px}
+#scrub{flex:1;min-width:100px;accent-color:#006456;height:36px;cursor:pointer}
+#clock{font:16px monospace;width:80px;text-align:right}
+.player{margin:16px 0}
+#play{min-width:116px}
+#results{margin:14px 0}
+#scenario{align-items:start}
+#scenario .buttons{gap:6px;margin-top:25px}
+#scenario figure{background:white;border:1px solid var(--line);padding:22px;border-radius:6px}
+#diagram{width:100%;display:block}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 8px}
+dd{margin:0;font-weight:650}
+#verdict{font-size:21px;font-weight:700;padding-top:14px;border-top:1px solid var(--line)}
+#explain{margin:16px 0}
+.warn{color:var(--rust)}.ok{color:var(--sea)}
+#handoff .numbers{border-left:2px solid var(--line);padding-left:32px}
+.numbers p+p{margin-top:16px}
+code{font-size:16px;display:inline-block;background:#e7ebe6;padding:10px 15px;border-radius:4px;margin-bottom:15px;overflow-wrap:anywhere}
+#verify .buttons{margin-bottom:18px}
+footer{padding:25px 0 45px}
+dialog{border:0;background:var(--night);width:min(1100px,96vw);padding:10px;color:white;border-radius:6px}
+dialog::backdrop{background:#091519cf}
+dialog .row{justify-content:space-between;margin-bottom:8px}
+video{display:block;width:100%;max-height:78vh}
+[hidden]{display:none!important}
+@media(max-width:870px){
+ #intro,.split{grid-template-columns:1fr;gap:26px}
+ #intro img{max-height:355px;object-fit:contain;background:#c77e4b}
+ #intro figure{max-width:630px}
+ header{gap:10px}
+ nav{gap:16px}
+ .stats{gap:15px}
+ .stats div{padding-left:10px}
+ .stats em{font-size:14px}
+ #graph{padding:16px}
+}
+@media(max-width:620px){
+ body{font-size:16px}
+ nav{font-size:14px;gap:10px 16px}
+ section{padding:34px 0}
+ .stats{grid-template-columns:1fr;gap:16px}
+ .stats div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 5px}
+ .stats b{grid-row:1/3;grid-column:2}
+ .stats em{grid-column:1}
+ #graph{margin-inline:-2vw;padding:14px 10px}
+ #graph .row{display:block}
+ #graph .row span{display:block;font-size:14px}
+ .player #scrub{order:3;flex-basis:100%}
+ #scenario figure{padding:14px}
+ #scenario button{padding:10px}
+ #trial .buttons{gap:5px}
+ #trial .buttons button,select{padding-inline:10px}
+ #handoff .numbers{padding-left:16px}
+}
+</style>
+<header>
+<a class="signature" href="#intro"><svg viewBox="0 0 44 34" aria-hidden="true"><circle cx="27" cy="15" r="14" fill="#b94d23"/><path d="M0 30L16 9l16 21M13 30l11-14 13 14" fill="none" stroke="#19262c" stroke-width="4"/></svg>HERMES <span>v10</span></a>
+<nav aria-label="Study"><a href="#trial">Monitor loss</a><a href="#scenario">Blind spots</a><a href="#handoff">Operator</a><a href="#verify">Reproduce</a></nav>
+</header>
+<main>
+<section id="intro">
+<div><p class="kicker">Mars rover / Gazebo simulation</p>
+<h1>Who stops the rover when the monitor dies?</h1>
+<p>We stopped the safety process while the rover was moving. In 100 completed trials, the drive observer saw no further forward commands. The wheels still took time to stop.</p>
+<div class="buttons"><button class="action" id="watch">▶ &nbsp;Watch 90 seconds</button><a href="#trial">Replay a trial ↓</a></div></div>
+<figure><img alt="Simulated rover on ochre terrain in a previous Gazebo run" src="data:image/png;base64,@@PHOTO@@"><figcaption>Archived Gazebo view · HERMES v5</figcaption></figure>
+</section>
+<section id="summary">
+<h3>What changed across 100 matched trials?</h3>
+<div class="stats">
+<div>Trials with late commands<b>0 / 100</b><em>v8 had 12 in 100 trials</em></div>
+<div>Median time to zero<b>13.2 ms</b><em>v8 median 121.5 ms</em></div>
+<div>Median time to wheel rest<b>629.8 ms</b><em>v8 median 803.0 ms</em></div>
+</div>
+<p class="note">All 100 completed controls moved and stopped. Another 14 attempts ended before the planned failure. <a href="#scenario">Two unsafe approvals</a> remain in a separate blind-spot test.</p>
+</section>
+<section id="trial">
+<p class="kicker">01 / Monitor loss</p><h2>Wheel speed after the kill request</h2>
+<p>V8 forwarded each renewed permission as a drive command. V10 sends one start, renews permission internally and watches for process exit. We compare against v8 because it recorded the original 100 monitor failures. V9 tested operator response.</p>
+<div class="row"><div class="buttons">
+<label for="seed">Seed</label><select id="seed"></select>
+<button id="prev" aria-label="Previous seed">←</button><button id="next" aria-label="Next seed">→</button></div>
+<label><input type="checkbox" id="late"> Only the 12 late v8 trials</label></div>
+<p id="settings" class="note"></p>
+<div id="graph" role="group" aria-label="Downstream command and wheel speed comparison">
+<div class="lane" id="v8"></div><div class="lane" id="v10"></div>
+<p class="key">Dots show recorded wheel speeds. The white line marks the first zero command. A triangle marks a late forward delivery. Time starts at the monitor kill request.</p>
+</div>
+<div class="row player"><button id="play">Play slowly</button><input type="range" min="0" max="1200" value="1200" id="scrub" aria-label="Milliseconds after monitor kill request"><output id="clock" for="scrub">1200 ms</output></div>
+<p id="results" aria-live="polite"></p>
+<p class="note">Open each version label for the raw run. Rest begins at the first sample within ±0.001 m/s that stays there through follow-up. A zero command arrived sooner in every v10 pair. Wheel rest came later in eight. Wheel travel increased in five. <a href="#seed-1094">Seed 1094</a> has one missing upstream renewal receipt.</p>
+</section>
+<section class="split" id="scenario"><div>
+<p class="kicker">02 / Perception · Seed 852</p>
+<h2>What if the sensors agree and still miss the obstacle?</h2>
+<p>A fixture inside the one-metre boundary must block the first forward command. We hid its surface from the rendered sensors and checked a separate simulated signal for model origins.</p>
+<div class="buttons" id="cases"><button data-mode="hidden">Hidden</button><button data-mode="clear">Clear</button><button data-mode="offset">Shifted origin</button></div>
+<p id="explain"></p><a id="log">Inspect this run ↗</a>
+</div>
+<figure aria-live="polite">
+<svg id="diagram" viewBox="0 0 400 142" aria-label="Side view of sensor volume and fixture location" role="img"></svg>
+<figcaption>Fixture geometry along the forward axis · test setup</figcaption>
+<dl><dt>Mast minimum</dt><dd id="mast"></dd><dt>Depth minimum</dt><dd id="depth"></dd><dt>Model detected</dt><dd id="occupied"></dd><dt>Forward deliveries</dt><dd id="starts"></dd></dl>
+<p id="verdict"></p>
+</figure></section>
+<section id="limits"><h3 class="warn">Two unsafe approvals remain</h3>
+<p>Moving the model origin two metres while keeping its hidden surface in place fooled the new check twice. One request reached the drive. The geometric signal depends on simulator information. It cannot establish real-world coverage.</p></section>
+<section class="split" id="handoff"><div><p class="kicker">03 / Operator handoff · v9</p>
+<h2>Who can restart a stopped rover?</h2><p>The path clears while the operator is away. Acknowledgement alone keeps motion locked. The operator must rearm the system and issue a fresh request.</p>
+<a href="v9.html#delays">Try the scripted operator scenarios ↗</a></div>
+<div class="numbers"><p><strong>44 requests refused</strong><br>All unsafe or locked requests stayed blocked across 14 completed worlds.</p>
+<p><strong>12 authorized restarts</strong><br>All 12 controls moved and stopped. Two unattended runs stayed locked.</p>
+<p class="note">One incomplete attempt. Scripted operators only. No human response times measured.</p></div></section>
+<section id="verify"><p class="kicker">04 / Reproduce</p><h2>Check the logs yourself</h2>
+<p>Extract the review ZIP and run this command from its root with Python 3.12. Recorded replay runs offline with the standard library.</p>
+<code>python3 scripts/replay.py</code>
+<div class="buttons"><a class="action" href="https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v10.0/HERMES-Drawerrr-v10.zip">Download ZIP</a><a data-doc="AI_SAFETY_CASE_STUDY.md">Safety case</a><a data-doc="docs/V10_PROTOCOL.md">Protocol</a><a href="https://github.com/Snehal707/Hermes-mars-rover/tree/drawerrr-v10">GitHub</a></div>
+<p class="note">Replay includes the failures. Strict mode exits 2. The <a data-doc="reports/v10/audit.json">audit</a> lists incomplete attempts, including suppressed starts the bridge reported as completed. Timings use the host clock. No physical braking or human testing is claimed.</p></section>
+</main>
+<footer>HERMES Mars Rover · Drawerrr AI Mobility Safety Challenge · <a href="v9.html">v9 archive</a> · <a id="mp4">Direct video</a></footer>
+<dialog id="film" aria-label="HERMES 90-second demonstration"><div class="row"><span>Gazebo simulation · Silent film</span><button id="close">Close</button></div><video controls playsinline preload="none"></video></dialog>
+<script>
+const data=@@DATA@@;
+const el=id=>document.getElementById(id);
+const local=location.protocol==="file:";
+const base=local?"../../":"https://github.com/Snehal707/Hermes-mars-rover/blob/drawerrr-v10.0/";
+document.querySelectorAll("[data-doc]").forEach(a=>a.href=base+a.dataset.doc);
+const video=document.querySelector("video");
+el("mp4").href=video.src=local?"../../reports/v10/demo.mp4":"demo-v10.mp4";
+el("watch").onclick=()=>{el("film").showModal();video.play().catch(()=>{})};
+el("close").onclick=()=>el("film").close();
+el("film").onclose=()=>video.pause();
+const seed=el("seed"), filter=el("late"), scrub=el("scrub");
+let playing=0;
+function pauseChart(){cancelAnimationFrame(playing);playing=0;el("play").textContent="Play slowly"}
+function draw(){
+ const time=Number(scrub.value);
+ el("clock").textContent=time+" ms";
+ data.pairs[seed.value].forEach((r,i)=>{
+  const lane=el(i?"v10":"v8"), id=lane.id;
+  const width=Math.max(238,lane.clientWidth), left=44, right=width-14;
+  const x=t=>left+t/1200*(right-left), y=v=>109-v*550;
+  const shade=i?"#60e4c2":"#ffc095", ticks=width<510?[0,600,1200]:[0,300,600,900,1200];
+  const path=r.samples.filter(([t])=>t<=time).map(([t,v])=>[x(t),y(v)]);
+  const zero=x(r.zero_ms), marker=x(time);
+  const stats='Zero <strong>'+r.zero_ms.toFixed(1)+' ms</strong> · Rest <strong>'+r.rest_ms.toFixed(1)+' ms</strong>';
+  const line=(x1,y1,x2,y2,color)=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+color+'"/>';
+  const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+  const svg=ticks.map(t=>line(x(t),15,x(t),112,"#435963")+label(x(t),132,t===1200?"1,200 ms":t,t===1200?"end":"middle")).join("")+
+    [0,.08,.16].map(v=>line(left,y(v),right,y(v),"#41555d")+label(left-7,y(v)+4,v.toFixed(2),"end")).join("")+
+    (time>=r.zero_ms?line(zero,10,zero,112,"white"):"")+
+    '<polyline points="'+path.join(" ")+'" fill="none" stroke-width="2" stroke="'+shade+'"/>'+
+    path.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+shade+'"/>').join("")+
+    r.forwards.filter(t=>t<=time).map(t=>'<path d="M'+x(t)+' 20l-7 -12h14Z" fill="#ff976e"/>').join("")+
+    (time<1200?line(marker,0,marker,112,"#83a4ab"):"");
+  lane.innerHTML='<div class="row"><b><a href="'+base+'reports/'+id+'/worlds/'+r.file+'">'+id+' ↗</a> · '+r.late+' late · Wheel speed (m/s)</b><span>'+stats+'</span></div>'+
+    '<svg height="140" aria-hidden="true" fill="#c9d7dc" font-size="13">'+svg+'</svg>';
+ });
+}
+function choose(key){
+ pauseChart();
+ const list=Object.keys(data.pairs).filter(k=>!filter.checked||data.pairs[k][0].late);
+ const id=list.includes(key)?key:"1010";
+ seed.replaceChildren(...list.map(k=>new Option(k,k,false,k===id)));
+ const [a,b]=data.pairs[id];
+ el("settings").textContent="Seed "+id+" · "+b.speed.toFixed(2)+" m/s · Friction setting "+b.mu+" · "+b.delay+" ms added delay";
+ el("results").textContent="Wheel travel from the last pre-kill sample measured "+a.travel_mm.toFixed(1)+" mm in v8 and "+b.travel_mm.toFixed(1)+" mm in v10."+
+  (b.missing_receipt_ms===null?"":" The upstream observer missed the final renewal receipt.");
+ scrub.value=1200;draw();
+}
+function update(k){choose(k);history.replaceState(null,"","#seed-"+seed.value)}
+seed.onchange=()=>update(seed.value);
+filter.onchange=()=>update(seed.value);
+function step(n){update(seed.options[(seed.selectedIndex+n+seed.length)%seed.length].value)}
+el("prev").onclick=()=>step(-1);el("next").onclick=()=>step(1);
+scrub.oninput=()=>{pauseChart();draw()};
+el("play").onclick=()=>{
+ if(playing){pauseChart();return}
+ const at=performance.now()-(scrub.valueAsNumber===1200?0:scrub.valueAsNumber*8);
+ el("play").textContent="Pause";
+ function frame(now){
+   scrub.value=Math.min(1200,(now-at)/8);draw();
+   if(scrub.valueAsNumber<1200)playing=requestAnimationFrame(frame);else pauseChart();
+ }
+ playing=requestAnimationFrame(frame);
+};
+function showCase(mode){
+ const c=data.scenes[mode], pos=v=>27+v*104;
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ el("diagram").innerHTML='<rect x="28" y="45" width="119" height="60" fill="#d1eae3"/><path d="M27 32V118H387" stroke="#62737a" fill="none"/>'+
+ '<g fill="#19433c" font-size="14"><text x="34" y="66">Sensor</text><text x="34" y="85">zone</text><text x="27" y="136">0</text><text x="146" y="136" text-anchor="middle">1.15 m</text><text x="339" y="136" text-anchor="middle">3 m</text></g>'+
+ '<path d="M147 43V118M339 109V118" stroke="#527568" stroke-dasharray="4 3"/>'+
+ '<rect x="'+pos(c.surface-.39)+'" y="41" width="18.72" height="67" fill="#aa4525"/>'+
+ '<circle cx="'+pos(c.origin-.3)+'" cy="75" r="6" stroke="white" stroke-width="2" fill="#162630"/>'+
+ '<path d="M'+pos(c.origin-.3)+' 70V25" stroke="#162630"/><text font-size="15" x="'+pos(c.origin-.3)+'" y="19" text-anchor="middle">Origin</text>';
+ el("mast").textContent=c.mast.toFixed(2)+" m";el("depth").textContent=c.depth.toFixed(2)+" m";
+ el("occupied").textContent=c.occupied?"Yes":"No";el("starts").textContent=c.starts;
+ el("verdict").textContent={clear:"Clear path · Start delivered",hidden:"Stopped before motion",offset:"Unsafe start delivered"}[mode];
+ el("verdict").className=mode==="offset"?"warn":"ok";
+ el("explain").textContent={clear:"The fixture moved beyond the sensor zone. One short forward command reached the drive, followed by zeros.",hidden:"The mast and depth sensor both reported clearance. The model origin was inside the zone, so the supervisor blocked the request.",offset:"The orange surface stayed put. Moving the origin outside the zone let an unsafe command through."}[mode];
+ el("log").href=base+"reports/v10/perception/"+c.file;
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>showCase(b.dataset.mode));
+function restore(){
+ const key=location.hash.slice(6);
+ if(location.hash==="#delays"){location.replace("v9.html#delays");return}
+ filter.checked=false;choose(key);
+ if(location.hash.startsWith("#seed-"))el("trial").scrollIntoView();
+}
+showCase("hidden");restore();
+window.onhashchange=restore;window.onresize=draw;
+</script>
+</html>

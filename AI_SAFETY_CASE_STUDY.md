@@ -1,4 +1,55 @@
-# HERMES v9 · Who can restart a stopped robot?
+# HERMES v10 · What reaches the drive?
+
+**Drawerrr AI Mobility Safety Challenge · December 2026 · Simulation only**
+
+**[Interactive v10 study](https://snehal707.github.io/Hermes-mars-rover/)** · [Watch 90 seconds](https://snehal707.github.io/Hermes-mars-rover/demo-v10.mp4) · [Download the review ZIP](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v10.0/HERMES-Drawerrr-v10.zip)
+
+[Compare matched runs](reports/v10/review.html) · [Crash records](reports/v10/worlds/) · [Visibility records](reports/v10/perception/) · [Audit](reports/v10/audit.json) · [Reproduce the experiment](docs/V10_PROTOCOL.md)
+
+## Scenario and safety boundary
+
+Consider a delivery robot approaching someone in a corridor. The controller requests forward motion despite an apparent clear path that may be wrong. The second hazard is losing the process responsible for renewing permission while already moving. HERMES uses a simulated Mars rover and a movable visual fixture to test both hazards. The isolated v10 profile permits straight forward motion up to 0.15 m/s.
+
+**Before motion**, a target inside the 1 m boundary must prevent even the first positive authorization. A start is already a failure, regardless of how little the robot moves. Clear controls must still receive a forward command and a stop. A current acknowledgement cannot override occupancy or a missing channel.
+
+**During motion**, the goal is zero additional forward deliveries after the monitor kill request, an observed zero and sustained wheel rest. There is no certified maximum latency. The observer measures deliveries on the drive input topic. Wheel odometry supplies separate evidence of motion. All times use the host clock.
+
+## What changed after monitor failure?
+
+The old watchdog forwarded each renewal. The [new server interlock](bridge/interlock_v10.py) publishes one start per movement. A valid renewal refreshes the 150 ms lease internally. The server also checks a Linux process descriptor on each update and command. On exit or expiry it trips permanently for this world and repeats zero commands. The bridge remains latched when its own attempts to send zero through the dead worker fail.
+
+| Outcome for the same 100 seed settings | v8 | v10 |
+|---|---:|---:|
+| Trials with a late forward delivery | 12 | 0 |
+| First zero, median / maximum | 121.512 / 215.013 ms | 13.154 / 34.649 ms |
+| Observed rest, median / maximum | 803.048 / 1126.837 ms | 629.760 / 837.067 ms |
+| Wheel travel, median / maximum | 9.729 / 16.267 mm | 5.693 / 9.874 mm |
+
+Every completed pair included a successful nominal motion and return to rest, then a verified monitor death while moving. The upstream observer recorded 732 positive renewals across those controls and fault requests. The drive observer saw a single start per movement. No forward followed the first stop zero. The slowest [first zero](reports/v10/worlds/1014-1.json) and [wheel rest](reports/v10/worlds/1057-1.json) are directly inspectable.
+
+Across matched seeds, the first zero arrived sooner in 100/100, rest took longer in 8/100 and travel increased in 5/100. In [seed 1063](reports/v10/worlds/1063-1.json), rest took 820.586 ms compared with [657.753 ms in v8](reports/v8/worlds/1063-1.json). Matched settings cannot remove host load, simulation rate or sampling effects. Wheel travel starts at the last pre-kill odometry sample. Timing is conditional on a successful injection.
+
+**One missing receipt.** In [1094](reports/v10/worlds/1094-1.json) the bridge recorded a successful final renewal 2.8 ms before the kill request. The upstream observer did not record it. We cannot establish whether that renewal reached the server. The separate downstream evidence includes one start for this movement, the first stop zero and subsequent zeros. This run stays in the timing analysis. Replay flags the gap and excludes that renewal from the observed count.
+
+**Availability matters.** There were 114 v10 attempts for 100 completed injections. 86 seeds completed on their first attempt. All 14 incomplete attempts ended before injection. In 3 the drive observer saw no positive command, in 5 it saw one start, and in 6 it saw two. In [1020, attempt 1](reports/v10/worlds/1020-1.json), the bridge reported completion for a second request although no second start reached the observer. The bridge lacks acknowledgement from the server interlock. These records cannot identify the internal cause of every suppressed start. They stay in the [audit](reports/v10/audit.json) alongside all retries. A separate setup pilot is excluded.
+
+## Can the rover see an obstacle the rendered sensors miss?
+
+The new logical camera uses simulated model presence. A valid detection vetoes forward motion even when the mast witness, proximity scan and earlier bridge checks agree on clear. It receives no scenario labels or ground-truth target coordinates from the driver. It does depend on privileged simulator information.
+
+| Gazebo test, seeds 851 and 852 | Observation |
+|---|---|
+| [Original hidden placement](reports/v10/perception/hidden-851-1.json) | Both blocked before any positive publication. Both rearm attempts with the hazard present failed. After clearing the scene and obtaining fresh authorization both new requests passed. |
+| [Missing occupancy](reports/v10/perception/disconnected-852-1.json) | Both authorized rearm attempts failed. Both subsequent requests stayed locked. |
+| [Obstacle introduced in motion](reports/v10/perception/intrusion-851-1.json) | First downstream zeros at 161.639 and 162.410 ms from requesting placement. Rest at 707.544 and 730.622 ms. Each monitor issued one further renewal. Neither reached the drive as a forward command. |
+| [Displaced reference point](reports/v10/perception/offset-851-1.json) | Both unsafe requests were approved. The observer saw only zeros in 851 and [a positive command in 852](reports/v10/perception/offset-852-1.json). Both count as decision failures. |
+| Clear and recovered controls | All eight short commands reached the drive and were followed by zeros. |
+
+The visual surface stayed in place in the offset test. Its model origin moved 2 m farther forward. The sensor missed it, so all available evidence again suggested a clear path. A practical system needs independent coverage of the actual swept space and feedback from the drive. This study cannot show that a new sensing channel always covers a real person, prove physical braking, or establish a failure probability.
+
+Run `python3 scripts/replay.py` for offline verification. The evidence below preserves the historical v9 operator study and earlier results. Scripted operators, browser automation, unit tests and live Gazebo runs answer different questions.
+
+## v9 archive · Who can restart a stopped robot?
 
 **Drawerrr AI Mobility Safety Challenge · December 2026 · Gazebo simulation**
 

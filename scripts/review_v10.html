@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>HERMES · Monitor loss and hidden obstacles</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#192629;font:17px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1080px;margin:auto;padding:0 5vw}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #bfc9c7;padding-block:18px;font:600 14px/1.5 monospace;letter-spacing:.07em}
+h1,h2,p,figure{margin:0}
+h1{max-width:18em;font:normal clamp(36px,5vw,64px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:36px 0 17px}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
+p{max-width:72ch}
+section,details,footer{margin:32px auto}
+a{color:#005c63;text-underline-offset:3px}
+strong{color:#932e16}
+table{border-collapse:collapse;width:100%;margin:18px 0}
+td,th{padding:10px 8px;border-bottom:1px solid #c4cecc;text-align:right}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th,.note,footer{font-size:15px;color:#495c60;font-weight:normal}
+thead th{vertical-align:bottom}
+#overview tbody tr:last-child{color:#005c63;font-weight:bold}
+#overview{table-layout:fixed}
+#overview th:first-child{width:16%}
+figure{background:#fff;border:1px solid #bccbc9;padding:24px}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+select,button{min-height:44px;padding:6px 13px;background:white;color:#152c2f;font:inherit;border:1px solid #819597;border-radius:4px}
+button,summary,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#103e41;color:white}
+.controls label{font-weight:bold}
+:focus-visible{outline:3px solid #ac4409;outline-offset:3px}
+#settings{margin:12px 0 20px}
+svg{width:100%;display:block}
+#scale{display:grid;grid-template-columns:1fr 2fr 2fr 2fr 1fr;text-align:center;margin-left:48px;color:#495c60;font-size:14px}
+#scale span:first-child{text-align:left}#scale span:last-child{text-align:right}
+.lane{display:grid;grid-template-columns:48px auto;align-items:center;margin:6px 0}
+#detail{margin-top:10px}
+#optics td:last-child{text-align:left;padding-left:5%}
+summary{font-weight:bold}
+footer{border-top:1px solid #bfc9c7;padding-top:16px}
+@media(max-width:620px){
+ body{font-size:15px}header{font-size:12px}
+ figure{padding:14px;margin-inline:-2vw}
+ td,th{padding:9px 3px}thead th, .note,footer{font-size:14px}
+ .controls{gap:6px}select,button{padding:5px 9px}
+ #scale{margin-left:35px;font-size:12px}
+ .lane{grid-template-columns:35px auto}
+ #detail{font-size:14px}#optics td:last-child{padding-left:3%}
+}
+</style>
+<header><span>HERMES / 10</span><span>GAZEBO · OFFLINE</span></header>
+<main>
+<h1>How long do the wheels keep turning?</h1>
+<p>We killed the motion monitor while the rover was moving. The first zero command reached the drive topic before the wheels came to rest. We measured both delays from the kill request.</p>
+<table id="overview">
+<thead><tr><th>Run</th><th>Late trials</th><th>Median zero (ms)</th><th>Median rest (ms)</th></tr></thead>
+<tbody>@@SUMMARY@@</tbody></table>
+<p class="note">Each row covers the same 100 seed settings. A late forward is a positive command received after the kill request. The v10 drive receives one start per movement while the monitor renews permission upstream. <a href="#1094">Seed 1094</a> has one missing upstream receipt.</p>
+<section aria-label="Matched trial">
+<figure>
+<div class="controls">
+<label for="seed">Seed</label><select id="seed"></select>
+<button id="prev" aria-label="Previous seed">←</button>
+<button id="next" aria-label="Next seed">→</button>
+<button id="late" aria-pressed="false">Show v8 late trials</button>
+</div>
+<div id="results" aria-live="polite">
+<p id="settings" class="note"></p>
+<div id="scale" aria-hidden="true"><span>Kill</span><span>300</span><span>600</span><span>900</span><span>1,200</span></div>
+<div id="plot" aria-hidden="true"></div>
+<table id="detail"><thead><tr><th>Log</th><th>Late</th><th>Zero</th><th>Rest</th><th>Travel</th></tr></thead><tbody></tbody></table>
+</div>
+<figcaption class="note">The scale shows milliseconds from the kill request. The amber tick marks the first zero. The line ends at observed wheel rest, when reported speed stays within ±0.001 m/s through follow-up. Travel starts at the last odometry sample before the kill request.</figcaption>
+<noscript>Enable JavaScript for individual seeds. The summary and perception results work without it.</noscript>
+</figure>
+</section>
+<details><summary>@@COUNT@@ incomplete v10 attempts before injection</summary>
+<p>These attempts stay outside the 100 completed pairs. An accepted request can still fail to reach the drive. Each retry uses a fresh world.</p>
+<ul>@@LIST@@</ul></details>
+<section>
+<h2>What if every rendered sensor misses the obstacle?</h2>
+<p>A separate simulated sensor checks for model origins inside a forward volume. Moving the origin two metres while keeping the same hidden surface exposed a blind spot. <strong>Both unsafe requests were approved.</strong></p>
+<table id="optics"><thead><tr><th>Condition</th><th>Seed</th><th>Outcome</th></tr></thead><tbody>@@OPTICS@@</tbody></table>
+<p class="note">Intrusion timings start at the placement request. No signal prevented rearm. The shifted-origin cases count as failures even when the drive saw only zeros.</p>
+</section>
+<footer>Simulation only · No physical braking or human response measurements. Raw links work inside the extracted package. <a href="../../docs/V10_PROTOCOL.md">Test protocol</a> · <a href="audit.json">Full audit</a></footer>
+</main>
+<script>
+const pairs=@@PAIRS@@;
+const find=id=>document.getElementById(id);
+const seed=find("seed"), filter=find("late");
+const keys=Object.keys(pairs);
+const selectKeys=()=>keys.filter(k=>filter.getAttribute("aria-pressed")==="false"||pairs[k].v8.late);
+function draw(){
+ const subset=selectKeys();
+ const chosen=subset.includes(location.hash.slice(1))?location.hash.slice(1):
+              subset.includes("1010")?"1010":subset[0];
+ seed.replaceChildren(...subset.map(k=>new Option(k,k,false,k===chosen)));
+ const pair=pairs[chosen], run=pair.v10;
+ find("settings").textContent=run.speed.toFixed(2)+" m/s  ·  Friction setting "+run.mu+
+   "  ·  "+run.delay+" ms added delay  ·  "+subset.length+" seeds"+(run.missing_receipt_ms===null?"":" · Final renewal receipt missing");
+ const lanes=[], rows=[];
+ for(const [version,color] of [["v8","#465967"],["v10","#006866"]]){
+   const r=pair[version], x=ms=>ms/12+"%";
+   const grid=[0,25,50,75,100].map(p=>'<line x1="'+p+'%" x2="'+p+'%" y1="0" y2="44" stroke="#cad8d6"/>').join("");
+   lanes.push('<div class="lane"><b>'+version+'</b><svg height="44">'+grid+
+     '<rect y="15" height="14" width="'+x(r.rest_ms)+'" fill="'+color+'"/>'+
+     '<line y1="4" y2="40" x1="'+x(r.zero_ms)+'" x2="'+x(r.zero_ms)+'" stroke="#bb4b09" stroke-width="4"/></svg></div>');
+   const log=(version==="v8"?"../v8/":"")+"worlds/"+r.file;
+   rows.push('<tr><th scope="row"><a href="'+log+'">'+version+'</a></th><td>'+r.late+
+    '</td><td>'+r.zero_ms.toFixed(1)+' ms</td><td>'+r.rest_ms.toFixed(1)+' ms</td><td>'+r.travel_mm.toFixed(1)+' mm</td></tr>');
+ }
+ find("plot").innerHTML=lanes.join("");
+ document.querySelector("#detail tbody").innerHTML=rows.join("");
+}
+function step(by){
+ const choices=selectKeys();
+ location.hash=choices[(choices.indexOf(seed.value)+by+choices.length)%choices.length];
+}
+find("prev").onclick=()=>step(-1);
+find("next").onclick=()=>step(1);
+seed.onchange=()=>{location.hash=seed.value};
+filter.onclick=()=>{
+ filter.setAttribute("aria-pressed",filter.getAttribute("aria-pressed")==="false");
+ draw();
+ location.hash=seed.value;
+};
+window.onhashchange=()=>{
+ if(keys.includes(location.hash.slice(1))&&!selectKeys().includes(location.hash.slice(1)))
+   filter.setAttribute("aria-pressed","false");
+ draw();
+};
+draw();
+</script>
+</html>

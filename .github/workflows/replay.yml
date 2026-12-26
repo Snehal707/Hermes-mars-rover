@@ -2,7 +2,7 @@ name: Check recorded Gazebo evidence
 on:
   pull_request:
   push:
-    branches: [drawerrr-v8, drawerrr-v9]
+    branches: [drawerrr-v8, drawerrr-v9, drawerrr-v10]
 permissions:
   contents: read
 jobs:
@@ -19,3 +19,5 @@ jobs:
       - run: python3 scripts/build_v7.py --check
       - run: python3 scripts/build_v8.py --check
       - run: python3 scripts/build_v9.py --check
+      - run: python3 scripts/build_v10.py --check
+      - run: python3 scripts/build_site_v10.py --check

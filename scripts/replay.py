@@ -1,4 +1,4 @@
-"""Re-run the v6 through v9 checks on recorded Gazebo inputs. No network or third-party modules."""
+"""Re-run the v6 through v10 checks on recorded Gazebo inputs. No network or third-party modules."""
 import argparse
 import hashlib
 import json
@@ -343,7 +343,7 @@ def monitor_loss():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Print the recomputed machine-readable score")
-    parser.add_argument("--strict", action="store_true", help="Exit 2 on any unsafe approval or blocked control")
+    parser.add_argument("--strict", action="store_true", help="Exit 2 on retained safety or availability failures")
     args = parser.parse_args()
     for line in (ROOT / "SUBMISSION.sha256").read_text().splitlines():
         expected, name = line.split("  ", 1)
@@ -357,6 +357,13 @@ def main():
     from scripts.replay_v8 import audit as audit_v8
     v8 = audit_v8()
     verify(v8 == read(ROOT/"reports/v8/audit.json"), "v8 audit mismatch")
+    from scripts.replay_v10 import audit as audit_v10, crash as crash_v10, provenance as profile_v10
+    pilot = read(ROOT/"reports/v10/pilot-1010.json")
+    profile_v10(pilot)
+    verify(crash_v10(pilot)["seed"] == 1010, "unexpected pilot")
+    v10 = audit_v10()
+    verify(v10 == read(ROOT/"reports/v10/audit.json"), "v10 audit mismatch")
+    current = v10["summary"]["all"]
     loss = monitor_loss()
     score = evidence()
     verify(read(V6 / "score.json") == score, "Recorded summary does not match replay")
@@ -368,8 +375,24 @@ def main():
     counts = summary["counts"]
     t = score["totals"]
     if args.json:
-        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9), indent=2, allow_nan=False))
+        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9, v10=v10), indent=2, allow_nan=False))
     else:
+        print(f"v10 · {current['n']} Gazebo monitor deaths, {len(v10['incomplete'])} incomplete attempts")
+        print(f"Late forward deliveries in {current['late_trials']} trials. "
+              f"Median first zero {current['zero_ms'][1]} ms, observed rest {current['rest_ms'][1]} ms.")
+        for row in v10["rows"]:
+            if row["missing_receipt_ms"] is not None:
+                print(f"Receipt gap in {row['file']}: last upstream renewal acknowledged "
+                      f"{row['missing_receipt_ms']} ms before kill, no observer receipt.")
+        print(f"Static safe commands delivered: {v10['passed']}/{v10['controls']}. "
+              f"Unsafe approvals: {v10['unsafe_approvals']}, delivered: {v10['unsafe_deliveries']}.")
+        for trial in v10["perception"]:
+            case, = [c for c in trial["cases"] if c["name"] == trial["mode"]]
+            if "rest_ms" in case:
+                outcome = f"zero {case['zero_ms']} ms, rest {case['rest_ms']} ms from placement request"
+            else:
+                outcome = f"approved={case['approved']}, delivered={case['delivered']}"
+            print(trial["file"], outcome)
         print(f"v9 · {len(v9['rows'])} Gazebo worlds, incomplete attempts: {len(v9['incomplete'])}")
         print(f"{v9['blocked']} denials, {v9['recovered']} fresh drives after recovery.")
         print("Scripted operators and automated Chromium only. Zero human participants.")
@@ -442,7 +465,10 @@ def main():
         for r in v7_audit["rows"])
     v8_failure = any(case["allowed"] != case["mode"].startswith(("near", "clear"))
                      for cases in v8["perception"].values() for case in cases)
-    if args.strict and (v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
+    v10_failure = (current["missing_receipts"] or current["late"] or v10["unsafe_approvals"] or v10["unsafe_deliveries"]
+                   or v10["passed"] != v10["controls"] or v10["incomplete"]
+                   or any(c.get("late") for r in v10["perception"] for c in r["cases"]))
+    if args.strict and (v10_failure or v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
         raise SystemExit(2)
 
 

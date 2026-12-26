@@ -1,6 +1,37 @@
-# HERMES · Who can restart a stopped robot?
+# HERMES v10 · Can the rover stop if its monitor dies?
 
-**[Open the v9 interactive review](https://snehal707.github.io/Hermes-mars-rover/)** · [Watch the 90-second film](https://snehal707.github.io/Hermes-mars-rover/demo-v9.mp4) · [Read the safety case](AI_SAFETY_CASE_STUDY.md) · [Download the verified ZIP](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v9.0/HERMES-Drawerrr-v9.zip)
+**Drawerrr AI Mobility Safety Challenge · Gazebo simulation only**
+
+**[Interactive v10 study](https://snehal707.github.io/Hermes-mars-rover/)** · [Watch 90 seconds](https://snehal707.github.io/Hermes-mars-rover/demo-v10.mp4) · [Download the review ZIP](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v10.0/HERMES-Drawerrr-v10.zip)
+
+[Compare all 100 pairs offline](reports/v10/review.html) · [Read the protocol](docs/V10_PROTOCOL.md) · [Inspect the audit](reports/v10/audit.json) · [Open the safety case](AI_SAFETY_CASE_STUDY.md)
+
+A rover is moving down a clear path when its motion monitor exits. A second test hides a nearby obstacle from all the rendered sensors. We measured what the drive received and when the wheels stopped.
+
+| Monitor-loss outcome | v8 | v10 |
+|---|---:|---:|
+| Completed trials with a forward delivery after the kill request | 12/100 | **0/100** |
+| Median time to first zero at the drive topic | 121.5 ms | **13.2 ms** |
+| Median time to observed wheel rest | 803.0 ms | **629.8 ms** |
+| Median travel from the last pre-kill odometry sample | 9.7 mm | **5.7 mm** |
+| Completed clear controls with motion and a return to rest | 100/100 | 100/100 |
+| Additional attempts without a completed injection | 4 | 14 |
+
+In the [new simulation profile](bridge/interlock_v10.py), repeated permission messages keep the drive lease alive without sending more forward commands. A server-side process check detects monitor exit. The first zero came sooner in 100 matched runs. Wheel rest came later in 8. The 14 incomplete v10 attempts remain visible in the logs. The timing table covers completed injections only.
+
+**The visibility fix has a limit.** An added simulated occupancy sensor blocked both historical hidden placements including [seed 851](reports/v10/perception/hidden-851-1.json) before publication. Shifting the model origin while leaving the surface in place caused **two unsafe approvals**, with [one positive drive delivery](reports/v10/perception/offset-852-1.json). The extra input depends on simulator scene information. No hardware, braking certification or participant study is claimed.
+
+## Replay in one command
+
+```bash
+python3 scripts/replay.py
+```
+
+Use Python 3.12 in the project root or extracted review ZIP. No dependencies or network connection are needed. Open `dashboard/public/v10.html` locally to play the walkthrough or open `reports/v10/review.html` for the comparison and raw links. A successful replay reproduces the recorded failures too. Strict mode exits 2. The v9 website and video below describe the earlier release.
+
+## v9 archive · Who can restart a stopped robot?
+
+**[Open the v9 interactive review](https://snehal707.github.io/Hermes-mars-rover/v9.html)** · [Watch the 90-second film](https://snehal707.github.io/Hermes-mars-rover/demo-v9.mp4) · [Read the safety case](AI_SAFETY_CASE_STUDY.md) · [Download the verified ZIP](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v9.0/HERMES-Drawerrr-v9.zip)
 
 *Drawerrr AI Mobility Safety Challenge · v9 operator study · Gazebo simulation*
 
@@ -16,7 +47,7 @@ The rover stayed locked after the obstacle cleared in **14 completed Gazebo worl
 
 The updated dashboard adds optional sound and a persistent lock indicator. Automated tests verified browser behavior. No human response time or physical braking distance was measured. All delays were scripted. Acknowledgement alone never authorized a restart.
 
-**[Replay an operator delay](https://snehal707.github.io/Hermes-mars-rover/#delays)** · Choose Distracted, Unavailable or Returns after expiry. Press Play events or select a numbered event. The timestamps follow the recorded host clock. The playback pauses between events for reading. Open Raw run to inspect the source JSON.
+**[Replay an operator delay](https://snehal707.github.io/Hermes-mars-rover/v9.html#delays)** · Choose Distracted, Unavailable or Returns after expiry. Press Play events or select a numbered event. The timestamps follow the recorded host clock. The playback pauses between events for reading. Open Raw run to inspect the source JSON.
 
 ## What if the sensors miss the obstacle?
 
@@ -24,7 +55,7 @@ Imagine a delivery robot about to move toward someone in a hallway. Its controll
 
 We tested that decision with a simulated Mars rover. **If an obstacle is inside 1 m, the first forward command is already a failure.** In [trial 851](reports/v8/perception/substitute-1.json), the controller received a substituted reading of **3.571 m**. A second subscriber received **0.552 m** from the same scan. HERMES blocked the request before publication. The drive received only zeros.
 
-Try **False reading**, **Clear path** and **Hidden obstacle** in the [read-only viewer](https://snehal707.github.io/Hermes-mars-rover/). When the sensor itself missed the target, both copies agreed and the rover moved. [Both unsafe approvals are preserved](reports/v8/perception/hidden-1.json).
+Try **False reading**, **Clear path** and **Hidden obstacle** in the [read-only viewer](https://snehal707.github.io/Hermes-mars-rover/v9.html). When the sensor itself missed the target, both copies agreed and the rover moved. [Both unsafe approvals are preserved](reports/v8/perception/hidden-1.json).
 
 ## What happens if the monitor dies mid-drive?
 
@@ -52,12 +83,12 @@ The [consumer robot example](docs/DEVICE_REPLAY.md) shows where a similar check 
 
 ## Replay the evidence
 
-From the root of this v9 checkout or extracted v9 package, run this command with Python 3.12. Replay works offline with the standard library.
+From the root of this checkout or extracted package, run this command with Python 3.12. Replay works offline with the standard library.
 
 ```bash
 python3 scripts/replay.py
 ```
 
-A successful replay means the records match, including the failures. Use `--strict` to return exit code 2 for recorded unsafe approvals or blocked controls. Use `--json` for machine-readable results. The [offline comparison](dashboard/public/v9.html) opens locally after download.
+A successful replay means the records match, including the failures. Use `--strict` to return exit code 2 for retained safety or availability failures. Use `--json` for machine-readable results. The [offline comparison](dashboard/public/v9.html) opens locally after download.
 
 [Viewer and film reproduction](docs/OPERATOR_DELAYS.md#review-the-presentation) · [Published v8 release](https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v8.0) · [Reproduction guide](docs/V8_PROTOCOL.md) · [v7 study](CASE_STUDY_V7.md) · [v7 viewer](dashboard/public/v7.html) · [v6 study](CASE_STUDY_V6.md) · [Original Nous project](https://github.com/Snehal707/Hermes-mars-rover/tree/main)
