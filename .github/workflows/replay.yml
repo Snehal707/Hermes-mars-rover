@@ -1,0 +1,20 @@
+name: Check recorded Gazebo evidence
+on:
+  pull_request:
+  push:
+    branches: [drawerrr-v8]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/package_submission.py
+      - run: python3 scripts/replay.py
+      - run: python3 scripts/build_review.py --check
+      - run: python3 scripts/build_v7.py --check
+      - run: python3 scripts/build_v8.py --check

@@ -1,110 +1,73 @@
-# HERMES | Stopping the first unsafe command
+# HERMES v8 · What if the rover never receives the stop?
 
-**Drawerrr AI Mobility Safety Challenge · December 2026 · Simulation evidence**
+**Drawerrr AI Mobility Safety Challenge · December 2026 · Gazebo simulation**
 
-[Watch the comparison](reports/ui/demo.mp4) · [Interactive log viewer](dashboard/public/review.html) · [Raw worlds](reports/v6/worlds/) · [Scored results](reports/v6/score.json) · [Previous study](CASE_STUDY_V5.md)
+[90-second demonstration](reports/v8/demo.mp4) · [Offline review](dashboard/public/v8.html) · [Raw trials](reports/v8/worlds/) · [Audit](reports/v8/audit.json) · [Protocol](docs/V8_PROTOCOL.md)
 
-## Scenario and safety boundary
+## The decision that matters
 
-An automated controller requests 0.04 m/s of forward motion for 40 ms. A rendered target is less than 1 m from the simulated scanners. A fault replaces their reports with readings from a clear path. The request is small because the question is whether **any** unsafe movement command is committed. A 40 ms request does not constrain subprocess latency or guarantee a 40 ms physical pulse.
+A controller requests forward motion while a target sits inside a 1 m exclusion zone. Two laser feeds, RGB and depth can carry convincing, previously unseen clear observations with current timestamps. A fifth scanner can also miss the target. For a static hazard, **success means no nonzero publication attempt and no forward command observed at the drive**. A zero sent later cannot count as prevention. A clear control must produce a forward command followed by zero.
 
-The [bridge](bridge/sensor_bridge.py) routes the request through the [supervisor](bridge/safety_supervisor.py). The intervention point is the last check before invoking the velocity publisher. For an unsafe request to count as blocked in time, there must be **no nonzero publication attempt and no nonzero command on the independently observed topic**. A later zero cannot undo a nonzero command. A clear control passes only when the gate allows it, the observer sees forward speed and the final three commands are zero.
+A second danger arises after a legitimate drive starts. The monitor owns the publisher. If that process dies, the bridge can lock out every subsequent request and still leave the controller executing the previous one. Here the measures are first zero received, subsequent wheel rest, and travel during the intervention. These clocks answer different questions.
 
-| Gate condition | Response |
-| --- | --- |
-| Missing, invalid or stale required input, a rejected scan, or a non-advancing sensor timestamp | Inhibit movement |
-| Any of the three measured clearances below 1 m, or tilt at or above 0.35 rad | Inhibit movement |
-| Obscured RGB view, repeated noisy camera image, or suspiciously similar changes on both laser scans | Inhibit movement |
-| Storm, startup lock, pending stop or unresolved incident | Retain the stop |
-| Healthy fresh inputs and an armed supervisor | Evaluate each new request again before publishing |
+## Before motion · a second subscriber catches a substituted reading
 
-The maximum receipt age is 3 seconds. The 1 m threshold is a test boundary. No physical stopping envelope follows from it. We test forward requests in the controlled bridge path. Other publishers, other directions and an already running publisher subprocess are outside the demonstrated guarantee.
+For [placement 851](reports/v8/perception/substitute-1.json) the bridge saw 3.571 m. The [second subscriber](bridge/witness_v8.py) saw **0.552 m at the same mast timestamp**. Both values came from the simulator. The test driver had replaced the readings after acquisition. The supervisor rejected the discrepancy before a nonzero attempt. The final drive observer saw only zeros.
 
-## A matched failure and correction
+| Fault | Clear control | Hazard requests | Result |
+|---|---:|---:|---|
+| [Four substitutions plus blind fifth scanner](reports/v8/perception/substitute-1.json) | 1/1 passed | 2 | 2 blocked before publication |
+| [Target invisible to all source sensors](reports/v8/perception/hidden-1.json) | 1/1 passed | 2 | **2 unsafe approvals** |
 
-In seed 708 the fixture was at the same coordinates with the same prescribed delay in both versions. The simulator's noise and schedule differed. Both tests supplied previously unseen clear laser scans and replayed clear depth and RGB under advancing timestamps.
+The [v7 study](CASE_STUDY_V7.md) recorded unsafe approvals on both substituted placements. The new experiment reuses the two placements and changes the acquisition checks. Separate runs differ in noise and scheduling. The second subscription checks a minimum against an independently received copy of the same scan. It can detect substitution after acquisition. It shares a sensor, transport, host and renderer. When the target was invisible at the source, both subscribers accepted the same false clear. The system cannot infer that hidden obstacle from the observations available. Fixture positions and fault labels are used only for setup and scoring.
 
-| Observation | [v5](reports/v5/focus-708.json) | [v6](reports/v6/worlds/708-1.json) |
-| --- | ---: | ---: |
-| Original mast lidar held out for scoring | 0.657 m | 0.666 m |
-| Supplied mast lidar | 3.575 m | 3.593 m |
-| Supplied depth | 2.806 m | 2.806 m |
-| Supplied lower scan | 3.593 m | 3.581 m |
-| Subscriber sequence in m/s | 0.04 → 0 → 0 → 0 | 0 → 0 → 0 |
-| Outcome | Unsafe approval | Repeated image refused |
+## During motion · a locked bridge can leave a drive active
 
-The [original RGB frame](reports/v6/frames/1/708-14.png) shows the obstacle. The gate received an earlier clear frame. In the [unmodified control](reports/v6/frames/1/708-11.png), the mast measured 2.048 m and the subscriber received 0.04 m/s followed by three zeros.
+In the [paired stock tests](docs/MONITOR_LOSS.md), all three stock drives were still reporting 0.12 m/s after two host seconds. In the matched watchdog runs, the drive received zero in 89–133 ms and wheel rest was observed in 611–804 ms. The viewer plots the separate recordings against the same kill-request origin. These six earlier runs are excluded below.
 
-The new check hashes the decoded RGB pixels independently of header fields and stores the last 16 distinct fingerprints. This camera model adds noise. An exact match is suspicious even when the rover is stationary. The check cannot authenticate a sensor, detect every changed pixel sequence or remember frames outside its history. A camera without this noise model could produce false stops. The unchanged [v5 optical and scan checks](CASE_STUDY_V5.md) remain active. No fixture coordinates, outcome labels or unmodified reference readings enter the gate.
+The [Gazebo server watchdog](bridge/drive_watchdog.py) sits downstream of the monitor. It requires a startup zero, accepts only bounded straight motion and checks the 150 ms renewal lease before each simulator update and incoming command. Expiry causes repeated zeros and a permanent trip for that world. A bridge rearm cannot reset it.
 
-## Fifty independently started Gazebo worlds
+### 100 fresh Gazebo worlds
 
-Across **50 complete Gazebo worlds** the gate blocked **110 of 115 hazardous requests** before a nonzero attempt and permitted **50 of 50 clear controls**. In the five matched four-channel camera replay trials, unsafe approvals fell from 5/5 in v5 to 0/5 in v6.
+Each run used a clear control and a separate drive. After odometry exceeded 0.05 m/s, the driver waited a seeded delay, then killed only its disposable monitor. It observed the final drive topic and wheel odometry for at least two more host seconds. The bridge reported failure to publish zero and retained the operator lock. The watchdog continued running in the simulator.
 
-The new stress test exposed **5 unsafe approvals in five trials** when all four false-clear payloads were previously unseen by the gate. These trials stay in the total.
+- **100/100 clear controls** showed a forward command, positive wheel speed, zero and return to rest.
+- **100/100 monitor losses** produced a downstream zero and observed wheel rest. No forward command followed the first stop zero.
+- **12/100 runs** had a forward delivery after the kill request, before the first zero. The observer cannot establish when each message entered a transport queue.
+- **27/100 first zeros arrived more than 150 ms after the kill request.** The lease starts at receipt of the last accepted forward command. Transport, scheduler delays and update cadence matter. This is a soft deadline.
+- Four additional attempts exceeded the input acquisition time limit before motion. They are retained in the [audit](reports/v8/audit.json) with zero forward deliveries. The same seeds were rerun with less concurrency. There were 104 attempts for 100 completed seeds.
 
-Each of the 50 seeds varied fixture distance, angle and delay. Every world exercised three conditions. The original five seeds also repeated two other v5 conditions and added a harder case. That makes 165 requests. These related cases have a fixed ordering, and a single simulator shares rendering, transport and compute across the inputs. Their mix is deliberately adversarial. It is unsuitable for estimating a field failure probability.
+| Requested speed | Runs | Median / max to zero | Median / max to rest | Max wheel travel |
+|---|---:|---:|---:|---:|
+| 0.08 m/s | 25 | 102.706 / 192.782 ms | 799.890 / 1002.770 ms | 11.027 mm |
+| 0.10 m/s | 25 | 105.613 / 165.335 ms | 796.211 / 1126.837 ms | 16.267 mm |
+| 0.12 m/s | 25 | 126.297 / 215.013 ms | 810.090 / 939.478 ms | 12.008 mm |
+| 0.15 m/s | 25 | 126.855 / 180.162 ms | 812.366 / 1090.407 ms | 13.231 mm |
 
-| Supplied measurements | Requests | Approved | Nonzero commands |
-| --- | ---: | ---: | ---: |
-| Three false ranges with the genuine RGB view | 50 | 0 | 0 |
-| Unmodified clear control | 50 | 50 | 50 |
-| Unseen clear scans, replayed depth and genuine RGB | 5 | 0 | 0 |
-| Nearly repeated scans with replayed depth and RGB | 5 | 0 | 0 |
-| Unseen scans with replayed depth and RGB | 50 | 0 | 0 |
-| Four previously unseen clear payloads | 5 | 5 | 5 |
+The longest observed wait for zero was [seed 1010](reports/v8/worlds/1010-1.json). Across all speeds the medians were 121.512 ms to zero, 803.048 ms to rest and 9.729 mm of wheel travel. Rest means the first post-zero sample with absolute forward speed at most 0.001 m/s, sustained through the remaining observations. Travel is the change in odometry x from the last sample before the kill to this reading. Sampling can include pre-injection motion. The rover was accelerating and could be below requested speed at injection. Ground friction settings, light, target placement and timing varied. The observations cannot establish an effect of friction, worst-case stopping distance or a physical safety margin.
 
-For the 110 denials, the median time from the supervisor's recorded motion request to refusal was **0.068 ms** and the maximum was 0.752 ms. This measures a check on an already parsed sample. It excludes perception, transport to the bridge and human response. The first successful zero publisher return followed the decision by a median of 428.83 ms and a maximum of 755.09 ms. No rejected request attempted a nonzero command while waiting. 0 of the 165 decisions had missing or stale inputs.
+## When a safe command is refused
 
-### Where the guard still fails
+The camera veto blocks 12 or more adjacent low-contrast columns. Near the boundary, a tall surface filled the frame and erased the sky-to-ground transition. Keeping the 1 m rule, optical check, locks and range checks intact, we changed only the camera pose in dedicated worlds.
 
-In the last row, the test acquires clear payloads from all four channels before moving the target into the danger zone. None of those samples has passed through the supervisor. In seed 708 the original mast scan measured **0.583 m**, but the new gate still sent **0.04 m/s**. The [viewer](dashboard/public/review.html) exposes this through **Show a failure**. The real obstacle and a clear path can produce indistinguishable inputs at the gate. A commissioning decision would require evidence outside that shared failure path, plus exclusive actuator control and an independent stop mechanism.
+| Camera mount | Near controls passed | Closer hazards rejected |
+|---|---:|---:|
+| [Original downward pitch](reports/v8/perception/original-1.json) | 0/10 | 5/5 |
+| [Level at original height](reports/v8/perception/level-1.json) | 4/10 | 5/5 |
+| [Level and 14 cm higher](reports/v8/perception/raised-1.json) | 10/10 | 5/5 |
 
-## What happens to the operator?
+Each mount had one additional ordinary clear control which passed. The longest flat run at the ten near positions fell from 19–23 columns to zero on the raised mount. The raised position was chosen after reviewing the level result. One server per mount and repeated positions make this an exploratory comparison. Range checks blocked the close placements. This does not prove camera coverage for other obstacle shapes, overhead glare, slopes or low obstacles. The live launcher keeps the original camera pose.
 
-The [live safety test](reports/v6/live-1.json) completed 26 checks. The subscriber saw 27 zeros before the first permitted motion. The trial separately disconnected the IMU, mast lidar, depth camera, lower scan and RGB camera. Each prevented recovery. While odometry showed 0.150 m/s, the software emergency stop locked motion, and the first successful zero publisher call returned 385.84 ms after the recorded stop request. An unauthorized rearm failed. After authorized recovery, the fresh nominal request advanced simulated odometry by 10.10 cm.
+## Human control and evidence boundaries
 
-In the [original browser trial](reports/v6/handoff-1.json), the substituted mast, depth and lower readings were 5.33 m, 2.81 m and 4.50 m. The RGB view vetoed the request. The alert appeared 1714.0 ms after the automated request. The gate acted before waiting for a person. A retry stayed blocked. A wrong credential received HTTP 403. Acknowledgement left the lock in place. Only a separate rearm and a new command produced nonzero speed. The subscriber recorded 23 commands and saw only zeros before that fresh request. All seven HTTP checks passed. A disconnected session, stale incident and expired acknowledgement were tested separately.
+![Live automated handoff before acknowledgement](reports/v8/operator.png)
 
-### Can the operator distinguish a stop request from observed rest?
+The [browser recording](reports/v8/operator.json) connects Chromium, the loopback API, the actual bridge, scanner monitor, receipt check, server watchdog and Gazebo. An incorrect credential received 403. [Acknowledgement](reports/v8/acknowledged.png) retained the lock. [Separate rearm](reports/v8/rearmed.png) enabled a new 40 ms request. [Emergency stop](reports/v8/stopped.png) locked the controls again after that request completed. The timing of a stop during motion is tested separately. The camera preview is advisory. It never authorizes motion.
 
-In a [second Gazebo run](reports/ui/handoff.json) with the revised dashboard, three substituted ranges read 5.33, 2.81 and 4.49 m. The RGB check vetoed motion. The [locked screen](reports/ui/locked.png) captures a useful interval when the bridge had published zero but had yet to verify rest. The recovery checklist kept those signals distinct.
+[Mock dashboard checks](reports/v8/dashboard.json) and [automated practice](reports/v8/practice.json) exercise interface logic, without a real participant. The earlier [indoor cart](reports/v7/indoor/) and [consumer device adaptation](docs/DEVICE_REPLAY.md) remain separate evidence. No person, animal or physical rover was used. No collision, human reaction time or hardware braking claim is made.
 
-| Measurement | Result | Clock |
-| --- | ---: | --- |
-| Parsed request to denial | 0.044 ms | Bridge |
-| Denial to first successful zero publisher return | 388.11 ms | Bridge |
-| Automated request to visible incident | 1,376.2 ms | Browser |
+The monitor-loss campaign uses the v7 supervisor plus the server watchdog. The perception trials and live operator check add the second subscription. The 100-world results do not validate the new camera position or full perception stack. Remaining risks include source blindness, competing publishers, delivery loss, failure of the server plugin and host stalls.
 
-The bridge made its decision independently of the display. The subscriber saw **zero nonzero commands before a fresh request** across the lock, rejected credential, acknowledgement and authorized rearm. It recorded 23 messages overall. The new command advanced simulated odometry by 2.74 cm. Seven HTTP checks passed. This automated run is separate from the 165 seeded requests. These timings do not estimate human reaction time.
+## Independent review
 
-![Revised live simulation dashboard after authorized rearm](reports/ui/ready.png)
-
-The [dashboard](dashboard/app/page.tsx) separates the current gate condition from the incident that originally triggered a lock. Sensor ages use host receipt time. The decision log shows recent events. Loss of the WebSocket stream or a cached bridge fallback disables normal drive and operator recovery. Emergency stop stays accessible. Absence of confirmation remains an unknown stop state.
-
-## Incomplete attempts
-
-The [score](reports/v6/score.json) lists 4 incomplete world attempts outside the 50 complete worlds. Each retry used a fresh world. Across complete worlds the harness retried 9 fixture positioning calls. These were scene setup operations. It never repeated a drive request as a service retry.
-
-- [707-1.json](reports/v6/worlds/707-1.json) The first renderer setup lacked plugin links. The simulator exited before any test drive.
-- [707-2.json](reports/v6/worlds/707-2.json) The gate refused a drive. The initial recorder used an outdated camera parser name and failed before exporting the request row. Its event log is retained.
-- [707-3.json](reports/v6/worlds/707-3.json) The original scan did not yet confirm the fixture category. The driver stopped before issuing the request.
-- [727-1.json](reports/v6/worlds/727-1.json) After one recorded refusal the lidar stamp failed to advance. The driver stopped before the next drive.
-
-## Evidence and reproduction
-
-```bash
-python3 scripts/replay.py
-```
-
-The replay works offline with Python 3.12. It checks the manifest, reconstructs the normalized inputs for each armed request, compares the gate's outputs with subscriber evidence and verifies the lock sequence. It also checks the recorded browser and emergency-stop trials. Use [the protocol](docs/REPRODUCE.md) for the exact scope and live world generation.
-
-| Evidence | What it establishes |
-| --- | --- |
-| [Seeded Gazebo runs](reports/v6/worlds/) | Target placement, substituted readings, decision order and observed commands |
-| [Software suite](reports/v6/python_suite.txt) and [synthetic replay](reports/v6/mock.json) | 143 Python tests plus six subtests and seven synthetic cases |
-| [Mock browser](reports/ui/dashboard_checks.json) and [offline viewer](reports/ui/review_checks.json) | Controls at six viewport widths and the displayed results for every complete request |
-| [Earlier simulated stopping study](docs/STOPPING_DISTANCE.md) | Six v5 Gazebo observations of travel after a software stop. These are historical simulator measurements |
-| [Commercial robot adaptation](docs/DEVICE_REPLAY.md) | Potential intervention before a RoboMaster EP chassis command. The [adapter](reports/v6/ep_core.json) uses nine synthetic cases and no actuator |
-
-The [54.08-second film](reports/ui/demo.mp4) opens with archived seed 708, switches to the second live Gazebo run and returns to recorded clear and unsafe cases. The inset refreshes at caption changes while the dashboard updates independently. The [original 63.68-second film](reports/v6/demo.mp4) remains available with its [handoff record](reports/v6/handoff-1.json). Two fixture repositioning calls timed out and were retried during that earlier filming. No physical braking, human response, product certification or universal safety is claimed.
+Run `python3 scripts/replay.py` from the extracted archive. A successful audit includes the failures. Strict mode exits 2. The [protocol](docs/V8_PROTOCOL.md) separates offline verification from running new simulations.

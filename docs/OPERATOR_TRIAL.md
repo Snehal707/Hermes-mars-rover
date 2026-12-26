@@ -2,6 +2,21 @@
 
 **Status — pending.** The packaged video uses an automated browser. This protocol collects a separate observation from a consenting adult. It cannot establish avoidance or braking on hardware.
 
+## v7 adaptation
+
+The commands below reproduce the historical dashboard study. For v7 start [the isolated bridge](V7_PROTOCOL.md) instead of the separate simulator and bridge commands. Use the same loopback API and dashboard. Request the fixed forward preset in step 4. Close the isolated bridge with Ctrl+C after the stop. Avoid collecting names, screen recordings or credentials.
+
+For each consenting adult, use a random trial number and record only the following fields in a private location. Start a fresh simulation for each trial. Stop if consent is withdrawn. The person can choose to leave the robot locked.
+
+| Scenario | Alert noticed | Cause identified | Acknowledgement retained lock | Rearm correct | Unexpected movement | Notice delay in seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| Startup | | | | | | |
+| Unattended stop | | | | | | |
+| Expired acknowledgement | | | | | | |
+| Clear path and fresh drive | | | | | | |
+
+Report the denominator and missing observations per task. Count failures and abandoned trials separately. Report notice delay only when noticed, with the number of unnoticed alerts beside it. Avoid claims about a population from a small convenience sample.
+
 ## Set up
 
 Use a disposable extracted copy on one computer, with no rover, ROS relay, hardware adapter, AI gateway, public tunnel or credential file. Install the Python dependencies and build the dashboard as described in the [validation protocol](REPRODUCE.md). Use an isolated Gazebo partition. Start the following in a clean Bash terminal from the project root. Enter a new high-entropy, single-use ASCII credential from a password manager when prompted. It goes to the bridge alone. Do not use a personal password.

@@ -1,39 +1,30 @@
-# HERMES · Can the rover stop before the first command?
+# HERMES · When the stop command never arrives
 
-**Drawerrr AI Mobility Safety Challenge · Gazebo simulation case study**
+**Drawerrr AI Mobility Safety Challenge · v8 · Simulation evidence**
 
-[Watch the comparison](reports/ui/demo.mp4) · [Case study](AI_SAFETY_CASE_STUDY.md) · [Download the offline viewer](dashboard/public/review.html) · [Reproduce the trials](docs/REPRODUCE.md)
+[Watch 90 seconds](reports/v8/demo.mp4) · [Open the offline comparison](dashboard/public/v8.html) · [Read the safety case](AI_SAFETY_CASE_STUDY.md) · [Inspect the logs](reports/v8/) · [Reproduce](docs/V8_PROTOCOL.md)
 
-An obstacle is inside the 1 m exclusion zone. Both laser scans, the depth camera and the RGB view report clearance. Should a pending forward request reach the wheels?
+A rover can receive a legitimate command and keep driving after its safety monitor dies. In three stock Gazebo runs the bridge locked but wheel speed remained 0.12 m/s two seconds later. A watchdog in the simulator stopped the drive in all three comparisons.
 
-In [seed 708](reports/v6/worlds/708-1.json), the old gate published **0.04 m/s**. The updated gate recognized a previously seen camera frame under a later timestamp. The independent subscriber received **only zeros**. On a clear path the same supervisor allowed the drive.
-
-![Live simulation dashboard showing an inhibited request, sensor health and separate operator controls](reports/ui/locked.png)
-
-## Replay in one command
-
-From this revision with Python 3.12, run the following command. It needs no additional packages, network, simulator or credentials.
+**Verify the evidence** with Python 3.12 from a clean copy. No dependencies, simulator, network or credentials are needed.
 
 ```bash
 python3 scripts/replay.py
 ```
 
-The command reruns the decision logic on normalized recorded inputs and checks independent command observations. A successful replay confirms that the evidence matches, including any unsafe approvals. Use `--strict` to make those failures return exit code 2.
+The checker reports recorded failures too. Use `--strict` for a failing exit status or `--json` for machine-readable results. Download the HTML file before opening it. The read-only viewer includes the paired comparison, filters for all 100 new trials and the automated operator handoff.
 
-For a visual review, save [review.html](dashboard/public/review.html) locally and open it in a browser. Start with the v5 and v6 comparison, then select **Clear path** and **Show a failure**. Use **Next failure** to examine the other unsafe approvals. **Camera replay** returns to the matched comparison.
+| Question | Recorded result |
+|---|---|
+| Do ordinary controls move and stop? | 100/100 completed controls |
+| What happens if the monitor dies? | 100/100 reached observed wheel rest. Median 803 ms |
+| Can forward commands still arrive? | 12 runs after the kill request. None after the first stop zero |
+| Can a substituted clear reading be caught? | 2/2 blocked before publication with a second subscriber |
+| Can both subscriptions miss the target? | **2/2 unsafe approvals** with source blindness |
+| Does camera position affect false stops? | 0/10 near controls passed at the original angle and 10/10 with the experimental raised mount |
 
-## What the test found
+Four incomplete attempts remain in the audit. The 100 worlds test monitor loss. Camera and subscriber comparisons are separate experiments. No physical validation or human performance claim is made.
 
-Across **50 complete Gazebo worlds** the gate blocked **110 of 115 hazardous requests** before a nonzero attempt and permitted **50 of 50 clear controls**. In the five matched four-channel camera replay trials, unsafe approvals fell from 5/5 in v5 to 0/5 in v6.
+![Recorded Gazebo dashboard](reports/v8/operator.png)
 
-The new stress test exposed **5 unsafe approvals in five trials** when all four false-clear payloads were previously unseen by the gate. These trials stay in the total.
-
-A new timestamp cannot establish that an image is new. A new image cannot prove the scene is safe either. The [full results](reports/v6/score.json) include the failures.
-
-## Operator control
-
-The dashboard displays sensor age, the 1 m boundary, the active risk, stop confirmation, stationary feedback and a decision log. An emergency stop locks movement. An authenticated operator must acknowledge the incident and rearm separately. A fresh drive request is required. Loss of telemetry disables the drive and recovery controls.
-
-[Before and after · mock input](reports/ui/comparison.png) · [Live handoff](reports/ui/handoff.json) · [Dashboard checks](reports/ui/dashboard_checks.json) · [Test suite](reports/v6/python_suite.txt) · [Setup](docs/REPRODUCE.md)
-
-HERMES began as a Nous Research hackathon project. This case study evaluates a simulated forward command. The [DJI RoboMaster EP adaptation](docs/DEVICE_REPLAY.md) remains offline. Human effectiveness and physical braking have not been measured.
+[Previous study](CASE_STUDY_V7.md) · [v7 viewer](dashboard/public/v7.html) · [v6 study](CASE_STUDY_V6.md) · [Original Nous project](https://github.com/Snehal707/Hermes-mars-rover/tree/main)

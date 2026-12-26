@@ -1,0 +1,29 @@
+{
+  "environment": "mock_browser",
+  "widths": [
+    1536,
+    1280,
+    1024,
+    768,
+    390,
+    320
+  ],
+  "checks": [
+    "initial lock",
+    "no horizontal overflow",
+    "decision visible at desktop widths",
+    "detail navigation",
+    "sub-metre rounding",
+    "clearance history reset",
+    "sticky stop",
+    "fault veto",
+    "ack stays locked",
+    "bridge fallback",
+    "credential clearing",
+    "rearmed",
+    "stale stream",
+    "emergency POST",
+    "monitored forward preset"
+  ],
+  "passed": true
+}

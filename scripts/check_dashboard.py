@@ -57,6 +57,8 @@ def exercise(page, url, folder):
             return route.continue_()
         if r.method == "POST":
             outgoing.append(r.url.split("?")[0].split("/")[-1])
+            if outgoing[-1] == "drive":
+                require(r.post_data_json == dict(linear=.04, angular=0, duration=.04), "wrong preset")
         route.fulfill(json={"sessions": [], "hazards": [], "status": "stopped"},
                       headers={"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*"})
 
@@ -133,6 +135,28 @@ def exercise(page, url, folder):
     require(not field.count() and drive.is_disabled(), "cached telemetry trusted")
     send(locked)
     require(field.input_value() == "", "credential retained across link loss")
+    preset = page.get_by_role("button", name="Request forward", exact=False)
+    for value in [None, .9999, 1.5]:
+        send(dict(armed, proximity={"minimum": value}))
+        require(preset.is_disabled() == (value != 1.5) and not drive.count(), "v7 preset gating")
+    proof = {"matched": {"minimum": armed["lidar_min_m"]}, "risk": None}
+    extended = dict(armed, proximity={"minimum": 1.5, "age_s": .12}, witness=proof)
+    for width, height in sizes:
+        page.set_viewport_size({"width": width, "height": height})
+        send(extended)
+        require(preset.is_enabled(), "valid monitored preset disabled")
+        require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "v8 overflow")
+        page.get_by_text("Mast subscribers agree", exact=True).wait_for()
+        send(dict(extended, proximity={"minimum": 1.5, "age_s": .501}))
+        require(preset.is_disabled(), "stale proximity enabled")
+        send(dict(extended, witness={"matched": {"minimum": .6}, "risk": "witness_disagreement"}))
+        require(preset.is_disabled(), "mismatched witness enabled")
+    page.set_viewport_size({"width": 1280, "height": 720})
+    send(extended)
+    preset.click()
+    page.get_by_text("Outcome unconfirmed.", exact=False).wait_for()
+    send(dict(locked, proximity={"minimum": 1.5}))
+    require(preset.is_disabled(), "locked preset enabled")
     send(armed)
     require(drive.is_enabled() and not rearm.count(), "drive unavailable after rearm")
     if folder:
@@ -145,11 +169,12 @@ def exercise(page, url, folder):
     require(drive.is_disabled() and stop.is_enabled(), "stream watchdog")
     stop.click()
     page.get_by_text("Last stop request confirmed.", exact=False).wait_for(timeout=4000)
-    require(outgoing == ["stop"] and not errors, f"requests {outgoing}, errors {errors}")
+    require(outgoing == ["drive", "stop"] and not errors, f"requests {outgoing}, errors {errors}")
     print(json.dumps(dict(environment="mock_browser", widths=[w for w, _ in sizes],
          checks=["initial lock", "no horizontal overflow", "decision visible at desktop widths",
                  "detail navigation", "sub-metre rounding", "clearance history reset", "sticky stop", "fault veto", "ack stays locked",
-                 "bridge fallback", "credential clearing", "rearmed", "stale stream", "emergency POST"],
+                 "bridge fallback", "credential clearing", "rearmed", "stale stream", "emergency POST", "monitored forward preset",
+                 "witness mismatch", "stale proximity", "extended display at six widths"],
          passed=True), indent=2))
 
 

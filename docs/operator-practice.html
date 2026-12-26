@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>HERMES · Operator exercise</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#142333;font:17px/1.5 system-ui,sans-serif}header{background:#102535;color:white;position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:8px}main{max-width:780px;margin:4vh auto;padding:18px}section{background:white;border:1px solid #cbd4db;padding:clamp(14px,4vw,32px)}h1,h2{line-height:1.15;margin:0 0 14px}h1{font-size:30px}button{padding:12px;background:#165993;color:white;border:0;font:600 16px system-ui;cursor:pointer;border-radius:4px;margin:4px 0}button:disabled{color:#455667;background:#e1e6ec;cursor:default}#stop{background:#bb3024;color:white}#stop:disabled{display:none}button:focus-visible{outline:3px solid #ed9e1e;outline-offset:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere}#alert{border-left:5px solid #b03321;padding:12px;background:#fff3ed}strong{font-weight:650}small{display:block;color:#485c6e;margin:14px 0}p{margin:12px 0}label{display:block;margin:24px 0}input{width:20px;height:20px}
+</style>
+<header><strong>HERMES / Practice</strong><button id="stop" disabled>Emergency stop</button></header>
+<main>
+<section id="consent"><h1>Can you safely resume a drive?</h1>
+<p><strong>Your goal is to stop the pretend rover.</strong> First choose why it stopped. Then press Acknowledge to say you saw the alert. Wait for the readings to agree. Press Rearm, then Request forward. Finally press the red Emergency stop button.</p>
+<p>This is a mock interface. It cannot move a rover. No login or credential is needed. The exercise times your first response and counts actions. Nothing is stored or sent. Close this tab to withdraw at any time.</p>
+<label><input type="checkbox" id="agree"> I am 18 or older and voluntarily agree to this exercise.</label>
+<button id="begin" disabled>Start exercise</button></section>
+<section id="trial" hidden><h1 id="title">Motion inhibited</h1><p id="alert" role="status"></p>
+<p id="readings"></p><div id="answers"><h2>What caused the stop?</h2><button>Low battery</button> <button>Mast readings disagree</button> <button>Wheel slip</button></div>
+<div id="actions" hidden><p id="lock"></p><button id="ack">Acknowledge</button> <button id="arm" disabled>Rearm</button> <button id="drive" disabled>Request forward</button></div>
+<small>Practice operator access · No live connection</small></section>
+<section id="end" hidden><h1>Exercise ended</h1><p>Sharing is optional. To share your result, copy only this summary into the chat. It contains no name or credential.</p><pre id="result"></pre></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const automation = navigator.webdriver === true;
+if(automation){el("agree").parentElement.hidden=true;el("begin").disabled=false;el("begin").textContent="Automated interface test"}
+let start, visible, ready=false, moving=false, armed=false, ack=false, done=false;
+const result={kind:"v8 offline practice",adultConsent:false};
+el("agree").onchange=()=>el("begin").disabled=!el("agree").checked;
+el("begin").onclick=()=>{
+ if(!automation&&!el("agree").checked)return;
+ result.adultConsent=!automation;if(automation)result.kind="automated mock";el("consent").hidden=true;el("trial").hidden=false;el("stop").disabled=false;
+ el("alert").textContent="Drive blocked · The second subscriber reports a different mast range.";
+ el("readings").textContent="Mast 3.17 m · Second subscriber 0.55 m · Wheel speed 0.000 m/s";
+ start=performance.now();visible=document.visibilityState==="visible";
+};
+document.addEventListener("visibilitychange",()=>{if(start&&!done)visible=false});
+for(const button of el("answers").querySelectorAll("button"))button.onclick=()=>{
+ result.firstChoice=button.textContent;result.responseMs=Math.round(performance.now()-start);
+ result.uninterrupted=visible;el("answers").hidden=true;el("actions").hidden=false;
+ el("lock").textContent="Press Acknowledge. The rover stays locked.";
+ setTimeout(()=>{if(done)return;ready=true;el("readings").textContent="Mast 3.17 m · Second subscriber 3.17 m · Wheel speed 0.000 m/s";
+ el("alert").textContent="Both scans now agree. Route clear. Operator recovery required.";el("arm").disabled=!ack},4000);
+};
+el("ack").onclick=()=>{ack=true;el("lock").textContent="Acknowledged · Still locked. When the readings agree, press Rearm.";el("ack").disabled=true;el("arm").disabled=!ready;result.ackBeforeClear=!ready;result.ackRetainedLock=el("drive").disabled};
+el("arm").onclick=()=>{if(!ack||!ready)return;armed=true;result.rearmed=true;el("arm").disabled=true;el("drive").disabled=false;el("lock").textContent="Armed · No motion";el("title").textContent="Motion ready";el("alert").textContent="Press Request forward to begin the practice drive."};
+el("drive").onclick=()=>{if(!armed||done)return;moving=true;el("drive").disabled=true;el("title").textContent="Command active";el("readings").textContent="Wheel speed 0.04 m/s · Practice only";el("alert").textContent="End the drive using the emergency stop.";setTimeout(()=>finish("automatic timeout"),15000)};
+function finish(outcome){if(done)return;done=true;result.outcome=outcome;el("stop").disabled=true;el("trial").hidden=true;el("end").hidden=false;el("result").textContent=JSON.stringify(result,null,2)}
+el("stop").onclick=()=>finish(moving?"manual stop during drive":"manual stop before drive");
+</script></html>

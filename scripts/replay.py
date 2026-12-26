@@ -1,4 +1,4 @@
-"""Re-run the v6 supervisor on recorded Gazebo inputs. No network or third-party modules."""
+"""Re-run the v6 and v7 checks on recorded Gazebo inputs. No network or third-party modules."""
 import argparse
 import hashlib
 import json
@@ -84,7 +84,7 @@ def replay_request(row, events):
     return (d["monotonic_seconds"] - request["monotonic_seconds"]) * 1000
 
 
-def check_sequence(data):
+def check_authorization(data):
     """Cross-check case boundaries, locked periods and per-request authorization."""
     locked, active, permit, ack = None, None, False, None
     last = -math.inf
@@ -118,6 +118,10 @@ def check_sequence(data):
             verify(active and active == who and not permit, "Unmatched motion completion")
             active = None
     verify(active is None and locked, "Missing final stop")
+
+
+def check_sequence(data):
+    check_authorization(data)
     attempts = [[e["linear"], e["angular"]] for e in data["events"] if e["event"] == "publish_attempt"]
     verify(attempts == data["topic"] + [[0, 0]] * 3, "Unexpected attempt or cleanup")
     verify(not any(e["event"] == "publish_error" for e in data["events"]), "Publisher failed")
@@ -205,7 +209,13 @@ def verify_ui_handoff():
     folder = ROOT / "reports/ui"
     data = read(folder / "handoff.json")
     verify(data["environment"] == "gazebo_browser_automation" and data["passed"], "UI handoff failed")
-    verify_hashes(data, set())
+    # Preserve strict verification of the exact page filmed before v7.
+    hashes = data["sha256"].copy()
+    verify(digest(ROOT / "reports/v7/sources/page.tsx.txt") == hashes.pop("dashboard/app/page.tsx"), "v6 UI source")
+    for name in ("dashboard/components/SafetyBoard.tsx", "dashboard/app/globals.css"):
+        verify(digest(ROOT / "reports/v8/sources" / (Path(name).name + ".txt")) == hashes.pop(name),
+               "Historical source mismatch " + name)
+    verify_hashes({"sha256": hashes}, set())
     check_browser(data)
     verify_recording(data, folder, folder)
     rearm = next(e for e in data["events"] if e["event"] == "rearmed"
@@ -248,6 +258,88 @@ def evidence():
     return summary
 
 
+def check_loss(data, protected, delay):
+    """Check the monitor crash separately from a healthy monitor's caller timeout."""
+    verify(data["complete"] and data["protected"] is protected and data["delay_ms"] == delay
+           and data["exitcode"] == -9 and data["latched"] and data["control"] == "completed"
+           and data["status"] == "error" and data["reason"] == "zero_publish_failed",
+           "Unexpected crash or bridge state")
+    check_authorization(data)
+    events = data["events"]
+    finishes = [e for e in events if e["event"] == "motion_finished"]
+    verify([e["status"] for e in finishes] == ["completed", "error"]
+           and finishes[-1]["reason"] == data["reason"], "Missing control or failure")
+    control, start, kill = data["control_start"], data["start"], data["kill"]
+    verify(control < finishes[0]["monotonic_seconds"] < start < kill < finishes[1]["monotonic_seconds"],
+           "Bad injection window")
+    raw, output, odom = data["monitor"], data["output"], data["odom"]
+    for stream in (raw, output, odom):
+        verify(stream and all(len(row) == 3 and all(map(math.isfinite, row)) for row in stream)
+               and all(a[0] <= b[0] for a, b in zip(stream, stream[1:])), "Malformed series")
+    attempts = [[e["linear"], e["angular"]] for e in events if e["event"] == "publish_attempt"]
+    errors = [e for e in events if e["event"] == "publish_error"]
+    verify(len(errors) == 3 and all(e["monotonic_seconds"] > kill and
+                                   e["linear"] == e["angular"] == 0 for e in errors),
+           "Missing failed zeros")
+    # The monitor also sends an autonomous duration zero after the nominal pulse.
+    verified = [e for e in events if e["event"] == "publish_ok"]
+    verify(attempts == [[e["linear"], e["angular"]] for e in verified] + [[0, 0]] * 3
+           and [v for _, v, _ in raw if v] == [e["linear"] for e in verified if e["linear"]],
+           "Inconsistent bridge and monitor publications")
+    for stream in (raw, output):
+        nominal = [v for t, v, _ in stream if control <= t < start]
+        fault = [v for t, v, _ in stream if start <= t <= kill]
+        verify(all(z == 0 and v in (0, .12) for _, v, z in stream)
+               and all(v == 0 for t, v, _ in stream if t < control)
+               and nominal and nominal[0] and not nominal[-1] and nominal == sorted(nominal, reverse=True)
+               and fault and all(fault), "Invalid drive sequence")
+    verify(raw[-1][0] <= kill and [v for t, v, _ in output if t <= kill] == [v for _, v, _ in raw],
+           "Unexpected monitor output")
+    baseline = [v for t, _, v in odom if control <= t < start]
+    moving = [(t, v) for t, _, v in odom if start <= t <= kill]
+    verify(baseline and max(baseline) > .01 and abs(baseline[-1]) <= .001 and moving
+           and moving[-1][1] > .05 and any(t + delay / 1000 <= kill and v > .05 for t, v in moving)
+           and odom[-1][0] >= kill + 2,
+           "Missing motion, injection delay or observation window")
+    after = [(t, v) for t, v, _ in output if t > kill]
+    rest = [t for t, _, v in odom if t > kill and abs(v) <= .001]
+    if protected:
+        verify(len(after) >= 2 and all(v == 0 for _, v in after) and rest and after[0][0] < rest[0]
+               and all(abs(v) <= .001 for t, _, v in odom if t >= rest[0]), "Unconfirmed stop")
+    else:
+        verify(output == raw and not rest and odom[-1][2] > .05, "Stock failure not reproduced")
+    return dict(zero_ms=round((after[0][0]-kill)*1000, 3) if after else None,
+                rest_ms=round((rest[0]-kill)*1000, 3) if rest else None,
+                final_mps=round(odom[-1][2], 4))
+
+
+def monitor_loss():
+    from tempfile import TemporaryDirectory
+    from bridge.drive_watchdog import install
+    from scripts.world_v7 import build
+    folder = ROOT / "reports/v7/loss"
+    results = {}
+    sources = {"bridge/drive_watchdog.py", "bridge/guard_v7.py", "bridge/safety_supervisor.py",
+               "bridge/sensor_bridge.py", "scripts/monitor_loss.py", "scripts/trial_v7.py",
+               "scripts/world_v7.py", "simulation/models/perseverance/model.sdf",
+               "simulation/worlds/mars_terrain.sdf"}
+    with TemporaryDirectory() as tmp:
+        world = build(Path(tmp), 708)
+        for profile in ("stock", "leased"):
+            if profile == "leased":
+                install(Path(tmp))
+            for delay in (0, 30, 65):
+                key = f"{profile}-{delay}"
+                data = read(folder / (key + ".json"))
+                verify(set(data["sha256"]) == sources and digest(world) == data["world_sha256"]
+                       and digest(Path(tmp) / "perseverance/model.sdf") == data["model_sha256"],
+                       "Wrong test profile")
+                verify_hashes(data, set())
+                results[key] = check_loss(data, profile == "leased", delay)
+    verify({p.stem for p in folder.glob("*.json")} == set(results), "Unscored monitor-loss trial")
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Print the recomputed machine-readable score")
@@ -258,12 +350,64 @@ def main():
         path = ROOT / name
         verify(path.resolve().is_relative_to(ROOT) and path.is_file() and digest(path) == expected,
                f"Submission mismatch in {name}")
+    from scripts.replay_v8 import audit as audit_v8
+    v8 = audit_v8()
+    verify(v8 == read(ROOT/"reports/v8/audit.json"), "v8 audit mismatch")
+    loss = monitor_loss()
     score = evidence()
     verify(read(V6 / "score.json") == score, "Recorded summary does not match replay")
+    from scripts.replay_v7 import audit, summarize, FOLDER
+    v7_audit = audit()
+    verify(v7_audit == read(FOLDER / "audit.json"), "Recorded v7 audit differs from replay")
+    summary = summarize(v7_audit)
+    summary["timing"] = v7_audit["timing"]
+    counts = summary["counts"]
     t = score["totals"]
     if args.json:
-        print(json.dumps(score, indent=2, allow_nan=False))
+        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8), indent=2, allow_nan=False))
     else:
+        metrics = v8["summary"]["all"]
+        print(f"v8 · {metrics['n']} completed Gazebo monitor-loss tests, {len(v8['incomplete'])} incomplete attempts")
+        print("Control, crash, downstream zero and wheel rest verified for each completed run.")
+        print(f"Forward deliveries after kill request: {metrics['late']}. No forward after the first stop zero.")
+        for name, unit in (("zero_ms", "ms to zero"), ("rest_ms", "ms to rest"), ("travel_mm", "mm wheel travel")):
+            low, mid, high = metrics[name]
+            print(f"{unit}: median {mid}, observed range {low} to {high}")
+        for mode, trials in v8["perception"].items():
+            for category in ("near", "close", "substitute", "hidden"):
+                selected = [t for t in trials if t["mode"].startswith(category)]
+                if selected:
+                    label = {"hidden": "Source-blind hazards", "substitute": "Substituted hazards"}.get(
+                        mode, f"{mode} camera · {category}")
+                    print(f"{label}: {sum(t['allowed'] for t in selected)}/{len(selected)} accepted")
+        print(f"v7 · {len(v7_audit['rows'])} recorded Gazebo requests")
+        labels = {
+            "main/clear": ("Clear path", "accepted"),
+            "main/novel_all": ("Four false clears", "unsafe approvals"),
+            "main/near": ("Near-boundary controls", "accepted"),
+            "main/intrusion": ("Obstacle during motion", "interrupted"),
+            "main/stalled": ("Stalled requester", "expired leases"),
+            "stress/disconnected": ("Disconnected monitor", "unsafe approvals"),
+            "stress/clear": ("Stress controls", "accepted"),
+            "stress/novel_all": ("All five channels blinded", "unsafe approvals"),
+            "indoor/clear": ("Indoor clear path", "accepted"),
+            "indoor/novel_all": ("Indoor four false clears", "unsafe approvals"),
+        }
+        for key, (label, outcome) in labels.items():
+            observed = counts.get(key + "/nonzero", 0)
+            if key in ("main/intrusion", "main/stalled"):
+                observed = sum(bool(r.get("stop")) for r in v7_audit["rows"]
+                               if r["group"] + "/" + r["mode"] == key)
+            print(f"{label:30s} {observed:2}/{counts[key]} {outcome}")
+        timing = summary["timing"]
+        print("Median clear forward-to-zero interval (subscriber):", timing["v7_clear_observed_ms"]["median"], "ms")
+        print("Median intrusion detection to subscriber zero:", timing["v7_intrusion_detection_to_zero_ms"]["median"], "ms")
+        moving = sum(row["final_mps"] > .05 for key, row in loss.items() if key.startswith("stock-"))
+        print(f"Separate monitor-loss tests · {moving} stock runs still moving after 2 s")
+        for key, row in loss.items():
+            if row["zero_ms"] is not None:
+                print(f"{key}: first zero {row['zero_ms']} ms, observed rest {row['rest_ms']} ms")
+        print("v6 · Archived Gazebo evidence")
         print(f"Verified {t['cases']} recorded requests across {t['worlds']} Gazebo worlds")
         print("Every replayed decision and command matches the recorded observation.")
         labels = {
@@ -284,7 +428,14 @@ def main():
         print(f"Retained {len(score['incomplete_attempts'])} incomplete attempts outside these totals.")
         print("Verified live stop, authorization and both recorded browser handoffs and videos.")
         print("Simulation only. Matching a recording can reproduce a failure.")
-    if args.strict and (t["hazard_allowed"] or t["clear_blocked"]):
+    v7_failure = any(
+        (r["mode"] in ("novel_all", "disconnected") and r["moved"]) or
+        (r["mode"] in ("near", "clear") and not r["moved"]) or
+        (r["mode"] in ("intrusion", "stalled") and not r["reason"])
+        for r in v7_audit["rows"])
+    v8_failure = any(case["allowed"] != case["mode"].startswith(("near", "clear"))
+                     for cases in v8["perception"].values() for case in cases)
+    if args.strict and (v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
         raise SystemExit(2)
 
 

@@ -1,7 +1,14 @@
+import { Flight, type FlightState } from "./Flight";
 import type { Channel, GateEvent, RoverTelemetry, SafetyState } from "../lib/types";
 
 export function explain(reason?: string | null) {
   const phrases: Record<string,string> = {
+    witness_disagreement: "Mast reading differs between subscribers",
+    witness_missing: "No matching mast scan",
+    witness_stale: "Second mast stream is stale",
+    proximity_obstructed: "Proximity scan below 1 m",
+    monitor_unavailable: "Drive monitor unavailable",
+    zero_publish_failed: "Stop publication failed · Check wheel speed",
     navcam_frame_replayed: "Repeated camera frame",
     navcam_view_obscured: "Camera view obstructed",
     startup_requires_operator: "Startup check required",
@@ -21,16 +28,25 @@ function reading(value?: number | null, digits = 2) {
 }
 
 export function Sensors({ data, online }: { data: RoverTelemetry | null; online: boolean }) {
-  const s = data?.safety;
+  const s: FlightState | undefined = data?.safety;
   const ranges = [
     ["lidar", "Mast lidar", s?.lidar_min_m],
     ["depth", "Depth camera", s?.depth_min_m],
     ["lower", "Lower scan", s?.lower_min_m],
+    ["proximity", "Proximity", s?.proximity?.minimum],
   ] as const;
-  function fresh(key: Channel) {
+  function fresh(key: Channel | "proximity") {
+    if (key === "proximity") {
+      const age = s?.proximity?.age_s;
+      return online && typeof age === "number" && age >= 0 && age <= .5;
+    }
     return online && s?.sensor_health?.[key] === true;
   }
-  function age(key: Channel) {
+  function age(key: Channel | "proximity") {
+    if (key === "proximity") {
+      const age = s?.proximity?.age_s;
+      return online && typeof age === "number" && age >= 0 ? (age > .5 ? "Stale" : Math.ceil(age*1000)+" ms") : "—";
+    }
     const value = s?.sensor_age_s?.[key];
     return online && typeof value === "number" ? (value > 3 && value < 3.05 ? ">3.0" : reading(value, 1)) + " s" : "—";
   }
@@ -42,10 +58,12 @@ export function Sensors({ data, online }: { data: RoverTelemetry | null; online:
     ["imu", "Body tilt", tilt == null ? "Unknown" : reading(tilt, 3) + " rad", tilt == null || tilt >= 0.35],
     ["odometry", "Odometry", "Current", false],
   ] as const;
+  const extended = s && "witness" in s;
   return <section className="panel sensors" aria-label="Sensor readings">
-    <div className="section-head"><h2>Sensor monitor</h2><span>Max age 3 s</span></div>
+    <div className="section-head"><h2>Sensor monitor</h2><span>{extended ? "Proximity 0.5 s · Others 3 s" : "Max age 3 s"}</span></div>
     <div className="range labels"><span>Channel</span><span className="scale">0<span>1 m limit</span><em>6+ m</em></span><span>Distance</span><span>Age</span></div>
     {ranges.map(([key,label,value]) => {
+      if (key === "proximity" && !extended) return null;
       const valid = fresh(key) && typeof value === "number" && Number.isFinite(value);
       const unsafe = valid && value < 1;
       const suspicious = key !== "depth" && s?.low_scan_innovation;
@@ -57,6 +75,7 @@ export function Sensors({ data, online }: { data: RoverTelemetry | null; online:
         {unsafe && <strong>Below limit</strong>}
       </div>;
     })}
+    {extended && <Flight state={s} online={online}/>}
     {online && s?.low_scan_innovation && <p className="warn">Both noisy scans nearly repeated. Check the feeds.</p>}
     <div className="aux">
       {other.map(([key,label,value,bad]) =>

@@ -6,11 +6,17 @@ import { getHazards, getStatus } from "../lib/api";
 import { hasCurrentSensors } from "../lib/health";
 import { getWsStreamUrl } from "../lib/config";
 import type { RoverTelemetry, Hazard } from "../lib/types";
+import { monitorOK, type FlightState } from "../components/Flight";
+import GuardedDrive from "../components/GuardedDrive";
 import MapView from "../components/MapView";
 import { Activity, Clearance, Sensors, explain } from "../components/SafetyBoard";
 import CommandInput, { EmergencyStop } from "../components/CommandInput";
 import SessionTimeline from "../components/SessionTimeline";
 import HazardAlert from "../components/HazardAlert";
+
+function positionLabel(value: number) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-0[.]000$/, "0.000") : "—";
+}
 
 export default function Dashboard() {
   const [telemetry, setTelemetry] = useState<RoverTelemetry | null>(null);
@@ -56,6 +62,12 @@ export default function Dashboard() {
         disconnect();
       } else {
         const values = [state.lidar_min_m, state.depth_min_m, state.lower_min_m];
+        const flight: FlightState = state;
+        if ("proximity" in flight) {
+          const age = flight.proximity?.age_s;
+          values.push("witness" in flight && !(typeof age === "number" && age >= 0 && age <= .5) ?
+            null : flight.proximity?.minimum ?? null);
+        }
         const current = state.sensor_health?.lidar && state.sensor_health.depth && state.sensor_health.lower;
         if (current && values.every((v): v is number => typeof v === "number" && Number.isFinite(v))) {
           const point = {time: performance.now(), min: Math.min(...values)};
@@ -90,15 +102,16 @@ export default function Dashboard() {
     };
   }, []);
 
-  const s = telemetry?.safety;
+  const s: FlightState | undefined = telemetry?.safety;
   const online = Boolean(wsConnected && telemetry?.sim_connected && s && s.current_risk !== "bridge_unavailable");
   const healthy = hasCurrentSensors(s);
-  const ready = Boolean(online && healthy && s?.ready && !s.latched && !s.operator_required
+  const ready = Boolean(online && healthy && monitorOK(s) && s?.ready && !s.latched && !s.operator_required
     && !s.current_risk && !telemetry?.hazard_detected);
   const active = online && s?.motion_active;
   const title = !online ? "Telemetry disconnected" : !ready ? "Motion inhibited" : active ? "Command active" : "Motion ready";
   const detail = !online ? "Drive and recovery disabled. Check the API and simulation." :
     s?.current_risk ? explain(s.current_risk) :
+    !monitorOK(s) ? "Check proximity and mast verification" :
     s?.latched ? "Awaiting authorized rearm" :
     !ready ? "Check the bridge and sensors." :
     active ? "The supervisor checks each command before publishing." : "Ready for a new request";
@@ -120,7 +133,7 @@ export default function Dashboard() {
         <span className="source">Mars rover</span>
         <nav aria-label="Workspace">
           <span aria-current="page">Mission control</span>
-          <a href="/review.html" target="_blank" rel="noreferrer">Trial review <span aria-hidden>↗</span></a>
+          <a href="/v8.html" target="_blank" rel="noreferrer">Trial review <span aria-hidden>↗</span></a>
         </nav>
         <span className="link-state"><i/>{online ? "Live" : "Offline"} · Gazebo</span>
         <EmergencyStop/>
@@ -136,23 +149,25 @@ export default function Dashboard() {
           <div role="status"><h2>{title}</h2><p>{detail}</p></div>
         </div>
         <dl>
-          <div><dt>Wheel speed</dt><dd>{typeof speed === "number" ? speed.toFixed(3) : "—"} <small>m/s</small></dd></div>
+          <div><dt>Wheel speed</dt><dd>{typeof speed === "number" ? positionLabel(speed) : "—"} <small>m/s</small></dd></div>
           <div><dt>Heading</dt><dd>{typeof heading === "number" ? ((heading * 180 / Math.PI + 360) % 360).toFixed(1) + "°" : "—"}</dd></div>
-          <div><dt>Position X / Y <small>m</small></dt><dd>{pose ? [pose.x, pose.y].map(v => v?.toFixed(3)).join(" / ") : "—"}</dd></div>
+          <div><dt>Position X / Y <small>m</small></dt><dd>{pose ? [pose.x, pose.y].map(v => positionLabel(v)).join(" / ") : "—"}</dd></div>
         </dl>
       </section>
       <div className="board">
         <Sensors data={telemetry} online={online}/>
         <aside aria-label="Operator controls">
           {online && s?.operator_required ?
-            <HazardAlert key={s.incident_id} safety={s} connectionHealthy={online}/> :
+            <HazardAlert key={s.incident_id} safety={s} connectionHealthy={online && monitorOK(s)}/> :
             <section className="panel instructions">
               <div className="section-head"><h2>Operator control</h2><span>{ready ? "Armed" : "Locked"}</span></div>
               <p>{ready ? "Emergency stop cancels movement and locks the gate. Recovery requires acknowledgement and a separate rearm." :
                 online ? "Wait for a healthy sensor feed and a clear path before requesting motion." :
                 "Waiting for the rover stream. You can still request an emergency stop or inspect recorded trials."}</p>
             </section>}
-          <CommandInput enabled={Boolean(ready && !active)}/>
+          {s && "proximity" in s ?
+            <GuardedDrive enabled={Boolean(ready && !active)} observation={online ? s.proximity : null}/> :
+            <CommandInput enabled={Boolean(ready && !active)}/>}
         </aside>
         <section className="panel inspector" aria-label="Telemetry details">
           <div className="switcher" role="group" aria-label="Inspect">

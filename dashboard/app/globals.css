@@ -179,3 +179,35 @@ footer { margin:16px 0; padding-bottom:16px }
   .switcher { flex-wrap:wrap; justify-content:start; column-gap:18px; row-gap:0 }
   .switcher button { min-height:42px }
 }
+
+/* Operator workspace. Keep numerical columns aligned across the full range. */
+:root { --paper:#edf1f4; --line:#cbd4db; --blue:#165993; --ink:#142333; --sub:#485c6e }
+.mast { background:#102535; border-bottom:1px solid #283f50 }
+.mast-inner { min-height:60px }
+.panel { border-radius:4px }
+.range { border-bottom:1px solid #e3e9ed }
+.range:last-child { border:0 }
+.range b,.range>span:last-of-type,.summary dd { font-family:var(--mono); letter-spacing:-.035em }
+.rail { height:7px; border-radius:1px; background:#e2ebf1 }
+.rail i { background:#216da0; border-radius:1px }
+.summary { margin-block:19px }
+.summary h2 { font-weight:660 }
+.summary dd { font-size:clamp(15px,1.36vw,21px) }
+.flight { display:grid; grid-template-columns:minmax(145px,42%) 1fr; gap:18px; align-items:center; padding-top:15px }
+.flight figure { position:relative; display:grid; place-items:center; aspect-ratio:4/3; background:#102535; color:white }
+.flight figcaption { position:absolute; inset:auto 0 0; background:#0a1d2aed; font:12px/1.5 var(--mono); padding:5px 8px }
+.flight b { font-size:17px }
+.flight p { margin:6px 0 12px }
+.flight small { color:var(--sub) }
+.switcher { flex-wrap:wrap; row-gap:0 }
+@media(max-width:700px) {
+  .summary dd { font-size:14px }
+  .flight { grid-template-columns:1fr; gap:10px }
+  .flight figure { max-width:384px; width:100%; margin:auto }
+  .sensors .section-head span { text-align:right; max-width:50% }
+  .range>span:last-of-type { font-size:12px; letter-spacing:-.06em }
+}
+@media(max-width:460px) {
+  .summary dl { display:grid; grid-template-columns:1fr 1fr; row-gap:8px }
+  .summary dl>div:last-child { grid-column:1/-1; padding:0; border:0; display:flex; gap:12px }
+}

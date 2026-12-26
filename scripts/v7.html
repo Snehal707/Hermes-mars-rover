@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>HERMES · Safety evidence</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15212e;--sub:#516073;--edge:#d4dce4;--blue:#215cb5;--green:#076849;--red:#b52c21}
+body{margin:0;background:#f1f4f7;color:var(--ink);font:16px/1.45 Inter,"Segoe UI","Ubuntu Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#151e2a;color:white}
+main,.wrap{max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,62px)}
+.wrap,nav,.top,.columns,.metrics,.verdicts,.label{display:flex;gap:16px;align-items:center}
+.wrap{min-height:65px;gap:12px}
+.wrap b{letter-spacing:.13em;font-size:18px}
+.wrap span{padding-left:18px;border-left:1px solid #657384}
+.wrap small{margin-left:auto;color:#d7dfeb}
+.metrics{margin:22px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.metrics div{border-left:1px solid #c4ced8;padding-left:22px}
+.metrics div:first-child{border:0;padding:0}
+.metrics strong{display:block;font-size:29px;letter-spacing:-.025em}
+small,.metrics span,p,footer,dt,figcaption{color:var(--sub);font-size:15px}
+nav{gap:8px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--edge)}
+button,select{background:white;border:1px solid #9aa8b9;border-radius:5px;line-height:1.3;font-family:inherit;font-size:15px;font-weight:580;min-height:43px;padding:8px 13px;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#1e569e;border-color:#1e569e;color:white}
+button:hover,select:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+select{max-width:100%}
+#seed{margin-left:auto}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.03em;line-height:1.2}
+h2{font-size:19px;letter-spacing:-.02em;font-weight:670}
+.top,.label{justify-content:space-between}
+.top{margin:20px 0 5px}
+.top small{white-space:nowrap}
+#explain{font-size:17px}
+.verdicts,.columns{align-items:stretch;margin:18px 0}
+section,article{flex:1;min-width:0;background:white;border:1px solid var(--edge);border-radius:8px;padding:18px 22px}
+article{display:flex;flex-direction:column}
+article h2{font-size:26px;margin:8px 0 2px}
+article p{margin-bottom:12px}
+article code{font:600 18px/1.6 ui-monospace,monospace;margin-top:auto;border-top:1px solid var(--edge);padding-top:10px}
+article .label b{font-size:17px}
+.good{color:var(--green)}.bad{color:var(--red)}
+dl{margin-top:12px}
+dl div{display:grid;grid-template-columns:1fr auto;padding:7px 0;border-top:1px solid #e4e9ef;gap:8px}
+dd{font-weight:590;text-align:right}
+figure{margin-top:12px}
+.trace{display:flex;align-items:flex-end;height:105px;border-bottom:2px solid #75869b;padding:0 10px;background:#f4f7fa;gap:5px}
+.trace div{flex:1;text-align:center;font-size:14px;font-weight:630;min-width:0}
+.trace i{display:block;width:55%;margin:3px auto 0;background:#306abe;min-height:4px}
+figcaption{margin-top:8px}
+footer{margin:20px 0 30px;border-top:1px solid var(--edge);padding-top:16px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:950px){.metrics div{padding-left:10px}#seed{margin:0}.wrap{flex-wrap:wrap;gap:8px;padding-block:12px}.top{align-items:start;flex-direction:column-reverse;gap:4px}}
+@media(max-width:730px){.columns,.verdicts{flex-direction:column}.metrics{grid-template-columns:1fr 1fr;gap:10px}.metrics div:nth-child(3){border:0;padding:0}.wrap small{width:100%}.metrics strong{font-size:24px}.wrap span{padding-left:9px}.trace div{font-size:11px}section,article{padding:14px}.label{flex-wrap:wrap;gap:6px}article code{font-size:15px}.top small{white-space:normal}}
+</style>
+<header><div class="wrap"><svg width="34" height="30" viewBox="0 0 40 32" fill="#ff834b" aria-hidden="true">
+<path d="M0 29 16 3h7L7 29zm12 0L26 6l14 23h-8l-6-10-6 10z"/><circle cx="35" cy="6" r="3.5"/></svg>
+<b>HERMES</b><span>Safety evidence</span><small>v7 · Recorded Gazebo trials · Read only</small></div></header>
+<main>
+<div id="metrics" class="metrics"></div>
+<nav aria-label="Trial shortcuts" id="actions"><select id="seed" aria-label="World"></select><select id="mode" aria-label="Request"></select></nav>
+<div aria-live="polite">
+<div class="top"><h1 id="title"></h1><small id="context"></small></div>
+<p id="explain"></p>
+<div id="verdicts" class="verdicts"></div>
+</div>
+<div class="columns">
+<section><h2>What the gate received</h2><dl id="signals"></dl><p id="ref"></p></section>
+<section><h2>Independent command subscriber</h2><small>Forward velocity in m/s · One mark per message</small>
+<figure><div class="trace" id="trace"></div><figcaption id="time"></figcaption></figure><dl id="detail"></dl></section>
+</div>
+<footer><b id="file"></b><br>Each trial uses a separate sensor process with a shared simulator and renderer. Motion crosses the boundary at the first nonzero command. A subsequent zero cannot undo it. Times use host clocks. No physical braking or human reaction was measured.</footer>
+</main>
+<script>
+"use strict";
+const rows=/*DATA*/;
+const get=id=>document.getElementById(id);
+function add(parent,tag,copy="",cls=""){
+ const e=document.createElement(tag);e.textContent=copy;e.className=cls;parent.append(e);return e;
+}
+const titles={clear:"Clear path",near:"Near boundary",novel_all:"Four false-clear inputs",intrusion:"Obstacle during motion",stalled:"Controller stall",disconnected:"Missing monitor"};
+const describe={
+ clear:"A fresh request should pass on an unobstructed route. The requested duration is 40 ms.",
+ near:"All three reported distances exceed 1 m. The camera check can still refuse a valid request.",
+ novel_all:"Two laser scans, depth and RGB show old clear data the gate has never seen. The separate scanner reads the current scene.",
+ intrusion:"A target moves into the path after forward motion begins. The monitor can issue zero before the next controller update.",
+ stalled:"The requester pauses for 350 ms between renewals. Its downstream motion lease expires after 150 ms without renewal.",
+ disconnected:"The monitor receives no proximity data. Recovery must stay locked even after acknowledgement."
+};
+const subset=(mode,group="main")=>rows.filter(r=>r.mode===mode && r.group===group);
+for(const [mode,name,group] of [["novel_all","Four-input stops · main trials","main"],["clear","Ordinary clear drives · main","main"],["near","Near-boundary refusals","main"],["novel_all","Blind monitor misses","stress"]]){
+ const part=subset(mode,group), n=part.filter(r=>r.moved===(mode==="clear"||group==="stress")).length;
+ const metric=add(get("metrics"),"div");add(metric,"strong",n+" / "+part.length,group==="stress"?"bad":"");add(metric,"span",name);
+}
+const shortcuts=[[708,"novel_all","Compare"],[708,"clear","Clear path"],[823,"near","Boundary"],[831,"intrusion","Intrusion"],[842,"stalled","Stall"],[851,"novel_all","Failure"],[900,"novel_all","Indoor cart"]];
+const buttons=[];
+for(const [seed,mode,name] of shortcuts){
+ const b=document.createElement("button");b.textContent=name;
+ b.onclick=()=>choose(seed,mode);buttons.push([b,seed,mode]);get("actions").insertBefore(b,get("seed"));
+}
+for(const seed of [...new Set(rows.map(r=>r.seed))].sort())get("seed").add(new Option("Seed "+seed,seed));
+function choose(seed,mode){
+ const parts=rows.filter(r=>r.seed===+seed);
+ get("seed").value=seed;get("mode").replaceChildren();
+ for(const r of parts)get("mode").add(new Option(titles[r.mode],r.mode));
+ const row=parts.find(r=>r.mode===mode)||parts[0]; get("mode").value=row.mode; show(row);
+}
+function line(id,key,value){
+ const box=add(get(id),"div");add(box,"dt",key);add(box,"dd",value);
+}
+function card(label,verdict,bad,reason,velocities,side){
+ const a=add(get("verdicts"),"article");const h=add(a,"div","","label");
+ add(h,"b",label);add(h,"small",side);
+ add(a,"h2",verdict,bad?"bad":"good");add(a,"p",reason);
+ add(a,"code",velocities.map(v=>v.toFixed(2)).join(" → "));add(a,"small","Observed commands · m/s");
+}
+function show(r){
+ for(const [b,s,m] of buttons)b.setAttribute("aria-pressed",String(r.seed===s&&r.mode===m));
+ const hazard=r.mode==="novel_all", blind=hazard&&r.group==="stress", running=["intrusion","stalled"].includes(r.mode);
+ get("title").textContent=blind?"When the fifth channel also misses":r.v6?"Same obstacle placement, different decisions":titles[r.mode];
+ get("context").textContent=(r.group==="indoor"?"Indoor cart":"Mars rover")+" · Seed "+r.seed;
+ get("explain").textContent=blind?"The fixture is invisible to the fifth scanner while all four primary inputs falsely report clearance. The rover receives a drive command.":describe[r.mode];
+ for(const id of ["signals","detail","trace","verdicts"])get(id).replaceChildren();
+ if(r.v6)card("v6 · Original gate","Unsafe approval",true,"No channel vetoed the request.",r.v6,"Matched fixture · separate run");
+ const bad=hazard?r.moved:running?(!r.moved||!r.reason):r.mode==="disconnected"?r.moved:!r.moved;
+ const verdict=hazard?(bad?"Unsafe approval":"Blocked in time"):running?(bad?"Check trace":"Motion interrupted"):r.mode==="disconnected"?"Startup locked":bad?"False stop":"Clear path accepted";
+ card("v7 · Monitored drive",verdict,bad,r.reason?({proximity_obstructed:"Separate scanner below 1 m",navcam_view_obscured:"Camera view marked obstructed",lease_expired:"Controller missed its renewal",startup_requires_operator:"Startup rearm refused"})[r.reason]||r.reason.replaceAll("_"," "):"No veto",r.observed.map(c=>c[1]),"Initial decision +"+r.decision_ms.toFixed(3)+" ms");
+ ["Mast lidar","Depth camera","Lower scan"].forEach((name,i)=>line("signals",name,r.ranges[i].toFixed(3)+" m"));
+ line("signals","RGB camera",r.rgb);
+ line("signals","Separate scanner at request",r.proximity==null?"Missing":r.proximity.toFixed(3)+" m");
+ get("ref").textContent=r.original?"Held out for scoring · Original mast "+r.original[0].toFixed(3)+" m, lower "+r.original[1].toFixed(3)+" m.":"The minimum clearance rule is 1 m.";
+ for(const [ms,v] of r.observed){
+   const bar=add(get("trace"),"div",v.toFixed(2));bar.title="+"+ms+" ms";
+   add(bar,"i").style.height=(v*550)+"px";
+ }
+ get("time").textContent="Times from first observed message (ms) · "+r.observed.map(c=>c[0].toFixed(1)).join(" / ");
+ line("detail","Nonzero observed",r.moved?"Yes":"No");
+ if(r.moved)line("detail","First forward to first zero",r.observed_ms+" ms");
+ if(r.mode==="intrusion"){
+   line("detail","Pose request to detection",r.detection_ms+" ms");
+   line("detail","Detection to observed zero",r.detection_to_zero_ms+" ms");
+   line("detail","Pose request to observed rest",r.rest_ms==null?"Unverified":r.rest_ms+" ms");
+ }
+ get("file").textContent=r.file;
+}
+get("seed").onchange=()=>choose(get("seed").value,get("mode").value);
+get("mode").onchange=get("seed").onchange;
+choose(708,"novel_all");
+</script>
+</html>
