@@ -30,20 +30,27 @@ export default function HazardAlert({ safety, connectionHealthy }: Props) {
     }
   }
 
+  const checks = [
+    [safety.zero_command_published, "Zero command published", "Stop unconfirmed"],
+    [safety.stationary_observed, "Stationary observed", "Rest unverified"],
+    [hasCurrentSensors(safety) && !safety.current_risk && !safety.motion_active, "Sensors clear · no active drive",
+      safety.current_risk ? "Active fault · rearm blocked" : safety.motion_active ? "Drive still active" : "Check sensor health"],
+  ] as const;
   return <section className="panel recovery" aria-label="Operator handoff">
     <div role="alert" data-incident={incident || undefined}>
-      <div className="section-head"><h2>Motion locked</h2><span>Incident {incident?.slice(0,8) || "pending"}</span></div>
-      <p className="reason">{explain(safety.reason)}</p>
+      <div className="section-head"><h2>Operator recovery</h2><span>Incident {incident?.slice(0,8) || "pending"}</span></div>
+      {safety.reason && safety.reason !== safety.current_risk &&
+        <p className="reason">Initial trigger · <b>{explain(safety.reason)}</b></p>}
     </div>
-    <div className="proof">
-      <span data-bad={!safety.zero_command_published}>{safety.zero_command_published ? "Zeros published" : "Stop unconfirmed"}</span>
-      <span data-bad={!safety.stationary_observed}>{safety.stationary_observed ? "Stationary observed" : "Rest unverified"}</span>
-    </div>
-    <p>{safety.current_risk ? "Resolve the active fault and inspect the path. Rearm is disabled." :
-      "Inspect the path before rearming. A fresh drive request is required."}</p>
+    <ul className="proof">
+      {checks.map(([ok,pass,fail]) =>
+        <li key={pass} data-bad={!ok}><span aria-hidden>{ok ? "✓" : "!"}</span>{ok ? pass : fail}</li>)}
+    </ul>
     <p className="ack">{safety.acknowledged
       ? "Acknowledged · still locked. " + Math.ceil(safety.ack_remaining_s || 0) + " s to rearm"
       : "Acknowledge first. Rearm separately."}</p>
+    <p>{blocked ? "Resolve pending checks and inspect the path before rearm." :
+      "Inspect the path before rearm. A fresh drive request is required."}</p>
     <div className="recovery-controls">
       <input type="password" autoComplete="off" aria-label="Safety operator token" placeholder="Operator token"
         value={token} onChange={e => setToken(e.target.value)} />

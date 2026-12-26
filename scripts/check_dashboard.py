@@ -92,11 +92,38 @@ def exercise(page, url, folder):
         require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"page overflows at {w}")
         require(page.evaluate("""() => [...document.querySelectorAll('.range, .recovery-controls, .aux, .summary, .brand')]
             .every(e => e.scrollWidth <= e.clientWidth + 1)"""), f"panel overflow at {w}")
+        if w >= 1280:
+            decision = page.get_by_text("Drive blocked", exact=True).bounding_box()
+            require(decision["y"] + decision["height"] <= h, f"Decision below fold at {w}")
         page.evaluate("scrollTo(0, document.body.scrollHeight)")
         require(stop.bounding_box()["y"] < 80, f"stop left viewport at {w}")
         page.evaluate("scrollTo(0, 0)")
         if folder:
             page.screenshot(path=folder / f"mock-{w}.png", full_page=True)
+    def inspect(name):
+        page.get_by_role("button", name=name, exact=True).click()
+        require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow in {name}")
+
+    for width in (320, 1280):
+        page.set_viewport_size({"width": width, "height": 720})
+        send(locked)
+        inspect("Route map")
+        page.locator("canvas").wait_for()
+        inspect("Vehicle")
+        page.get_by_text("123 s", exact=True).wait_for()
+        inspect("Sessions")
+        page.get_by_text("No sessions yet", exact=True).wait_for()
+        inspect("Clearance")
+        send(dict(locked, lidar_min_m=0.9999, current_risk="obstacle_inside_clearance"))
+        page.get_by_text("<1.00 m", exact=True).wait_for()
+        page.get_by_text("Min <1.000 m", exact=True).wait_for()
+        require(drive.is_disabled() and rearm.is_disabled(), "unsafe range rounded away")
+        send(dict(locked, sensor_health=dict(locked["sensor_health"], lidar=False)))
+        page.get_by_text("Waiting for all three range channels.", exact=True).wait_for()
+        send(locked)
+        require(page.locator(".plot circle").count() == 1, "history survived a sensor gap")
+        inspect("Decision log")
+        page.get_by_text("Drive blocked", exact=True).wait_for()
     field.fill("synthetic")
     send(unsafe)
     require(rearm.is_disabled(), "rearm during fault")
@@ -108,13 +135,20 @@ def exercise(page, url, folder):
     require(field.input_value() == "", "credential retained across link loss")
     send(armed)
     require(drive.is_enabled() and not rearm.count(), "drive unavailable after rearm")
+    if folder:
+        page.screenshot(path=folder / "ready.png", full_page=True)
+    inspect("Clearance")
     page.wait_for_timeout(3300)
+    require(page.locator(".plot").count() == 0, "stale chart")
+    if folder:
+        page.screenshot(path=folder / "offline.png", full_page=True)
     require(drive.is_disabled() and stop.is_enabled(), "stream watchdog")
     stop.click()
     page.get_by_text("Last stop request confirmed.", exact=False).wait_for(timeout=4000)
     require(outgoing == ["stop"] and not errors, f"requests {outgoing}, errors {errors}")
     print(json.dumps(dict(environment="mock_browser", widths=[w for w, _ in sizes],
-         checks=["initial lock", "no horizontal overflow", "sticky stop", "fault veto", "ack stays locked",
+         checks=["initial lock", "no horizontal overflow", "decision visible at desktop widths",
+                 "detail navigation", "sub-metre rounding", "clearance history reset", "sticky stop", "fault veto", "ack stays locked",
                  "bridge fallback", "credential clearing", "rearmed", "stale stream", "emergency POST"],
          passed=True), indent=2))
 

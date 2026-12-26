@@ -308,7 +308,7 @@ def main():
              "scripts/validate_handoff.py", "scripts/demo_overlay.js", "reports/v5/exterior.png",
              "reports/v5/focus-708.json", "reports/v5/focus/708-14.png",
              "reports/v6/worlds/708-1.json", "reports/v6/frames/1/708-14.png", "reports/v6/frames/1/708-11.png",
-             "dashboard/app/globals.css", "dashboard/lib/health.ts", "dashboard/components/CommandInput.tsx",
+             "dashboard/app/layout.tsx", "dashboard/app/globals.css", "dashboard/lib/health.ts", "dashboard/components/CommandInput.tsx",
              "dashboard/components/SafetyBoard.tsx", "dashboard/components/MapView.tsx",
              "dashboard/components/SessionTimeline.tsx", "scripts/validate_missed.py", "scripts/validate_gazebo_safety.py",
              "dashboard/package.json", "dashboard/lib/websocket.ts", "dashboard/package-lock.json", "dashboard/components/HazardAlert.tsx",

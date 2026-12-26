@@ -347,3 +347,22 @@ out/
 !/reports/v6/worlds/754-1.json
 !/reports/v6/worlds/755-1.json
 !/reports/v6/worlds/756-1.json
+
+# Reviewed dashboard evidence and the original film sources
+!/reports/ui/
+/reports/ui/*
+!/reports/ui/comparison.png
+!/reports/ui/dashboard_checks.json
+!/reports/ui/demo.mp4
+!/reports/ui/handoff.json
+!/reports/ui/locked.png
+!/reports/ui/ready.png
+!/reports/ui/review_checks.json
+!/reports/v6/sources/CommandInput.tsx.txt
+!/reports/v6/sources/HazardAlert.tsx.txt
+!/reports/v6/sources/MapView.tsx.txt
+!/reports/v6/sources/SafetyBoard.tsx.txt
+!/reports/v6/sources/SessionTimeline.tsx.txt
+!/reports/v6/sources/globals.css.txt
+!/reports/v6/sources/page.tsx.txt
+!/reports/v6/sources/validate_handoff.py.txt

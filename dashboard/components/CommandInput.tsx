@@ -60,19 +60,17 @@ export default function CommandInput({ enabled }: { enabled: boolean }) {
   return (
     <div className="panel command">
       <div className="section-head"><h2>Drive command</h2><span>{enabled ? "Available" : "Inhibited"}</span></div>
-      <form onSubmit={handleSubmit} className="flex gap-2">
+      <form onSubmit={handleSubmit}>
         <input
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
           aria-label="Drive command" placeholder="Enter command..."
-          className="flex-1 bg-stone-800 border border-stone-700 rounded px-3 py-2 text-amber-100 placeholder-stone-500 text-sm"
           disabled={loading || !enabled}
           suppressHydrationWarning
         />
         <button
           type="submit"
-          className="px-4 py-2 bg-red-500/20 text-red-400 rounded hover:bg-red-500/30 text-sm font-medium"
           disabled={loading || !enabled}
           suppressHydrationWarning
         >
@@ -80,11 +78,11 @@ export default function CommandInput({ enabled }: { enabled: boolean }) {
         </button>
       </form>
       {history.length > 0 && (
-        <div className="mt-3 space-y-2 font-mono text-sm">
+        <div className="responses">
           {history.slice().reverse().map((h, i) => (
-            <div key={i} className="border-l-2 border-stone-700 pl-2">
-              <div className="text-amber-100">{h.text}</div>
-              <div className="text-stone-400 text-xs">{h.response.response}</div>
+            <div key={i} className="entry">
+              <div>{h.text}</div>
+              <div className="reply">{h.response.response}</div>
             </div>
           ))}
         </div>

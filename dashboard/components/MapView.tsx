@@ -136,12 +136,11 @@ export default function MapView({
   }, [telemetry, hazards, positionHistory, roverX, roverY]);
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-lg p-4">
-      <h3 className="text-amber-100 font-semibold mb-1">Map</h3>
-      <div className="text-sm text-stone-400 mb-2 font-mono">
-        Pos: {formatMeters(roverX)}, {formatMeters(roverY)} m
+    <div className="route">
+      <div className="mb-2">
+        Position {formatMeters(roverX)}, {formatMeters(roverY)} m · Dot = rover · Cross = saved hazard
       </div>
-      <canvas
+      <canvas aria-label="Local route in metres, positive Y points up"
         ref={canvasRef}
         width={W}
         height={H}

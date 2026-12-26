@@ -81,14 +81,13 @@ export default function SessionTimeline() {
   }
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-lg p-4">
-      <h3 className="text-amber-100 font-semibold mb-3">Session Timeline</h3>
+    <div className="session-list">
       <div className="space-y-2 font-mono text-sm max-h-64 overflow-y-auto">
-        {renderedSessions.length === 0 && <div className="text-stone-400">No sessions yet</div>}
+        {renderedSessions.length === 0 && <div>No sessions yet</div>}
         {renderedSessions.map((s, i) => (
           <div
             key={`${s.session_id ?? "session"}-${s.start_time ?? "unknown"}-${i}`}
-            className="border border-stone-800 rounded p-2 cursor-pointer hover:bg-stone-800/50"
+            className="session-item"
             role="button"
             tabIndex={0}
             aria-expanded={expanded === s.session_id}
@@ -100,15 +99,15 @@ export default function SessionTimeline() {
             }}
             onClick={() => s.session_id && toggle(s.session_id)}
           >
-            <div className="flex justify-between text-amber-100">
+            <div className="flex justify-between">
               <span className="truncate">{(s.session_id ?? "unknown").slice(0, 8)}...</span>
-              <span className="text-slate-300 text-sm">{s.start_time?.slice(0, 19)}</span>
+              <span className="muted">{s.start_time?.slice(0, 19)}</span>
             </div>
-            <div className="text-slate-300 text-sm mt-1">
+            <div className="muted mt-1">
               {(s.distance_traveled ?? 0).toFixed(1)} m travelled · {s.hazards_encountered ?? 0} hazards
             </div>
             {s.session_id && expanded === s.session_id && detail && (
-              <div className="mt-2 pt-2 border-t border-stone-700 text-slate-300 text-sm">
+              <div className="mt-2 pt-2 border-t border-slate-300 muted">
                 <div>End: {detail.end_time ?? "—"}</div>
                 <div>Skills: {detail.skills_used || "—"}</div>
                 <div>Summary: {detail.summary || "—"}</div>

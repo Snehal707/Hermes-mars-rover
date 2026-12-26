@@ -16,7 +16,7 @@ This replays the armed decision from parsed values. It does not render images ag
 
 The default command exits successfully when replay and evidence agree, **including when a failure is reproduced**. Use `--json` for the complete recomputed score or `--strict` for a nonzero exit on any unsafe approval or blocked control. A strict exit of 2 is expected on the released traces. A verification error raises a separate exception.
 
-Open [review.html](../dashboard/public/review.html) locally in a browser to inspect all complete requests without a server. The page is read-only. Its initial view compares seed 708 across v5 and v6. Select **Clear path** for the unmodified control or **Show a failure** for a previously unseen camera payload. The v5 and v6 toggles change the event sequence. The input panel always shows v6. Download the file before opening it from a code host.
+Open [review.html](../dashboard/public/review.html) locally in a browser to inspect all complete requests without a server. The page is read-only. Its initial view compares seed 708 across v5 and v6. Select **Clear path** for the unmodified control or **Show a failure** for a previously unseen camera payload. **Next failure** visits all five unsafe approvals. **Camera replay** returns to seed 708. The v5 and v6 toggles change the event sequence. Decision times use the corresponding host request as time zero. The observed velocity sequence comes from the subscriber. The input panel always shows v6. Download the file before opening it from a code host.
 
 ## Python and saved evidence
 
@@ -74,6 +74,11 @@ python scripts/validate_missed.py --v1-zip /tmp/hermes-baseline.zip --count 1 --
 ```
 
 ## Dashboard and HTTP
+
+The [interface comparison](../reports/ui/comparison.png) uses the same mock fault at 1280 × 720 on both revisions. The [new live run](../reports/ui/handoff.json) has its own screenshots and film. Replay checks this run against the current dashboard and verifies the original film against its [archived UI and harness sources](../reports/v6/sources/). The campaign score still covers the original world set.
+
+The decision log shows the last six supervisor events, newest first. **Clearance** plots the minimum of three reported ranges on each incoming telemetry update, with up to 300 points over 30 seconds of browser receipt time. It resets when range data or the stream is lost. This chart can include false-clear values. It is for inspection only. **Route map** uses local odometry and saved hazards. **Vehicle** shows attitude and uptime. **Sessions** opens saved history. **Trial review** opens an independent, read-only page. The emergency stop remains in the live tab.
+
 
 Use a **fresh extraction** before this step. The harness refuses a local secrets file or existing memory database. Close all other local services on ports 3000, 8000 and 8765. Use a current Chromium-capable Linux installation with Playwright system libraries. No credentials need to be supplied.
 

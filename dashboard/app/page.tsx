@@ -7,7 +7,7 @@ import { hasCurrentSensors } from "../lib/health";
 import { getWsStreamUrl } from "../lib/config";
 import type { RoverTelemetry, Hazard } from "../lib/types";
 import MapView from "../components/MapView";
-import { Activity, Sensors, explain } from "../components/SafetyBoard";
+import { Activity, Clearance, Sensors, explain } from "../components/SafetyBoard";
 import CommandInput, { EmergencyStop } from "../components/CommandInput";
 import SessionTimeline from "../components/SessionTimeline";
 import HazardAlert from "../components/HazardAlert";
@@ -15,6 +15,8 @@ import HazardAlert from "../components/HazardAlert";
 export default function Dashboard() {
   const [telemetry, setTelemetry] = useState<RoverTelemetry | null>(null);
   const [wsConnected, setWsConnected] = useState(false);
+  const [view, setView] = useState("Decision log");
+  const [samples, setSamples] = useState<{time:number; min:number}[]>([]);
   const [hazards, setHazards] = useState<Hazard[]>([]);
   const [positionHistory, setPositionHistory] = useState<{ x: number; y: number }[]>([]);
 
@@ -36,19 +38,36 @@ export default function Dashboard() {
     const ws = new WebSocketManager();
     let watchdog: ReturnType<typeof setTimeout> | undefined;
     let receivedStream = false;
+    const disconnect = () => {
+      setWsConnected(false);
+      setSamples([]);
+      setPositionHistory([]);
+    };
     ws.onState((connected) => {
-      if (!connected) setWsConnected(false);
+      if (!connected) disconnect();
     });
     ws.onMessage((data) => {
       receivedStream = true;
       setWsConnected(true);
       clearTimeout(watchdog);
-      watchdog = setTimeout(() => setWsConnected(false), 3000);
+      watchdog = setTimeout(disconnect, 3000);
+      const state = data.safety;
+      if (!data.sim_connected || !state || state.current_risk === "bridge_unavailable") {
+        disconnect();
+      } else {
+        const values = [state.lidar_min_m, state.depth_min_m, state.lower_min_m];
+        const current = state.sensor_health?.lidar && state.sensor_health.depth && state.sensor_health.lower;
+        if (current && values.every((v): v is number => typeof v === "number" && Number.isFinite(v))) {
+          const point = {time: performance.now(), min: Math.min(...values)};
+          setSamples(prev => [...prev.filter(p => point.time - p.time <= 30000), point].slice(-300));
+        } else {
+          setSamples([]);
+        }
+      }
       setTelemetry(data);
-      if (data.sim_connected && data.safety?.sensor_health?.odometry && data.position) {
-        const px = data.position?.x ?? 0;
-        const py = data.position?.y ?? 0;
-        pushPosition(px, py);
+      if (data.sim_connected && state?.current_risk !== "bridge_unavailable" &&
+          state?.sensor_health?.odometry && data.position) {
+        pushPosition(data.position.x, data.position.y);
       }
     });
     ws.connect(getWsStreamUrl());
@@ -57,9 +76,7 @@ export default function Dashboard() {
       .then((data) => {
         if (receivedStream) return;
         setTelemetry(data);
-        if (data.sim_connected && data.safety?.sensor_health?.odometry && data.position) {
-          pushPosition(data.position.x ?? 0, data.position.y ?? 0);
-        }
+
       })
       .catch(() => {});
 
@@ -80,71 +97,82 @@ export default function Dashboard() {
     && !s.current_risk && !telemetry?.hazard_detected);
   const active = online && s?.motion_active;
   const title = !online ? "Telemetry disconnected" : !ready ? "Motion inhibited" : active ? "Command active" : "Motion ready";
-  const detail = !online ? "Live state unavailable. Drive and recovery disabled." :
+  const detail = !online ? "Drive and recovery disabled. Check the API and simulation." :
     s?.current_risk ? explain(s.current_risk) :
-    s?.latched ? "The stop is retained until authorized rearm." :
+    s?.latched ? "Awaiting authorized rearm" :
     !ready ? "Check the bridge and sensors." :
-    active ? "The supervisor checks each command before publishing." : "Each new request must pass a fresh safety check.";
+    active ? "The supervisor checks each command before publishing." : "Ready for a new request";
   const pose = online && s?.sensor_health?.odometry ? telemetry?.position : null;
   const heading = online && s?.sensor_health?.imu ? telemetry?.orientation?.yaw : undefined;
 
+  const speed = pose && telemetry?.velocity?.linear;
+  const views = ["Decision log", "Clearance", "Route map", "Vehicle", "Sessions"];
   return <main className="mission" data-state={!online ? "offline" : ready ? "ready" : "inhibited"}>
     <header className="mast">
       <div className="wrap mast-inner">
         <div className="brand">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <circle cx="20" cy="20" r="16" stroke="currentColor" strokeWidth="2.4"/>
-            <path d="M1 27L14 15L19 21L25 12L39 27L1 27Z" fill="currentColor"/>
-            <circle cx="14" cy="11" r="2" fill="currentColor"/>
+          <svg width="34" height="30" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true">
+            <path d="M0 29 16 3h7L7 29zm12 0L26 6l14 23h-8l-6-10-6 10z"/>
+            <circle cx="35" cy="6" r="3.5"/>
           </svg>
-          <div><h1>HERMES</h1><span>Mars rover</span></div>
+          <h1>HERMES</h1>
         </div>
-        <span className="source">Gazebo simulation</span>
-        <a href="/review.html" target="_blank" rel="noreferrer">Review trials ↗</a>
-        <EmergencyStop />
+        <span className="source">Mars rover</span>
+        <nav aria-label="Workspace">
+          <span aria-current="page">Mission control</span>
+          <a href="/review.html" target="_blank" rel="noreferrer">Trial review <span aria-hidden>↗</span></a>
+        </nav>
+        <span className="link-state"><i/>{online ? "Live" : "Offline"} · Gazebo</span>
+        <EmergencyStop/>
       </div>
     </header>
     <div className="wrap mission-body">
       <section className="summary" aria-label="Motion gate">
-        <div>
-          <div className="eyebrow"><i/>{online ? "Live telemetry" : "Stream unavailable"}</div>
-          <h2 role="status">{title}</h2>
-          <p>{detail}</p>
+        <div className="status-line">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.7">
+            <circle cx="20" cy="20" r="17"/>
+            <path d={!online ? "M8 32 32 8" : ready ? "m11 20 6 6 12-13" : "M16 12v16m8-16v16"} strokeWidth="3.6"/>
+          </svg>
+          <div role="status"><h2>{title}</h2><p>{detail}</p></div>
         </div>
         <dl>
-          <div><dt>Minimum clearance</dt><dd>1.00 <small>m</small></dd></div>
+          <div><dt>Wheel speed</dt><dd>{typeof speed === "number" ? speed.toFixed(3) : "—"} <small>m/s</small></dd></div>
           <div><dt>Heading</dt><dd>{typeof heading === "number" ? ((heading * 180 / Math.PI + 360) % 360).toFixed(1) + "°" : "—"}</dd></div>
-          <div><dt>Position X / Y · m</dt><dd>{pose ? [pose.x, pose.y].map(v => Number(v?.toFixed(3))).join(" / ") : "—"}</dd></div>
+          <div><dt>Position X / Y <small>m</small></dt><dd>{pose ? [pose.x, pose.y].map(v => v?.toFixed(3)).join(" / ") : "—"}</dd></div>
         </dl>
       </section>
       <div className="board">
         <Sensors data={telemetry} online={online}/>
-        <aside>
+        <aside aria-label="Operator controls">
           {online && s?.operator_required ?
             <HazardAlert key={s.incident_id} safety={s} connectionHealthy={online}/> :
             <section className="panel instructions">
               <div className="section-head"><h2>Operator control</h2><span>{ready ? "Armed" : "Locked"}</span></div>
-              <p>{ready ? "Emergency stop cancels movement and locks the gate. Acknowledging the incident alone cannot restart motion." : detail}</p>
+              <p>{ready ? "Emergency stop cancels movement and locks the gate. Recovery requires acknowledgement and a separate rearm." :
+                online ? "Wait for a healthy sensor feed and a clear path before requesting motion." :
+                "Waiting for the rover stream. You can still request an emergency stop or inspect recorded trials."}</p>
             </section>}
           <CommandInput enabled={Boolean(ready && !active)}/>
         </aside>
-        <Activity safety={s} online={online}/>
-        <div className="lower">
-          <details><summary>Route map <span>{pose ? "Local coordinates" : "Position unavailable"}</span></summary>
-            {pose ? <MapView telemetry={telemetry} hazards={hazards} positionHistory={positionHistory}/> : <p>Waiting for live odometry.</p>}
-          </details>
-          <details><summary>Vehicle telemetry <span>Attitude and uptime</span></summary>
-            <dl className="vehicle">
-              {(["roll", "pitch", "yaw"] as const).map(key => <div key={key}><dt>{key}</dt>
-                <dd>{online && s?.sensor_health?.imu && typeof telemetry?.orientation?.[key] === "number" ?
-                  (telemetry.orientation[key] * 180 / Math.PI).toFixed(2) + "°" : "—"}</dd></div>)}
-              <div><dt>Uptime</dt><dd>{online && telemetry ? Math.floor(telemetry.uptime_seconds) + " s" : "—"}</dd></div>
-            </dl>
-          </details>
-          <details><summary>Session history <span>Saved missions</span></summary><SessionTimeline/></details>
-          <p>Simulation only. A zero command and observed rest are separate checks.</p>
-        </div>
+        <section className="panel inspector" aria-label="Telemetry details">
+          <div className="switcher" role="group" aria-label="Inspect">
+            {views.map(label => <button key={label} aria-pressed={view === label} onClick={() => setView(label)}>{label}</button>)}
+          </div>
+          {view === "Decision log" && <Activity safety={s} online={online}/>}
+          {view === "Clearance" && <Clearance samples={samples}/>}
+          {view === "Route map" && (pose ?
+            <MapView telemetry={telemetry} hazards={hazards} positionHistory={positionHistory}/> :
+            <p>Waiting for live odometry.</p>)}
+          {view === "Vehicle" && <dl className="vehicle">
+            {(["roll", "pitch", "yaw"] as const).map(key => <div key={key}><dt>{key}</dt>
+              <dd>{online && s?.sensor_health?.imu && typeof telemetry?.orientation?.[key] === "number" ?
+                (telemetry.orientation[key] * 180 / Math.PI).toFixed(2) + "°" : "—"}</dd></div>)}
+            <div><dt>Uptime</dt><dd>{online && telemetry ? Math.floor(telemetry.uptime_seconds) + " s" : "—"}</dd></div>
+          </dl>}
+          {view === "Sessions" && <SessionTimeline/>}
+        </section>
       </div>
+      <footer>Gazebo simulation only · A zero command alone does not confirm rest.</footer>
     </div>
   </main>;
 }

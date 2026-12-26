@@ -187,27 +187,61 @@ def campaign():
     return summary
 
 
+def verify_recording(data, folder, screens):
+    verify(digest(folder / "demo.mp4") == data["video_sha256"], "film mismatch")
+    verify(set(data["screenshots"]) == {"locked.png", "ready.png"}, "Missing screenshots")
+    for image, expected in data["screenshots"].items():
+        verify(digest(screens / image) == expected, "screenshot mismatch")
+    denial = next(e for e in data["events"] if e["event"] == "decision"
+                  and e["request_id"] == data["decision_request"])
+    verify(denial["reason"] == "navcam_view_obscured" and
+           denial["obscured_columns"] == data["obscured_columns"], "Wrong veto")
+    verify(all(denial[k] == data["decision_input"][k] >= 1 for k in
+               ("lower_min_m", "lidar_min_m", "depth_min_m")), "Wrong ranges")
+
+
+def verify_ui_handoff():
+    """The later interface run is separate from the published campaign totals."""
+    folder = ROOT / "reports/ui"
+    data = read(folder / "handoff.json")
+    verify(data["environment"] == "gazebo_browser_automation" and data["passed"], "UI handoff failed")
+    verify_hashes(data, set())
+    check_browser(data)
+    verify_recording(data, folder, folder)
+    rearm = next(e for e in data["events"] if e["event"] == "rearmed"
+                 and e["incident_id"] == data["incident"])
+    drive = next(e for e in data["events"] if e["event"] == "motion_requested"
+                 and e["sequence"] > rearm["sequence"])
+    verify(not any(e["linear"] or e["angular"] for e in data["events"]
+                   if e["event"] == "publish_attempt" and e["sequence"] < drive["sequence"]),
+           "Premature publication attempt")
+
+
+def verify_original_handoff(data):
+    """Require exact source bytes from the original film for the redesigned files."""
+    for name, expected in data["sha256"].items():
+        path = ROOT / name
+        if name == "scripts/validate_handoff.py" or name.startswith(("dashboard/app/", "dashboard/components/")):
+            path = V6 / "sources" / (path.name + ".txt")
+        verify(digest(path) == expected, f"Original handoff source mismatch in {name}")
+
+
 def evidence():
+    verify_ui_handoff()
     summary = campaign()
     for group, check in (("live", check_live), ("handoff", check_browser)):
         results = summary[group] = {}
         for path in sorted(V6.glob(group + "-*.json")):
             data = read(path)
-            verify_hashes(data, set())
+            if group == "handoff":
+                verify_original_handoff(data)
+            else:
+                verify_hashes(data, set())
             results[path.name] = {"passed": data["passed"]}
             if data["passed"]:
                 results[path.name].update(check(data))
                 if group == "handoff":
-                    verify(digest(V6 / "demo.mp4") == data["video_sha256"], "Video mismatch")
-                    verify(set(data["screenshots"]) == {"locked.png", "ready.png"}, "Missing live screens")
-                    for image, hash_value in data["screenshots"].items():
-                        verify(digest(V6 / "screens" / image) == hash_value, "Dashboard screenshot mismatch")
-                    denial = next(e for e in data["events"] if e["event"] == "decision"
-                                  and e["request_id"] == data["decision_request"])
-                    verify(denial["reason"] == "navcam_view_obscured" and
-                           denial["obscured_columns"] == data["obscured_columns"], "Wrong denial")
-                    verify(all(denial[k] == data["decision_input"][k] >= 1 for k in
-                           ("lower_min_m", "lidar_min_m", "depth_min_m")), "Wrong displayed inputs")
+                    verify_recording(data, V6, V6 / "screens")
                 else:
                     verify(len(data["checks"]) == 26, "Unexpected live safety count")
         verify(any(v["passed"] for v in results.values()), f"Missing {group} evidence")
@@ -248,7 +282,7 @@ def main():
         print(f"Matched camera replay faults had {old['allowed']}/{old['cases']} unsafe approvals in v5 "
               f"and {new['allowed']}/{new['cases']} in v6.")
         print(f"Retained {len(score['incomplete_attempts'])} incomplete attempts outside these totals.")
-        print("Verified live stop, authorization, browser handoff and video evidence.")
+        print("Verified live stop, authorization and both recorded browser handoffs and videos.")
         print("Simulation only. Matching a recording can reproduce a failure.")
     if args.strict and (t["hazard_allowed"] or t["clear_blocked"]):
         raise SystemExit(2)

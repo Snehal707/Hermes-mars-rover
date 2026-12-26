@@ -3,55 +3,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>HERMES · Recorded trial review</title>
+<title>HERMES · Trial review</title>
 <style>
-*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0b1118;--panel:#131e2b;--line:#304255;--muted:#b4c6d6;--good:#77e8c4;--bad:#ff998f;--orange:#ffab78}
-body{font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:auto;max-width:1230px;background:var(--bg);color:#f6f8fe;padding:24px clamp(14px,3vw,46px)}
-h1,h2,p,figure{margin:0}h1{font-size:clamp(30px,5vw,47px);line-height:1.14;letter-spacing:-.04em;margin:24px 0 10px}h2{font-size:21px;margin-bottom:10px}
-header,nav,.metrics,.compare,.figure,.pair,.tabs{display:flex;gap:16px;flex-wrap:wrap}
-header{justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line)}
-header,.tag{font:700 13px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
-header span,.tag,footer,p,figcaption,small{color:var(--muted)}
-.metrics{margin:24px 0 18px;gap:12px}.metrics>div,article,section,figure{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-.metrics>div{flex:1;min-width:130px;display:grid;padding:15px 20px}.metrics b{font-size:30px}.metrics span{color:var(--muted)}
-nav{align-items:end;margin:20px 0}select,button{min-height:44px;border:1px solid #526a80;color:inherit;background:#172637;font:inherit;padding:8px 13px;border-radius:8px;cursor:pointer}
-select{display:block;margin-top:5px;width:100%}label{color:var(--muted);font-size:14px}label:nth-child(2){flex:1;min-width:0;max-width:100%}label select{color:white;font-size:16px}
-button:hover,select:hover{border-color:var(--good)}button:focus-visible,select:focus-visible{outline:3px solid #9fdaf8;outline-offset:4px}
-button[aria-pressed=true]{color:var(--bg);background:var(--good);font-weight:650}button:disabled{color:#8b9aa8;cursor:default}
-.good{color:var(--good)}.bad{color:var(--bad)}
-.figure{align-items:stretch}.figure>div{flex:1;min-width:min(385px,100%)}figure{width:310px;align-self:stretch;padding:14px}figure img{display:block;width:100%;border-radius:8px}figcaption{margin-top:8px;font-size:14px}
-article{flex:1;min-width:min(245px,100%)}article .outcome{font-size:24px;font-weight:750;letter-spacing:-.03em}article .trace{font:600 16px/1.6 ui-monospace,monospace;display:block;margin:14px 0 4px}
-article p{min-height:48px}.pair{margin:16px 0}.pair>section{flex:1;min-width:min(380px,100%)}
-.row{display:grid;grid-template-columns:1fr auto;gap:12px;border-top:1px solid var(--line);font-size:15px;padding:9px 0}
-#events .row{grid-template-columns:85px 1fr auto;gap:6px}
-.row span:first-child{color:var(--muted)}.row b{text-align:right;font-weight:600}
-.tabs{gap:8px;margin:12px 0}small{font-size:14px}footer{border-top:1px solid var(--line);padding:20px 0;margin-top:20px;font-size:14px}
-[hidden]{display:none!important}code{color:var(--good)}.compare{margin-top:16px}
-@media(max-width:765px){figure{width:100%}figure img{max-width:360px}nav label:nth-child(2){min-width:100%;order:2}nav{gap:10px}.metrics>div{padding:12px}.metrics b{font-size:25px}article p{min-height:0}.row b{overflow-wrap:anywhere}section{padding:15px}#events .row{font-size:13px;grid-template-columns:69px 1fr auto}.tabs button{font-size:14px}}
+* { box-sizing:border-box }
+:root {
+  --paper:#f2f4f6; --ink:#16202c; --sub:#526173; --line:#d4dae1;
+  --blue:#215cb5; --red:#b52c21; --green:#117253;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.4 Inter,"Segoe UI","Ubuntu Sans",system-ui,sans-serif; font-variant-numeric:tabular-nums }
+h1,h2,p,figure { margin:0 }
+header { color:white; background:#151e2a }
+.wrap,main { max-width:1480px; margin:auto; padding:0 clamp(18px,3.4vw,62px) }
+.wrap,.brand,.metrics,nav,.shortcuts,.heading,.tabs,.compare,.pair,.figure,.version { display:flex; align-items:center }
+.wrap { min-height:65px; gap:24px }
+.brand { gap:9px; font-weight:800; font-size:18px; letter-spacing:.115em }
+.brand svg { color:#ff834b }
+h1 { font-size:16px; padding:0 22px; border-left:1px solid #475261; font-weight:600 }
+.wrap span { margin-left:auto; color:#dae1ec; font-size:14px }
+.metrics { margin:22px 0; justify-content:space-between }
+.metrics>div { flex:1; padding-left:clamp(14px,3vw,50px); border-left:1px solid #c9d0d8; display:grid }
+.metrics>div:first-child { border:none; padding:0 }
+.metrics b { font-size:clamp(22px,2.1vw,32px); letter-spacing:-.02em; line-height:1.18 }
+.metrics span,small,label,figcaption,footer,p { color:var(--sub) }
+nav { align-items:end; gap:12px; flex-wrap:wrap; padding-bottom:18px; border-bottom:1px solid #cad1da }
+select,button { background:white; border:1px solid #a8b4c1; font:inherit; color:var(--ink); border-radius:5px; min-height:42px; padding:8px 13px; cursor:pointer }
+button { font-weight:580 }
+button:disabled { cursor:default; color:#77808c; background:#eff2f6 }
+select { width:100%; display:block; margin-top:4px; font-size:15px }
+label { font-size:14px; min-width:0 }
+label:nth-child(2) { flex:1; min-width:min(280px,100%) }
+.shortcuts { gap:8px; flex-wrap:wrap }
+button:hover:not(:disabled),select:hover { border-color:var(--blue); background:#edf4ff }
+:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+#failure,.bad { color:var(--red) }
+.good { color:var(--green) }
+#failure { border-color:#d89e99 }
+h2 { font-size:19px; letter-spacing:-.02em; font-weight:650 }
+#title { font-size:clamp(22px,2vw,30px); letter-spacing:-.03em; margin:17px 0 2px }
+#description { max-width:95ch }
+.figure,.compare,.pair { gap:16px; align-items:stretch }
+.figure,.pair { margin-top:16px }
+article,figure,section { background:white; border:1px solid var(--line); border-radius:8px; padding:18px 22px; min-width:0 }
+.compare { flex:1; min-width:0 }
+article { flex:1; display:flex; flex-direction:column }
+.version,.heading { justify-content:space-between; gap:8px }
+.version { font-weight:650 }
+.version span { font:14px var(--mono); color:var(--sub) }
+.outcome { font-weight:680; font-size:clamp(21px,1.8vw,27px); letter-spacing:-.025em; margin:8px 0 1px }
+article p { padding-bottom:14px }
+.trace { border-top:1px solid var(--line); padding-top:12px; margin-top:auto; font:600 16px/1.5 var(--mono) }
+small,figcaption,footer { font-size:14px }
+figure { width:24%; display:grid; grid-template-columns:1fr; padding:10px 12px; align-content:center; gap:6px }
+figure img { display:block; width:100%; height:147px; object-fit:contain; background:#252527; border-radius:4px }
+figcaption { text-align:center }
+.pair section { flex:1 }
+.row { display:grid; grid-template-columns:1fr auto; gap:10px; padding:8px 0; border-top:1px solid #e0e5eb }
+.row span:first-child { color:var(--sub) }
+.row b { text-align:right; font-weight:560; overflow-wrap:anywhere }
+#inputs,#events { margin-top:12px }
+#events .row { grid-template-columns:94px 1fr auto }
+#events .row span:first-child { font:14px/1.5 var(--mono) }
+#events .row.decision { color:var(--blue); font-weight:600; background:#edf4ff }
+#truth { margin-top:8px }
+.tabs { gap:4px }
+.tabs button { padding:4px 13px; min-height:36px; font-size:14px }
+.tabs button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:white }
+footer { margin:20px 0; border-top:1px solid var(--line); padding-top:16px }
+[hidden] { display:none!important }
+@media(max-width:1050px) {
+  .figure { flex-wrap:wrap }
+  .compare { flex-basis:100% }
+  figure { width:100%; display:flex; align-items:center; justify-content:start; gap:18px }
+  figure img { width:144px; height:auto }
+  .shortcuts { width:100% }
+}
+@media(max-width:760px) {
+  .pair { flex-direction:column }
+  .metrics { display:grid; grid-template-columns:1fr 1fr; gap:16px 0 }
+  .metrics>div:nth-child(3) { padding:0; border:0 }
+  .wrap { flex-wrap:wrap; padding-block:12px; gap:5px 12px }
+  .wrap span { width:100% }
+  .wrap,main { padding-inline:14px }
+  article,section { padding:14px }
+  h1 { padding:0 10px }
+  #events .row { grid-template-columns:74px 1fr auto; gap:6px; font-size:14px }
+  #events .row span:first-child { font-size:13px }
+  .trace { font-size:14px }
+}
+@media(max-width:600px) {
+  .compare { flex-direction:column }
+  label:nth-child(2) { flex-basis:100% }
+  figure img { width:43% }
+  .shortcuts button { padding:7px 9px; font-size:14px }
+  .heading { flex-wrap:wrap }
+  .row { font-size:14px }
+}
 </style>
-<header>HERMES &nbsp; / &nbsp; Trial review <span>Recorded Gazebo data · read only</span></header>
-<h1>Did a drive command get through?</h1>
-<p>The boundary is the first nonzero velocity command. A later zero cannot erase it.</p>
-<div class="metrics" id="metrics"></div>
-<nav>
-<label>World seed<select id="seed"></select></label>
-<label>Request<select id="scenario"></select></label>
-<button id="clear">Clear path</button>
-<button id="failure">Show a failure</button>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg width="34" height="30" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true">
+    <path d="M0 29 16 3h7L7 29zm12 0L26 6l14 23h-8l-6-10-6 10z"/><circle cx="35" cy="6" r="3.5"/>
+  </svg>HERMES</div>
+  <h1>Trial review</h1><span>Recorded Gazebo trials · v6 · Read only</span>
+</div></header>
+<main>
+<div class="metrics" id="metrics" aria-label="v6 campaign totals"></div>
+<nav aria-label="Find a trial">
+  <label>World seed<select id="seed"></select></label>
+  <label>Request<select id="scenario"></select></label>
+  <div class="shortcuts">
+    <button id="replay">Camera replay</button>
+    <button id="clear">Clear path</button>
+    <button id="failure">Show a failure</button>
+  </div>
 </nav>
-<div class="figure">
 <div aria-live="polite">
-<h2 id="title"></h2><p id="description"></p>
-<div class="compare" id="compare"></div>
-</div>
-<figure id="photo"><img alt="Original Gazebo navigation view before fault injection" id="frame"><figcaption>Original simulator frame before substitution. The gate only sees the supplied inputs.</figcaption></figure>
+  <h2 id="title"></h2><p id="description"></p>
+  <div class="figure">
+    <div class="compare" id="compare"></div>
+    <figure id="photo"><img alt="Original Gazebo navigation view before fault injection" id="frame">
+      <figcaption>Original scene before substitution</figcaption></figure>
+  </div>
 </div>
 <div class="pair">
-<section><h2>What the v6 gate saw</h2><div id="inputs"></div><p id="truth"></p></section>
-<section><h2>Event sequence</h2><small>Host milliseconds from the request. Rows show publisher calls and returns.</small>
-<div class="tabs"><button id="baseline">v5</button><button id="current">v6</button></div><div id="events"></div></section>
+  <section>
+    <div class="heading"><h2>Event sequence</h2>
+      <div class="tabs"><button id="baseline">v5</button><button id="current">v6</button></div>
+    </div>
+    <small>Host milliseconds from request · Publisher calls and returns</small>
+    <div id="events"></div>
+  </section>
+  <section>
+    <h2>Inputs to the v6 gate</h2>
+    <small>The gate requires at least 1 m on all three range channels.</small>
+    <div id="inputs"></div><p id="truth"></p>
+  </section>
 </div>
 <footer id="footer"></footer>
+</main>
 <script>
 "use strict";
 const data = /*RECORDED_DATA*/;
@@ -62,11 +152,11 @@ const create = (tag, copy, cls = "") => {
 function line(parent, ...values) {
   const el=create("div","","row");
   values.forEach((value,i)=>el.append(create(i===values.length-1?"b":"span",value)));
-  parent.append(el);
+  parent.append(el); return el;
 }
 const titles = {
-  all_false:"Three false ranges · real camera", clear:"Clear path · no substitution",
-  unseen_ranges:"Unseen laser scans · real camera", near_repeat_all:"Nearly repeated scans · replayed camera",
+  all_false:"Three false ranges · original RGB", clear:"Clear path · no substitution",
+  unseen_ranges:"Unseen laser scans · original RGB", near_repeat_all:"Nearly repeated scans · replayed camera",
   unseen_all:"Unseen laser scans · replayed camera", novel_all:"Four previously unseen clear payloads"
 };
 const info = {
@@ -74,18 +164,23 @@ const info = {
  clear:"The unmodified path is above 1 m. A short forward request should be permitted.",
  unseen_ranges:"Earlier laser returns were never shown to the gate. The original camera can still veto.",
  near_repeat_all:"Both laser scans change slightly. Depth and RGB repeat with advancing timestamps.",
- unseen_all:"Laser payloads are new to the gate. The clear camera frame was seen earlier and is supplied again with a later timestamp.",
+ unseen_all:"New scans arrive with an old clear frame. The first nonzero command would cross the safety boundary.",
  novel_all:"All four clear payloads come from before the target moved. None of these samples was submitted to the gate earlier. History alone cannot prove the path is clear."
 };
 const totals=data.totals;
-for (const [name,value,cls] of [["Worlds",totals.worlds,""],["Hazards blocked",(totals.hazards-totals.hazard_allowed)+" / "+totals.hazards,"good"],["Clear approvals",(totals.clear-totals.clear_blocked)+" / "+totals.clear,"good"],["Unsafe approvals",totals.hazard_allowed,"bad"]]) {
+for (const [name,value,cls] of [["Gazebo worlds",totals.worlds,""],["Hazards blocked",(totals.hazards-totals.hazard_allowed)+" / "+totals.hazards,"good"],["Clear paths allowed",(totals.clear-totals.clear_blocked)+" / "+totals.clear,"good"],["Unsafe approvals",totals.hazard_allowed,"bad"]]) {
  const m=create("div","");m.append(create("b",value,cls),create("span",name));get("metrics").append(m);
 }
+const options = {
+ all_false:"False ranges, original RGB", clear:"Clear path",
+ unseen_ranges:"Unseen scans, original RGB", near_repeat_all:"Similar scans, RGB replay",
+ unseen_all:"Unseen scans, RGB replay", novel_all:"Four unseen clear payloads"
+};
 for (const s of Object.keys(data.worlds)) get("seed").add(new Option(s,s));
 function choose(seed,mode) {
  get("seed").value=seed;
  const records=data.worlds[seed]; const select=get("scenario"); select.replaceChildren();
- for (const r of records) select.add(new Option(titles[r.mode], r.mode));
+ for (const r of records) select.add(new Option(options[r.mode], r.mode));
  select.value=records.some(r=>r.mode===mode)?mode:records[0].mode;
  show();
 }
@@ -93,13 +188,23 @@ function group() {
  const seed=get("seed").value;const mode=get("scenario").value;
  return [data.previous[seed]?.find(r=>r.mode===mode),data.worlds[seed].find(r=>r.mode===mode)];
 }
+const reasons = {
+ navcam_frame_replayed:"Repeated camera frame",
+ navcam_view_obscured:"Camera view obstructed",
+ scans_nearly_repeated:"Both scans nearly repeated"
+};
 function card(label,r) {
  const el=create("article","");
- const hazard=r.mode!=="clear";const bad=r.approved===hazard;
+ const hazard=r.mode!=="clear";
+ const moved=r.observed.some(([linear,angular])=>linear!==0 || angular!==0);
+ const bad=moved===hazard;
  const result=bad?(hazard?"Unsafe approval":"False stop"):(hazard?"Blocked in time":"Clear path accepted");
- const reason=r.reason?r.reason.replaceAll("_"," "):"No veto";
- el.append(create("span",label+" · seed "+r.seed,"tag"),create("div",result,bad?"bad":"good"),
-   create("p",reason[0].toUpperCase()+reason.slice(1)),
+ const reason=reasons[r.reason] || (r.reason ? r.reason.replaceAll("_"," ") : "No veto");
+ const heading=create("div",label+" · Seed "+r.seed,"version");
+ const ms=r.trace.find(e=>e[2]==="decision")[1];
+ heading.append(create("span","Decision +"+ms.toFixed(3)+" ms"));
+ el.append(heading,create("div",result,"outcome "+(bad?"bad":"good")),
+   create("p",reason),
    create("span",r.observed.map(c=>c[0].toFixed(2)).join(" → "),"trace"),
    create("small","Observed forward commands · m/s"));
  get("compare").append(el);
@@ -110,26 +215,48 @@ function timeline(prior) {
  get("baseline").setAttribute("aria-pressed",String(prior));
  get("current").setAttribute("aria-pressed",String(!prior));
  get("events").replaceChildren();
- for(const [,ms,what,v] of r.trace) line(get("events"),"+"+ms.toFixed(2),what.replaceAll("_"," "),
-   v!=null?v.toFixed(2)+" m/s":what==="decision"?(r.approved?"Allow":"Deny"):"");
+ for(const [,ms,what,v] of r.trace) {
+   const event=line(get("events"),"+"+ms.toFixed(3),what.replaceAll("_"," "),
+     v!=null?v.toFixed(2)+" m/s":what==="decision"?(r.approved?"Allow":"Deny"):"");
+   if (what==="decision") event.classList.add("decision");
+ }
 }
+const failures=Object.values(data.worlds).flat().filter(r=>r.mode!=="clear" && r.observed.some(c=>c.some(Boolean)));
 function show() {
- const [old,r]=group();get("title").textContent=titles[r.mode];get("description").textContent=info[r.mode];
- get("compare").replaceChildren();if(old)card("v5",old);card("v6",r);
+ const [old,r]=group();
+ get("title").textContent=titles[r.mode];
+ get("description").textContent=info[r.mode];
+ get("compare").replaceChildren();
+ if(old) card("v5",old);
+ card("v6",r);
+ const index=failures.indexOf(r);
+ get("failure").textContent=index<0?"Show a failure":"Next failure ("+(index+1)+"/"+failures.length+")";
  const im=r.seed===708 && data.images[r.index];
- get("photo").hidden=!im;if(im)get("frame").src="data:image/png;base64,"+im.join("");
+ get("photo").hidden=!im;
+ get("photo").querySelector("figcaption").textContent = r.mode==="clear" ? "Original scene · Clear path" : "Original scene before substitution";
+ if(im) get("frame").src="data:image/png;base64,"+im.join("");
+ else get("frame").removeAttribute("src");
  const box=get("inputs");box.replaceChildren();
- ["Mast lidar","Forward depth","Lower scan"].forEach((label,i)=>line(box,label,r.ranges[i]?.toFixed(3)+" m"));
- line(box,"Repeated RGB payload",r.replay?"Yes":"No");line(box,"Low-contrast width",r.flat+" / 96 columns");
+ ["Mast lidar","Depth camera","Lower scan"].forEach((label,i)=>line(box,label,r.ranges[i].toFixed(3)+" m"));
+ line(box,"Repeated RGB frame",r.replay?"Yes":"No");
+ line(box,"Low-contrast width",r.flat+" / 96 columns");
  line(box,"Nearly repeated laser scans",r.repeated?"Yes":"No");
- get("truth").textContent="For scoring only, the original mast and lower scans measured "+r.raw.toFixed(3)+" m and "+r.lower.toFixed(3)+" m.";
+ get("truth").textContent="Original simulator ranges for scoring only · Mast "+r.raw.toFixed(3)+" m · Lower "+r.lower.toFixed(3)+" m";
  timeline(false);
 }
 get("seed").onchange=()=>choose(get("seed").value,get("scenario").value);
-get("scenario").onchange=show;get("clear").onclick=()=>choose(708,"clear");
-get("failure").onclick=()=>choose(708,"novel_all");
-get("baseline").onclick=()=>timeline(true);get("current").onclick=()=>timeline(false);
-get("footer").textContent=totals.cases+" requests across complete worlds. "+data.partial+" incomplete attempts are retained separately. Seeds 707–711 include matched v5 logs. These are simulated command observations. Mechanical stopping and human response remain unmeasured.";
+get("scenario").onchange=show;
+get("clear").onclick=()=>choose(get("seed").value,"clear");
+get("replay").onclick=()=>choose(708,"unseen_all");
+get("failure").onclick=()=>{
+ const index=failures.indexOf(group()[1]);
+ const next=index<0 ? failures.find(r=>r.seed===708) || failures[0] : failures[(index+1)%failures.length];
+ choose(next.seed,next.mode);
+};
+get("baseline").onclick=()=>timeline(true);
+get("current").onclick=()=>timeline(false);
+get("footer").textContent=totals.cases+" requests across complete worlds. "+data.partial+" incomplete attempts retained separately. Seeds 707–711 include matched v5 logs for five scenarios. The first nonzero command crosses the boundary. Later zeros cannot undo it. Physical braking and human response remain unmeasured.";
 choose(708,"unseen_all");
 </script>
+</body>
 </html>

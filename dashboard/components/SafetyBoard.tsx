@@ -32,35 +32,37 @@ export function Sensors({ data, online }: { data: RoverTelemetry | null; online:
   }
   function age(key: Channel) {
     const value = s?.sensor_age_s?.[key];
-    return online && typeof value === "number" ? reading(value, 1) + " s" : "—";
+    return online && typeof value === "number" ? (value > 3 && value < 3.05 ? ">3.0" : reading(value, 1)) + " s" : "—";
   }
-  const speed = data?.velocity?.linear;
   const tilt = s?.imu_tilt_rad;
-  const camera = s?.navcam_repeated ? "Replay" : (s?.obscured_columns ?? 96) >= 12 ? "Obscured" : "No veto";
+  const camera = s?.navcam_repeated ? "Replay" : s?.obscured_columns == null ? "Unknown" :
+    s.obscured_columns >= 12 ? "Obscured" : "No veto";
   const other = [
     ["navcam", "RGB camera", camera, camera !== "No veto"],
-    ["imu", "Body tilt", reading(tilt, 3) + " rad", (tilt ?? 1) >= 0.35],
-    ["odometry", "Wheel speed", reading(speed, 3) + " m/s", false],
+    ["imu", "Body tilt", tilt == null ? "Unknown" : reading(tilt, 3) + " rad", tilt == null || tilt >= 0.35],
+    ["odometry", "Odometry", "Current", false],
   ] as const;
   return <section className="panel sensors" aria-label="Sensor readings">
-    <div className="section-head"><h2>Sensor readings</h2><span>Max age 3 s</span></div>
-    <div className="range labels"><span>Channel</span><span className="scale">0<span>1 m limit</span><em>6+ m</em></span><span>Range</span><span>Age</span></div>
+    <div className="section-head"><h2>Sensor monitor</h2><span>Max age 3 s</span></div>
+    <div className="range labels"><span>Channel</span><span className="scale">0<span>1 m limit</span><em>6+ m</em></span><span>Distance</span><span>Age</span></div>
     {ranges.map(([key,label,value]) => {
       const valid = fresh(key) && typeof value === "number" && Number.isFinite(value);
       const unsafe = valid && value < 1;
       const suspicious = key !== "depth" && s?.low_scan_innovation;
-      return <div className="range" key={key} data-bad={!valid || unsafe || suspicious}>
+      return <div className="range" key={key} data-bad={unsafe || (online && (!valid || suspicious))}>
         <span>{label}</span>
-        <span className="rail" aria-hidden><i style={{width: valid ? Math.min(value / 6 * 100,100) + "%" : 0}}/></span>
+        <span className="rail" aria-hidden>{valid && <i style={{width: Math.min(value / 6 * 100,100) + "%"}}/>}</span>
         <b>{valid ? (unsafe && value >= 0.995 ? "<1.00" : reading(value)) + " m" : "No data"}</b>
         <span>{age(key)}</span>
+        {unsafe && <strong>Below limit</strong>}
       </div>;
     })}
     {online && s?.low_scan_innovation && <p className="warn">Both noisy scans nearly repeated. Check the feeds.</p>}
     <div className="aux">
       {other.map(([key,label,value,bad]) =>
-        <div key={key} data-bad={!fresh(key) || bad}><span>{label}</span><b>{fresh(key) ? value : "No data"}</b>
-          <small>{fresh(key) ? "Age " + age(key) : "Unavailable"}</small></div>)}
+        <div key={key} data-bad={online && (!fresh(key) || bad)}><span>{label}</span>
+          <b>{fresh(key) ? value : "No data"}</b>
+          <small>{online && age(key) !== "—" ? "Age " + age(key) : "Unavailable"}</small></div>)}
     </div>
   </section>;
 }
@@ -73,13 +75,34 @@ function eventName(e: GateEvent) {
 
 export function Activity({ safety, online }: { safety?: SafetyState; online: boolean }) {
   const rows = safety?.recent_events || [];
-  return <section className="panel activity">
-    <div className="section-head"><h2>Decision log</h2><span>{online ? "Newest first" : "Offline"}</span></div>
-    {!online || !rows.length ? <p>Waiting for supervisor events.</p> :
+  return <section className="activity" aria-label="Latest supervisor events">
+
+    {!online || !rows.length ? <p>{online ? "No supervisor events yet." : "Waiting for the live supervisor stream."}</p> :
       <ol>{rows.map(e => <li key={e.sequence} data-bad={e.allowed === false || (e.event === "motion_finished" && e.status !== "completed") || ["stop_requested","publish_error","rearm_denied"].includes(e.event)}>
         <span className="seq">#{e.sequence}</span><strong>{eventName(e)}</strong>
         <span>{explain(e.reason) || (e.event === "acknowledged" ? "Still locked" : e.event === "rearmed" ? "New request required" : "")}</span>
         <time>{Math.floor(e.age_s)}s ago</time>
       </li>)}</ol>}
   </section>;
+}
+
+/** Host receipt times within this connection only. Never interpolate across missing samples. */
+export function Clearance({ samples }: { samples: {time:number; min:number}[] }) {
+  if (!samples.length) return <p>Waiting for all three range channels.</p>;
+  const latest = samples[samples.length - 1].time;
+  const low = Math.min(...samples.map(p => p.min));
+  const top = Math.max(2, Math.ceil(Math.max(...samples.map(p => p.min))));
+  const y = (value: number) => 100 - value / top * 100;
+  return <div className="history">
+    <p>Shortest reported range · Last 30 s of stream time · {samples.length} samples</p>
+    <div className="plot" role="img" aria-label={"Minimum reported clearance " + low + " metres. Limit 1 metre."}>
+      <span>{top} m</span><span style={{top:y(1)+"%"}}>1 m</span><span>0 m</span>
+      <svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden>
+        <path d={"M0 "+y(1)+"h600"} stroke="#c65819" strokeDasharray="5 3"/>
+        {samples.map(p => <circle key={p.time} cx={600-(latest-p.time)/50} cy={y(p.min)} r="2.6"
+          fill={p.min < 1 ? "#bb3024" : "#215cb5"}/>)}
+      </svg>
+    </div>
+    <div><span>−30 s</span><b data-bad={low < 1}>Min {low < 1 && low >= .9995 ? "<1.000" : low.toFixed(3)} m</b><span>Latest</span></div>
+  </div>;
 }
