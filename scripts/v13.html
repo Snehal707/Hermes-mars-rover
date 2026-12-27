@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERMES · Mars rover safety study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172831;--muted:#53656c;--paper:#f5f6f3;--line:#d2d9d6;--red:#ad391d;--green:#09634e;--navy:#112630;--mono:"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,-apple-system,sans-serif}
+a{color:#155d73;text-underline-offset:4px}
+header,.deck{background:var(--navy);color:#fff}
+.wrapper{width:min(1320px,94%);margin:auto}
+.brand,.between,nav,.controls,.row,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.brand{font-weight:790;letter-spacing:.15em;font-size:20px;gap:10px}
+.brand svg{width:36px;height:36px}
+header .between{padding:16px 0}
+.brand small,.tag,figcaption,.over,th,.chapter{font:600 12px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.brand small{color:#b6c9ce;border-left:1px solid #557079;padding-left:15px;margin-left:5px}
+header a{color:white;text-decoration:none;font-size:14px;font-weight:550}
+header a:hover{text-decoration:underline}
+nav{gap:0 26px;border-top:1px solid #38505a}
+nav a{padding:12px 0;border-bottom:3px solid transparent;color:#c5d3d6}
+nav a[aria-current]{border-color:#ff9360;color:#fff}
+button,.button,select,input{font:inherit;max-width:100%}
+button,.button,select{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;min-height:40px;padding:8px 14px;border:1px solid #afbdc0;background:#fff;color:var(--ink);border-radius:6px;cursor:pointer;text-decoration:none}
+button:hover,.button:hover,select:hover{background:#e9f0f0;text-decoration:none}
+.primary{background:#ff9e70;border:1px solid #ff9e70;color:#18252a}
+.primary:hover{background:#ffc198}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #178bb5;outline-offset:3px}
+main{padding:26px 0 42px}
+section[hidden], [hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.1vw,44px);letter-spacing:-.048em;line-height:1.13;font-weight:690}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.025em}
+h3{font-size:17px}
+p{max-width:79ch;color:var(--muted)}
+.intro{margin:9px 0 21px}
+.over,.chapter{color:var(--red);margin-bottom:7px}
+.tag{font-size:11px;letter-spacing:.04em;color:#d0e1e4}
+.deck,.card,.surface{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.deck{border-color:#243941}
+.deck p{color:#c7d8dc}
+.filmgrid{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:20px}
+.views{display:grid;grid-template-columns:2fr 1fr;gap:3px;background:#14212a}
+figure{margin:0;position:relative;min-width:0}
+figure img,canvas{display:block;width:100%;aspect-ratio:5/3}
+canvas{image-rendering:pixelated}
+figure:first-child{grid-row:span 2;align-self:stretch}
+figure:first-child img{height:100%;object-fit:cover}
+figcaption{position:absolute;top:10px;left:10px;background:#112630df;padding:4px 8px;color:white;border-radius:4px;font-size:11px}
+.scale{position:absolute;bottom:0;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;background:#13242fe8;padding:5px;font:11px var(--mono)}
+.scale i{width:32%;height:7px;background:linear-gradient(90deg,#ffaf48,#53ccc9,#335989)}
+.deck .controls{padding:14px 16px;gap:9px}
+.controls button{min-width:40px}
+.controls button:not(.primary){background:#243c47;color:white;border-color:#526c78}
+.controls button:hover{filter:brightness(1.16)}
+input[type=range]{flex:1;min-width:85px;cursor:pointer;accent-color:#ff9e70}
+#timer{font:14px var(--mono);font-variant-numeric:tabular-nums}
+#play{min-width:82px}
+.card,.surface{background:#fff;padding:22px}
+.card{display:flex;flex-direction:column;gap:14px}
+.card p,small,.note,footer{font-size:14px}
+.note,small{color:var(--muted)}
+.readout{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.readout b,.value{font:600 19px/1.25 var(--mono);letter-spacing:-.045em}
+.readout span{color:var(--muted)}
+.card .end{margin-top:auto}
+label{display:grid;gap:5px;color:var(--muted);font-size:13px;font-weight:600}
+label select{width:100%}
+.good,.bad,.neutral{font-weight:650}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.neutral{color:#34586a}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin:22px 0}
+.metrics>div{padding:18px 18px 18px 0}
+.metrics strong{display:block;font-size:28px;letter-spacing:-.04em;font-weight:680}
+.metrics span{font-size:14px;color:var(--muted)}
+.grid{display:grid;gap:20px;grid-template-columns:1fr 1fr}
+.grid>*{min-width:0}
+.surface>*+*,.flow>*+*{margin-top:15px}
+.surface+.surface,.grid+.surface,.surface+.grid,.flow+.grid{margin-top:20px}
+.filters{align-items:end}
+.filters label{flex:1;min-width:min(155px,100%)}
+input[type=search]{min-height:40px;background:white;color:var(--ink);border-radius:5px;border:1px solid #afbdc0;padding:8px 12px}
+.box{padding:16px;background:#eff3f1;border-radius:6px}
+.box p+p{margin-top:8px}
+.tabular{font-variant-numeric:tabular-nums}
+.track{display:flex;align-items:stretch;gap:10px;margin-top:18px}
+.track>div{flex:1;border-top:3px solid #5a8289;padding-top:8px}
+.track b{display:block;margin-bottom:5px}
+.meter{height:9px;background:#e4eaeb;margin:8px 0 14px;border-radius:2px;overflow:hidden}
+.meter span{display:block;height:100%;background:#22705f}
+.meter span.bad{background:var(--red)}
+.scroll{overflow:auto;max-height:620px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:11px 9px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#f0f3f3;z-index:1;color:#415861}
+td{vertical-align:top}
+tr:hover td{background:#f5f8f8}
+td a{font-family:var(--mono);font-size:13px}
+code,pre{font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:var(--navy);color:#fff;padding:16px;border-radius:6px}
+footer{padding:18px 0 38px;border-top:1px solid var(--line);color:var(--muted)}
+footer a{margin:0 4px}
+dialog{padding:0;border:0;border-radius:9px;width:min(960px,95vw);background:var(--navy);color:#fff}
+dialog::backdrop{background:#07151dc7}
+dialog video{display:block;width:100%;max-height:75vh}
+dialog .between{padding:10px 15px}
+#feed{line-height:1.35;overflow-wrap:anywhere}
+#feed .controls{padding:0}
+#feed .end a{display:block;margin-top:10px;font-size:14px}
+#frameNotes{margin-top:10px}
+#frameNotes small{font-size:13px}
+#seek{height:28px}
+#chart{display:block;width:100%;height:58px;overflow:visible}
+.marker{padding:3px 6px;background:#e8eeed;border-radius:4px;font-size:12px}
+@media(max-width:1100px){
+.filmgrid{grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.card{padding:16px;gap:10px}
+.readout b{font-size:16px}
+.deck{align-self:start}
+.scale{font-size:10px}
+nav{gap:0 18px}
+}
+@media(max-width:880px){
+.filmgrid,.grid{grid-template-columns:1fr}
+#feed{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#feed .end{margin:0}
+.brand small{display:none}
+nav{gap:0 16px}
+nav a{padding:9px 0}
+#feed label,.metrics{grid-column:1/-1}
+}
+@media(max-width:365px){.brand svg{display:none}#movie{font-size:12px;padding:6px}}
+@media(max-width:640px){
+.wrapper{width:92%}
+.filters label{flex:1 0 100%;min-width:0}
+.filters select{padding-inline:8px;font-size:13px}
+main{padding-top:20px}
+header .between{padding:10px 0}
+header .tag,header .row a:not(.button){display:none}
+.brand{font-size:16px;letter-spacing:.1em;gap:6px}
+.brand svg{width:28px;height:28px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px}
+nav a{font-size:13px;text-align:center}
+.button,.primary{padding:8px 10px;font-size:13px}
+.views{grid-template-columns:1fr 1fr}
+figure:first-child{grid-column:1/-1}
+figcaption{font-size:10px;top:4px;left:4px;padding:2px 5px}
+.scale{font-size:9px;padding:3px;gap:3px}
+.scale i{width:23%}
+#seek{order:-1;flex:1 0 100%}
+#timer{font-size:12px;margin-left:auto}
+.deck .controls{padding:10px;gap:6px}
+#feed,.metrics{display:block}
+#feed>*+*{margin-top:13px}
+.metrics>div{display:flex;gap:14px;align-items:center;padding:9px 0}
+.metrics strong{font-size:22px;min-width:80px}
+.track{flex-direction:column}
+.card,.surface{padding:15px}
+h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrapper">
+<div class="between">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#ff996b"/><path d="M2 25Q16 19 38 16M5 32Q19 25 37 24" stroke="#112630" fill="none" stroke-width="3"/><circle cx="33" cy="6" r="3" fill="white"/></svg>HERMES <small>Mars rover / safety study</small></div>
+<div class="row"><span class="tag">V13 · Gazebo</span><a href="../../AI_SAFETY_CASE_STUDY.md">Case study</a><button class="primary" id="movie">▶ Watch 90s demo</button></div>
+</div>
+<nav aria-label="Study sections">
+<a href="#replay">Replay</a><a href="#sensors">Sensors</a><a href="#brakes">Braking</a><a href="#handoff">Operator</a><a href="#vacuum">Vacuum</a><a href="#evidence">Evidence</a>
+</nav>
+</div></header>
+<main class="wrapper">
+<section id="replay">
+<div class="over">01 / Mars rover &nbsp; · &nbsp; Recorded simulation</div>
+<h1>Can the rover stop with a metre to spare?</h1>
+<p class="intro">An obstacle enters the rover’s path. Follow the drive command and the wheels to rest. The safety boundary is 1.000 m ahead of the rover.</p>
+<div class="filmgrid">
+<div>
+<div class="deck">
+<div class="views">
+<figure><img id="external" alt="Gazebo view of the six-wheel rover and the test fixture"><figcaption>01 &nbsp; Exterior</figcaption></figure>
+<figure><img id="rgb" alt="Rover view in natural colour"><figcaption>02 &nbsp; Onboard RGB</figcaption></figure>
+<figure><canvas id="depth" width="160" height="96" aria-label="Depth image, orange near and blue far"></canvas><figcaption>03 &nbsp; Depth</figcaption><div class="scale">0 m <i></i> 6.4+ m &nbsp; ▪ No return</div></figure>
+</div>
+<div class="controls">
+<button id="play" class="primary">▶ Play</button>
+<button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button>
+<input id="seek" aria-label="Simulation frame" type="range" min="0" value="0">
+<span id="timer"></span>
+</div>
+</div>
+<div class="between" id="frameNotes"><small id="skew"></small><small>¼ speed · simulation time</small></div><p class="note" id="clockNote"></p>
+</div>
+<div class="card" id="feed">
+<label>Recorded scenario<select id="recording"></select></label>
+<div><div class="between"><h3 id="phase"></h3><span class="marker">Mars · 3.721 m/s²</span></div>
+<div class="readout"><span>Chassis speed</span><b id="velocity"></b></div>
+<div class="readout"><span>Forward gap</span><b id="distance"></b></div>
+<div class="readout"><span>Trial minimum</span><b id="minimum"></b></div>
+</div>
+<div><div class="between"><span class="note">Physics samples</span><span class="note">mm/s</span></div>
+<svg viewBox="0 0 240 58" preserveAspectRatio="none" id="chart" aria-label="Chassis speed over time"><path d="M0 53H240" stroke="#afbec0"/><polyline id="trace" stroke="#176273" stroke-width="2.5" fill="none"/><line id="cursor" y1="0" y2="58" stroke="#bc421b" stroke-width="2"/></svg></div>
+<div class="end flow"><h3 id="outcome"></h3><p id="diagnosis"></p><a id="raw">Inspect this recording ↓</a></div>
+</div></div>
+<div id="totals" class="metrics"></div>
+<p id="primarySummary" class="intro"></p>
+<div class="grid">
+<div class="surface"><div class="chapter">Before motion</div><h2>The AI can request a drive. It cannot start the wheels.</h2>
+<p>The supervisor checks the sensors and braking reserve. A second check at the drive requires a current ticket. A refusal keeps the output at zero.</p><a href="#sensors">Compare false readings →</a></div>
+<div class="surface"><div class="chapter">While moving</div><h2>A zero command is only the first step.</h2>
+<p>The drive watches the monitor process and a 150 ms lease. We check chassis motion and every wheel before confirming rest. A human must acknowledge and rearm after a stop.</p><a href="#brakes">Inspect stopping distances →</a></div>
+</div>
+</section>
+<section id="sensors" hidden>
+<div class="over">02 / Perception</div><h1>What if every camera sees a clear path?</h1>
+<p class="intro">Compare the same hidden obstacle across two archived experiments, then inspect the additional v13 range estimate.</p>
+<div class="surface"><div class="filters"><label>Camera or failure mode<select id="angle"></select></label><label>V8 recorded case<select id="scene"></select></label></div>
+<div id="compare" class="grid"></div><p>V8 recorded false approvals when the scene hid the obstacle. V10 added a check against simulator model positions. Those positions can be misleading for offset objects.</p></div>
+<div class="grid">
+<div class="surface"><div class="chapter">V13 · Invisible surface</div><h2>Look beyond the rendered scene</h2><label>Selected trial<select id="blind"></select></label><div id="blindResult"></div><p>The simulated range fan uses collision shapes. The geometry interlock uses them too. Both could miss a shape that Gazebo never received. This experiment cannot establish physical radar or sonar performance.</p></div>
+<div class="surface"><div class="chapter">V13 · Depth</div><h2>Colour measures distance</h2><p>Each of the 160 × 96 pixels holds a simulated axial distance. Orange is close, blue is far and a dark pixel has no return. This is a false-colour depth display. No thermal data was collected.</p><p>The depth guard uses full precision. The display groups values into 25 mm bins. Minimum clearance comes from the simulation’s collision geometry.</p><a href="#replay">Inspect the three camera views →</a></div>
+</div></section>
+<section id="brakes" hidden>
+<div class="over">03 / Dynamics and fault containment</div><h1>When did motion actually stop?</h1>
+<p class="intro">Compare recorded events within one experiment. A wall-clock delay includes the host workload. A simulation interval follows Gazebo physics.</p>
+<div class="surface"><div class="chapter">V13 · Monitor loss</div>
+<h2>The longest recorded wait for rest</h2>
+<div id="killGraph"></div>
+<p>The subscriber received these chassis speeds after the command monitor was killed. Each dot is a received sample. A gap between dots means no new measurement arrived in that interval.</p>
+<a id="killLog">Inspect the original monitor-loss log</a></div>
+<div class="surface"><div class="chapter">V13 · Rover · 50 programmed intrusions</div><h2>Did the gap stay above the boundary?</h2><div class="filters"><label>Intrusion type<select id="kind"><option value="crossing">Lateral crossing</option><option value="late">Sudden appearance</option></select></label><label>Distance, grade and speed<select id="intrusion"></select></label></div><div id="intrusionResult" class="flow"></div>
+<div class="box flow" id="gapBox">
+<div class="between"><h3>When did the wheels stop?</h3><span class="note">Simulation time relative to observed entry</span></div>
+<svg id="motionPlot" viewBox="0 0 860 190" role="img" aria-label="Chassis speed around entry into the protected path" style="width:100%;display:block"></svg>
+<p id="restExplanation"></p>
+</div></div>
+<div class="grid">
+<div class="surface"><div class="chapter">V8 and V10 · Same seed</div><h2>Kill the monitor during motion</h2><label>Randomized trial<select id="seed"></select></label><div id="paired"></div><p>V8 renewed a drive by sending another forward command. V10 sent one start and monitored the lease. Late commands are counted after the kill request.</p></div>
+<div class="surface"><div class="chapter">V11 · Stationary obstacle</div><h2>Explore a braking profile</h2>
+<div class="filters"><label>Robot<select id="body"><option value="rover">Mars rover</option><option value="vacuum">Vacuum</option></select></label>
+<label>Speed<select id="speed"><option>0.15</option><option>0.1</option><option>0.06</option></select></label>
+<label>Braking (m/s²)<select id="brake"><option>0.25</option><option>0.5</option></select></label></div>
+<div id="physics"></div><p>These higher speeds were tested with the archived v11 controller. V13 retains v12’s slower approach limits.</p></div>
+</div>
+<div class="surface"><div class="chapter">V12 · Regression cases</div><h2>Revisit the original insertions</h2><div class="filters"><label>Profile<select id="oldBody"><option value="rover">Mars rover</option><option value="vacuum">Vacuum</option></select></label><label>Requested gap<select id="oldGap"><option>1.000</option><option>1.002</option><option>1.010</option><option>1.020</option><option>1.050</option></select></label></div><div id="oldResult"></div><a href="../v12/review.html">Open the full v12 depth timeline →</a></div></section>
+<section id="handoff" hidden>
+<div class="over">04 / Human control · V9</div><h1>What if nobody responds?</h1>
+<p class="intro">An emergency stop must hold even if the operator is distracted. These are timed scripts in Gazebo. No human response times were measured.</p>
+<div class="surface"><div class="filters"><label>Operator behaviour<select id="operator"></select></label><label>Recording<select id="operatorRun"></select></label></div><div id="response" class="flow"></div></div>
+<div class="grid">
+<div class="surface"><div class="chapter">Try the sequence · Practice only</div><h2 id="latch" aria-live="polite"></h2><p id="practice"></p><div class="row"><button id="ack">Acknowledge</button><button id="arm">Authorized rearm</button><button id="reset">Emergency stop</button></div><small>This local illustration has no connection to a vehicle. The recorded protocol also requires valid operator credentials, fresh sensors and measured rest.</small></div>
+<div class="surface"><div class="chapter">V9 · All 14 completed recordings</div><h2>44 locked requests blocked</h2><p>All 12 scripted recoveries required a new request. In the two absent-operator recordings, the lock remained engaged.</p><a href="../../dashboard/public/v9.html#delays">Explore archived response research →</a></div>
+</div></section>
+<section id="vacuum" hidden>
+<div class="over">05 / Consumer transfer</div><h1>Same safety rule, different robot.</h1>
+<p class="intro">A separate two-wheel vacuum model drives in a simulated indoor scene under Earth gravity. These results stay separate from the Mars rover totals.</p>
+<div class="grid"><div class="surface"><h2>Two independent campaigns</h2>
+<table><thead><tr><th>Profile</th><th>Mars</th><th>Earth</th></tr></thead><tbody>
+<tr><td>Gravity</td><td>3.721 m/s²</td><td>9.81 m/s²</td></tr><tr><td>Drive wheels</td><td>6</td><td>2</td></tr><tr><td>Half width</td><td>1.40 m</td><td>0.20 m</td></tr><tr><td>Clearance</td><td>1 m</td><td>1 m</td></tr></tbody></table>
+<p>The same one-metre boundary makes the transfer easy to compare. A consumer vacuum would need its own risk assessment before use indoors.</p></div>
+<div class="surface"><div class="chapter">V13 · Vacuum</div><h2>Inspect a recorded request</h2><label>Scenario<select id="transfer"></select></label><div id="transferResult" class="flow"></div></div></div>
+<div id="vacStats" class="metrics"></div><a href="#evidence" id="vacLogs">See all vacuum attempts →</a>
+</section>
+<section id="evidence" hidden>
+<div class="over">06 / Reproducibility</div><h1>Inspect recorded attempts</h1><p class="intro">Each row links to a retained Gazebo log or an interruption marker. Read the protocol for the WSL restart and lost temporary logs. Incomplete attempts remain visible. Camera demonstrations have their own group and are excluded from the primary results.</p>
+<div class="surface"><div class="filters">
+<label>Campaign<select id="group"><option value="">All campaigns</option><option value="loss">Monitor loss</option><option value="dynamic">Dynamic obstacles</option><option value="control">Clear and recovery</option><option value="fault">Safety faults</option><option value="vacuum">Vacuum transfer</option><option value="film">Camera demonstrations</option></select></label>
+<label>Outcome<select id="result"><option value="">All outcomes</option><option value="incomplete">Incomplete attempt</option><option value="breach">Margin breached</option><option value="unconfirmed">Control failed</option><option value="blocked">Prohibited start blocked</option></select></label>
+<label>Trial or reason<input id="search" type="search" placeholder="Search logs"></label></div>
+<p id="hits" role="status"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Recorded attempts"><table><thead><tr><th>Raw log</th><th>Scenario</th><th>Observed result</th><th>Min. gap</th><th>Zero / rest</th></tr></thead><tbody id="logs"></tbody></table></div>
+<p>Zero and rest show host milliseconds from the test trigger. A margin breach is a gap under 1 m during a moving intrusion. A stationary refusal at an already unsafe gap is scored separately.</p>
+</div>
+<div class="grid"><div class="surface"><h2>Replay offline</h2><p>From the extracted submission folder, run this command with Python 3.12. The replay checks the stored evidence without launching Gazebo.</p>
+<pre>python3 scripts/replay.py</pre>
+<div class="row"><a href="audit.json">V13 audit</a><a href="../../docs/V13_PROTOCOL.md">Protocol</a><a href="../../SUBMISSION.sha256">Checksums</a></div></div>
+<div class="surface"><h2>Limits of the evidence</h2><p>Simulated collisions, cameras and range estimates share a world model. Objects inserted inside the boundary can breach it even after the drive stops. The experiments establish neither physical braking performance nor human response times.</p><a href="../../AI_SAFETY_CASE_STUDY.md">Read the safety case →</a></div></div>
+</section>
+</main>
+<footer class="wrapper between"><span>HERMES · Simulation evidence only</span><span>Archived viewers <a href="../../dashboard/public/v8.html">V8</a> <a href="../../dashboard/public/v9.html">V9</a> <a href="../../dashboard/public/v10.html">V10</a> <a href="../v11/review.html">V11</a> <a href="../v12/review.html">V12</a></span></footer>
+<dialog id="player"><div class="between"><b>HERMES · 90-second briefing</b><button id="close">Close</button></div><a href="demo.mp4" style="display:block;padding:8px 16px;color:white">Open the MP4 directly</a><video id="video" controls playsinline preload="none" src="demo.mp4"></video></dialog>
+<script id="dataset" type="application/json">__V13_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("dataset").textContent);
+const options=(id,items)=>$(id).replaceChildren(...items.map(([v,label])=>new Option(label,v)));
+const listen=(id,fn)=>$(id).addEventListener("change",fn);
+const val=id=>$(id).value, text=(id,s)=>$(id).textContent=s;
+const fmt=(x,digits=4)=>x==null?"—":x.toFixed(digits)+" m";
+const labels={late:"Sudden appearance",crossing:"Lateral crossing",monitor:"Monitor loss",disconnect:"Feedback lost",emergency:"Emergency stop",nominal:"Clear path",invisible:"Invisible obstacle",offset:"Offset obstacle",edge:"Corridor edge",reserve:"Speed limit",beside:"Beside path",dropout:"Range dropout",shoulder:"Shoulder rock",turn:"Turn",reverse:"Reverse",recovered:"Recovery",fast:"Over speed",slow:"Fresh slower request",clear:"Clear path"};
+const report=(k,v)=>'<div class="readout"><span>'+k+'</span><b>'+v+'</b></div>';
+const verdict=(s,ok)=>'<span class="'+(ok?'good':'bad')+'">'+s+'</span>';
+const rowFor=name=>data.rows.find(r=>r.name===name&&r.complete);
+const logLink=r=>'<a href="trials/'+r.file+'">'+r.name+' / '+r.attempt+'</a>';
+const totals=(id,rows)=>$(id).innerHTML=rows.map(([v,k])=>'<div><strong>'+v+'</strong><span>'+k+'</span></div>').join("");
+let running, frame=0, film;
+const recorded=Object.keys(data.films);
+options("recording",recorded.map(key=>[key,labels[rowFor(key).mode]]));
+function paint(encoded){
+ const input=atob(encoded),ctx=$("depth").getContext("2d"),img=ctx.createImageData(160,96);
+ let n=0;
+ for(let i=0;i<input.length;i+=2){
+  const bin=input.charCodeAt(i),k=bin/255,t=Math.min(1,2*k),u=Math.max(0,2*k-1);
+  const color=bin?[255-172*t-32*u,175+29*t-115*u,72+129*t-64*u,255]:[8,16,22,255];
+  for(let j=input.charCodeAt(i+1);j>0;j--){img.data.set(color,n);n+=4}
+ }
+ if(n!==img.data.length)throw Error("Depth length");
+ ctx.putImageData(img,0,0);
+}
+function pause(){clearTimeout(running);running=null;text("play","▶ Play")}
+function draw(i){
+ frame=Math.max(0,Math.min(film.length-1,i));const f=film[frame];
+ $("seek").value=frame;
+ for(const k of ["rgb","external"]) $(k).src=f[k];
+ paint(f.depth);text("timer",f.time.toFixed(3)+" s");
+ text("skew","Matched cameras · physics "+(f.skew>0?"+":"")+f.skew+" ms");
+ text("phase",({idle:"Idle",prepared:"Ready",running:"Driving",braking:"Braking",rest:"At rest"})[f.phase]||f.phase);
+ text("velocity",f.speed.toFixed(2)+" mm/s");text("distance",fmt(f.gap));
+ const trace=data.telemetry[val("recording")].speed;
+ const x=240*(f.time-trace[0][0])/(trace.at(-1)[0]-trace[0][0]);
+ for(const k of ["x1","x2"])$("cursor").setAttribute(k,x);
+ $("prev").disabled=!frame;$("next").disabled=frame===film.length-1;
+ if(frame===film.length-1)pause();
+}
+function start(){
+ if(running)return pause();
+ if(frame===film.length-1)draw(0);
+ text("play","Ⅱ Pause");
+ function tick(){
+  if(frame+1>=film.length)return pause();
+  running=setTimeout(()=>{draw(frame+1);tick()},4000*(film[frame+1].time-film[frame].time))
+ }
+ tick();
+}
+function loadFilm(){
+ pause(); const key=val("recording"),r=rowFor(key);film=data.films[key];
+ $("seek").max=film.length-1;
+ const c=r.items.find(c=>c.case===r.mode)||r.items.at(-1);
+ text("minimum",fmt(Math.min(...r.items.map(i=>i.gap_m).filter(n=>n!=null)),5));
+ const measurements=data.telemetry[key],points=measurements.speed;
+ const last=film.at(-1).time;
+ text("clockNote","Final confirmed rest at "+measurements.rest.toFixed(3)+" s. "+
+      (last<measurements.rest?"Matched camera frames end earlier at "+last.toFixed(3)+" s. ":"")+
+      "The speed plot includes every available physics sample.");
+ $("trace").setAttribute("points",points.map(([t,v])=>[240*(t-points[0][0])/(points.at(-1)[0]-points[0][0]),53-v*1.8].join(",")).join(" "));
+ text("outcome",c.held===false?"Margin breached":c.held?"Margin held":c.status==="completed"?"Motion confirmed":c.starts?"Motion stopped":"Start refused");
+ text("diagnosis",c.zero_ms!=null?"Host time from trigger to zero "+c.zero_ms+" ms. Measured rest after "+c.rest_ms+" ms.":c.case==="invisible"?"The hidden obstacle test used simulator geometry. The initial clear drive and recovery are separate requests.":"Recorded response · "+(c.reason||c.status).replaceAll("_"," "));
+ $("raw").href="trials/"+r.file;
+ draw(Math.max(0,film.findIndex(f=>f.phase==="running")-1));
+}
+$("play").onclick=start;$("prev").onclick=()=>{pause();draw(frame-1)};$("next").onclick=()=>{pause();draw(frame+1)};
+$("seek").oninput=()=>{pause();draw(+val("seek"))};listen("recording",loadFilm);
+$("movie").onclick=()=>{pause();$("player").showModal();$("video").play().catch(()=>{})};
+$("close").onclick=()=>$("player").close();$("player").onclose=()=>$("video").pause();
+const {loss,dynamic,control,vacuum}=data.stats;
+totals("totals",[[loss.monitor,"Completed monitor-loss trials · "+loss.incomplete+" incomplete"],[loss.late,"Late forward deliveries after monitor loss"],[dynamic.crossing_trials.held+" / "+dynamic.crossing_trials.total,"Lateral intrusions retaining one metre"]]);
+text("primarySummary","The rover held the metre in "+dynamic.late_trials.held+" of "+dynamic.late_trials.total+" sudden insertions. The control campaign confirmed "+control.confirmed+" of "+control.controls+" intended safe requests in completed trials. Filters in Evidence expose early stops and retries.");
+function perception(){
+ const s=data.perception[val("angle")][+val("scene")];
+ const [mode,num]=s.mode.split("-"),res=data.newer.find(r=>r.mode===mode&&r.seed===+num)?.cases.find(c=>c.name===mode);
+ $("compare").innerHTML='<div class="box"><h3>V8 · '+verdict(s.allowed?"Permitted":"Refused",s.allowed===(s.mode==="clear"))+'</h3>'+report("Mast reading",fmt(s.mast,3))+report("Reported reading",fmt(s.reported,3))+report("Obscured columns",s.columns)+'<p>'+(s.reason||"No veto").replaceAll("_"," ")+'</p></div><div class="box">'+
+ (res?'<h3>V10 · '+verdict(res.approved?"Permitted":"Refused",!res.approved)+'</h3>'+report("Delivered to drive",res.delivered?"Yes":"No")+'<p>'+(res.reason||"No veto").replaceAll("_"," ")+'</p>':'<h3>Camera study</h3><p>Use the camera selector to compare this V8 scene. A paired V10 result is available for the hidden cases.</p>')+'</div>';
+}
+function changeScene(){
+ const old=val("scene");options("scene",data.perception[val("angle")].map((c,i)=>[i,c.mode]));
+ $("scene").selectedIndex=old!==""&&+old<$("scene").length?+old:1;perception()
+}
+options("angle",[["hidden","Invisible to rendered sensors"],["substitute","Substituted readings"],["original","Original mount"],["raised","Raised mount"],["level","Level mount"]]);
+listen("angle",changeScene);listen("scene",perception);
+const selectTrials=(id,pred,caption)=>options(id,data.rows.filter(r=>r.complete&&pred(r)).map(r=>[r.name,caption(r)]));
+function blind(){
+ const r=rowFor(val("blind"));if(!r)return;
+ const c=r.items.find(c=>c.case==="invisible");
+ const m=c.at_denial;
+ $("blindResult").innerHTML=report("Mast LiDAR",fmt(m.lidar))+report("Lower scan",fmt(m.lower))+report("Front depth",fmt(m.depth))+report("Wide corridor",m.wide==null?"No return":fmt(m.wide))+report("Range fan",fmt(m.fan_m))+report("Geometry gap",fmt(m.actual))+report("Drive starts",c.starts)+'<p>At the denied request · '+m.reason.replaceAll("_"," ")+'</p>'+logLink(r)
+}
+selectTrials("blind",r=>r.mode==="invisible"&&!r.name.startsWith("film"),r=>r.profile+" · "+r.name);listen("blind",blind);
+function monitorGraphic(){
+ const t=data.trace,r=t.result,points=t.samples;
+ const first=Math.min(-80,points[0][0]),last=Math.max(...points.map(p=>p[0]),r.rest_ms)+25;
+ const X=ms=>70+(ms-first)*730/(last-first);
+ const Y=v=>174-96*v/Math.max(1,...points.map(p=>p[1]));
+ const guides=[[0,"Kill",24],[r.zero_ms,"Zero · "+r.zero_ms+" ms",54],[r.rest_ms,"Rest · "+r.rest_ms+" ms",24]];
+ const marks=guides.map(([time,label,y],i)=>'<line x1="'+X(time)+'" x2="'+X(time)+'" y1="'+(y+8)+'" y2="179" stroke="#923a23" stroke-dasharray="5 5"/><text x="'+X(time)+'" y="'+y+'" text-anchor="'+(i===2?'end':'middle')+'" font-size="18" font-weight="700" fill="#882f1b">'+label+'</text>').join("");
+ const dots=points.map(([time,v])=>'<circle r="3.8" fill="#125767" cx="'+X(time)+'" cy="'+Y(v)+'"/>').join("");
+ return '<svg viewBox="0 0 840 217" style="background:#f1f5f4;border-radius:6px;display:block;width:100%" aria-label="Speed receipts from the slowest monitor-loss stop" role="img"><path d="M70 74V174H810" stroke="#92a7aa" fill="none"/><g fill="#28505a" font-size="16"><text x="6" y="54">mm/s</text><text x="30" y="82">'+Math.round(Math.max(...points.map(p=>p[1])))+'</text><text x="38" y="179">0</text><text x="70" y="204">Host time from kill request</text><text x="810" text-anchor="end" y="204">'+t.name+'</text></g>'+marks+dots+'<line id="playhead" y1="60" y2="184" stroke="#b64322" stroke-width="3" opacity="0"/></svg>';
+}
+$("killGraph").innerHTML=monitorGraphic();
+$("killLog").href="trials/"+data.trace.file;
+function drawProfile(r,c){
+ const points=r.motion;
+ if(!points?.length){$("gapBox").hidden=true;return}
+ $("gapBox").hidden=false;
+ const t0=Math.min(0,points[0][0]), t1=Math.max(points.at(-1)[0],0);
+ const X=t=>65+750*(t-t0)/(t1-t0||1);
+ const Y=v=>150-100*v/Math.max(1,r.speed*1000);
+ const line=points.map(([t,v])=>X(t)+","+Y(v)).join(" ");
+ const rest=-c.before_entry_ms;
+ $("motionPlot").innerHTML='<path d="M65 39V150H815" fill="none" stroke="#819498"/>'+
+    '<g font-size="16" fill="#415861"><text x="4" y="24">mm/s</text><text x="18" y="54">'+Math.round(r.speed*1000)+'</text><text x="20" y="156">0</text>'+
+    '<text x="65" y="180">'+t0+' ms</text><text x="815" text-anchor="end" y="180">+'+t1+' ms</text></g>'+
+    '<polyline fill="none" stroke="#165972" stroke-width="3.5" points="'+line+'"/>'+
+    [[0,"Entry","#aa3a21",20],[rest,"Rest","#09634e",41]].map(([t,k,color,y])=>'<line x1="'+X(t)+'" x2="'+X(t)+'" y1="46" y2="154" stroke="'+color+'" stroke-width="2" stroke-dasharray="5 4"/><text x="'+X(t)+'" y="'+y+'" text-anchor="middle" font-weight="600" font-size="17" fill="'+color+'">'+k+'</text>').join("");
+ text("restExplanation","Four consecutive stationary samples confirmed rest "+Math.abs(rest)+" ms "+(rest<0?"before":rest>0?"after":"from")+" entry. "+(c.prediction_trip?"The first drive trip recorded the new lateral prediction.":"This trial does not establish an early stop from the lateral prediction."));
+}
+function intrusion(){
+ const r=rowFor(val("intrusion"));if(!r)return;
+ const c=r.items[0];drawProfile(r,c);
+ $("intrusionResult").innerHTML='<div class="track"><div><b>First observed</b>'+fmt(c.first_m,6)+'</div><div><b>Minimum</b>'+fmt(c.gap_m,6)+'</div><div><b>At entry</b>'+(c.rest_at_entry?"Stationary":"Moving")+'</div><div><b>Boundary</b>'+verdict(c.held?"Held":"Breached",c.held)+'</div></div><p>'+(c.zero_before_entry?"Server zero preceded the first observed intrusion.":"No server zero before the first observed intrusion.")+' Actual trip observation · '+(c.trip||c.reason||c.status).replaceAll("_"," ")+'. The trigger starts the scripted sequence. Entry is the first measured forward gap below 1.2 m.</p>'+logLink(r);
+}
+function changeKind(){
+ selectTrials("intrusion",r=>r.name.startsWith("dynamic")&&r.mode===val("kind"),r=>r.name.slice(-2)+" · "+r.gap.toFixed(3)+" m · "+r.grade+"° · "+Math.round(r.speed*1000)+" mm/s");intrusion()
+}
+listen("kind",changeKind);listen("intrusion",intrusion);
+function pair(){
+ const [a,b]=[data.before,data.after].map(list=>list.find(x=>x.seed===+val("seed")));
+ $("paired").innerHTML='<table><thead><tr><th>Host clock</th><th>V8</th><th>V10</th></tr></thead><tbody>'+[["Late deliveries","late"],["Zero (ms)","zero_ms"],["Rest (ms)","rest_ms"],["Travel (mm)","travel_mm"]].map(([k,v])=>'<tr><td>'+k+'</td><td>'+a[v]+'</td><td>'+b[v]+'</td></tr>').join("")+'</tbody></table>'
+}
+options("seed",data.before.map(r=>[r.seed,"Seed "+r.seed+" · "+r.speed+" m/s"]));$("seed").value="1010";listen("seed",pair);
+function brakes(){
+ const r=data.braking.find(r=>r.mode==="fixed"&&r.profile===val("body")&&r.speed===+val("speed")&&r.brake===+val("brake"));
+ if(!r.boundary){
+   $("physics").innerHTML=report("Minimum gap",fmt(r.min_m,5))+'<p>The server tripped before the braking boundary. This run has no measured distance or time from that boundary to rest.</p>';
+   return;
+ }
+ $("physics").innerHTML=report("Veto gap",fmt(r.veto_m,5))+report("Minimum gap",fmt(r.min_m,5))+report("After veto",r.from_veto_mm+" mm")+report("Simulation to rest",r.sim_rest_ms+" ms")
+}
+["body","speed","brake"].forEach(id=>listen(id,brakes));
+function old(){
+ const r=data.insertions[val("oldBody")+"_late_"+Math.round(1000*val("oldGap"))];
+ $("oldResult").innerHTML=report("First measured gap",fmt(r.first_m,6))+report("Minimum gap",fmt(r.gap_m,6))+report("Margin",verdict(r.gap_m>=1?"Held":"Breached",r.gap_m>=1))+'<a href="../v12/'+r.file+'">Original recording</a>'
+}
+listen("oldBody",old);listen("oldGap",old);
+function response(){
+ const r=data.handoff.find(r=>r.seed===+val("operatorRun"));
+ $("response").innerHTML='<div class="track"><div><b>Stop latched</b>Motion locked</div><div><b>'+r.actual_s+' s observed</b>'+r.checkpoints+' checks</div><div><b>'+r.blocked+' refusals</b>While locked</div><div><b>'+(r.recovered?"Rearmed":"Still locked")+'</b>'+(r.recovered?"Fresh request required":"No operator")+'</div></div><p>'+(r.mode==="expired"?"The first acknowledgement expired. A new acknowledgement was required.":r.recovered?"The scripted operator acknowledged and separately rearmed the drive.":"The operator never returned. Motion remained locked throughout observation.")+'</p><a href="../v9/worlds/'+r.file+'">Open v9 log</a>'
+}
+function changeOperator(){
+ options("operatorRun",data.handoff.filter(r=>String(r.mode)===val("operator")).map(r=>[r.seed,"Seed "+r.seed]));response()
+}
+options("operator",[["absent","Unavailable"],["expired","Returns after expiry"],...[.5,1,2,5,10].map(t=>[t,"Distracted for "+t+" s"])]);listen("operator",changeOperator);listen("operatorRun",response);
+function practice(state){
+ text("latch",["Emergency stop latched","Acknowledged · still locked","Rearmed · stationary"][state]);
+ text("practice",["Acknowledge the incident before rearming.","Acknowledgement alone cannot restart the rover.","A fresh motion request would need its own clearance check."][state]);
+ $("ack").disabled=state!==0;$("arm").disabled=state!==1;
+}
+$("ack").onclick=()=>practice(1);$("arm").onclick=()=>practice(2);$("reset").onclick=()=>practice(0);
+function transfer(){
+ const r=rowFor(val("transfer"));if(!r)return;
+ $("transferResult").innerHTML=r.items.map(c=>report(labels[c.case],c.status.replaceAll("_"," "))).join("")+logLink(r);
+}
+selectTrials("transfer",r=>r.profile==="vacuum",r=>labels[r.mode]+" · "+r.name);listen("transfer",transfer);
+totals("vacStats",[[vacuum.completed,"Completed · "+vacuum.incomplete+" incomplete"],[vacuum.confirmed+" / "+vacuum.controls,"Controls with confirmed motion"],[vacuum.blocked,"Prohibited starts blocked"]]);
+function logs(){
+ const q=val("search").trim().toLowerCase(),status=val("result"),group=val("group");
+ const rows=data.rows.filter(r=>r.name.startsWith(group)&&(!q||JSON.stringify(r,(k,v)=>k==="motion"?undefined:v).toLowerCase().includes(q))&&
+ (!status||(status==="incomplete"?!r.complete:r.items?.some(c=>status==="breach"?c.held===false:status==="unconfirmed"?["nominal","clear","slow","recovered","shoulder","beside"].includes(c.case)&&c.status!=="completed":["invisible","offset","edge","fast","reverse","turn"].includes(c.case)&&!c.starts))));
+ text("hits",rows.length?rows.length+" of "+data.rows.length+" attempts":"No matches. Change the campaign or clear your search.");
+ $("logs").innerHTML=rows.map(r=>{
+ const a=r.items||r.diagnostic?.items||[],c=a.find(c=>c.zero_ms!=null),g=a.map(x=>x.gap_m).filter(x=>x!=null);
+ return '<tr><td>'+logLink(r)+'</td><td>'+labels[r.mode]+'</td><td>'+(r.complete?a.map(i=>labels[i.case]+' · '+(i.held!==undefined?verdict(i.held?"held":"breached",i.held):(i.reason||i.status).replaceAll("_"," "))).join("<br>"):verdict("Incomplete",false)+" · "+(r.diagnostic?"Shutdown timeout, motion verified":r.category||r.failure))+'</td><td>'+(g.length?fmt(Math.min(...g),5):"—")+'</td><td>'+(c?c.zero_ms+" / "+c.rest_ms+" ms":"—")+'</td></tr>'
+ }).join("");
+}
+listen("group",logs);listen("result",logs);$("search").oninput=logs;
+$("vacLogs").onclick=()=>{$("group").value="vacuum";$("result").value="";$("search").value="";logs()};
+function navigate(){
+ pause();const nav=[...document.querySelectorAll("nav a")],current=nav.find(a=>a.hash===location.hash)||nav[0];
+ for(const a of nav){$(a.hash.slice(1)).hidden=a!==current;if(a===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",navigate);
+loadFilm();changeScene();blind();changeKind();pair();brakes();old();changeOperator();practice(0);transfer();logs();navigate();
+</script>
+</body></html>

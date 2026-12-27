@@ -1,4 +1,4 @@
-"""Re-run the v6 through v12 checks on recorded Gazebo inputs. No network or third-party modules."""
+"""Re-run the v6 through v13 checks on recorded Gazebo inputs. No network or third-party modules."""
 import argparse
 import hashlib
 import json
@@ -350,6 +350,10 @@ def main():
         path = ROOT / name
         verify(path.resolve().is_relative_to(ROOT) and path.is_file() and digest(path) == expected,
                f"Submission mismatch in {name}")
+    from scripts.replay_v13 import audit as audit_v13, summary as summary_v13
+    v13 = audit_v13()
+    verify(v13 == read(ROOT/"reports/v13/audit.json"), "v13 audit mismatch")
+    v13_stats = summary_v13(v13)
     from scripts.replay_v12 import audit as audit_v12, report as report_v12, summary as summary_v12
     v12 = audit_v12()
     verify(v12 == read(ROOT/"reports/v12/audit.json"), "v12 audit mismatch")
@@ -385,8 +389,19 @@ def main():
     counts = summary["counts"]
     t = score["totals"]
     if args.json:
-        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9, v10=v10, v11=v11, v12=v12), indent=2, allow_nan=False))
+        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9, v10=v10, v11=v11, v12=v12, v13=v13, v13_stats=v13_stats), indent=2, allow_nan=False))
     else:
+        print("V13 · Recorded Gazebo trials · host timing")
+        for group, r in v13_stats.items():
+            print(f"{group:9} {r['completed']} complete, {r['incomplete']} incomplete, "
+                  f"{r['confirmed']}/{r['controls']} confirmed controls, {r['blocked']} prohibited starts blocked")
+            if r["monitor"]:
+                print(f"  {r['monitor']} monitor losses, {r['late']} late starts. "
+                      f"Maximum zero {r['max_zero_ms']} ms, rest {r['max_rest_ms']} ms, travel {r['max_mm']} mm")
+            for name in ("late_trials","crossing_trials"):
+                event=r[name]
+                if event["total"]:
+                    print(f"  {name}: {event['held']}/{event['total']} held 1 m, {event['rest']} stationary at entry")
         print(report_v12(v12_stats))
         print(f"v11 · {len(campaign['rows'])} primary and {len(fixed['rows'])} fixed Gazebo trials")
         print(f"Static obstacle denials {campaign['hazards']}, confirmed safe controls "
@@ -492,7 +507,10 @@ def main():
                          "intervention_late", "incomplete", "late",
                          "loss_incomplete", "isolated_incomplete", "renewal_gaps", "missing_frames")) or
                    v12_stats["controls"] != v12_stats["confirmed"])
-    if args.strict and (v12_failure or v11_failure or v10_failure or v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
+    v13_failure = any(r["incomplete"] or r["late"] or r["controls"] != r["confirmed"]
+                      or any(r[k]["held"] != r[k]["total"] for k in ("late_trials", "crossing_trials"))
+                      for r in v13_stats.values())
+    if args.strict and (v13_failure or v12_failure or v11_failure or v10_failure or v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
         raise SystemExit(2)
 
 

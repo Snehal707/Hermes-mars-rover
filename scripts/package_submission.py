@@ -39,15 +39,21 @@ def snapshot():
         require(path.resolve() == path and path.is_file(), name)
         data = path.read_bytes()
         require(hashlib.sha256(data).hexdigest() == digest, f"Unexpected content in {name}")
-        if path.suffix not in {".jpg", ".png", ".mp4"}:
+        if path.suffix not in {".jpg", ".png", ".mp4"} and name != "reports/v13/narration.mp3":
             if path.suffix == ".gz":
-                require(name.startswith("reports/v12/") and name.endswith(".json.gz"), name)
+                require(name.startswith(("reports/v12/", "reports/v13/trials/")) and name.endswith(".json.gz"), name)
                 record = json.loads(gzip.decompress(data))
                 # Check raw camera pixels by fixed shape and digest. Scan all JSON metadata.
                 for key, payload in record.pop("frames", {}).items():
                     pixels = base64.b64decode(payload, validate=True)
                     require(len(pixels) == 160 * 96 * 4 and
                             hashlib.sha256(pixels).hexdigest() == key, name)
+                if name.startswith("reports/v13/") and "views" in record:
+                    views = record.pop("views")
+                    require(set(views) == {"rgb", "external"}, name)
+                    for images in views.values():
+                        for stamp, frame in images.items():
+                            require(stamp.isdecimal() and len(base64.b64decode(frame, validate=True)) == 640*384*3, name)
                 content = json.dumps(record, ensure_ascii=False).encode("utf-8")
             else:
                 content = data
