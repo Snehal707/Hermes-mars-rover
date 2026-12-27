@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:02.850
+A Mars rover is already moving.
+
+00:00:02.850 --> 00:00:05.050
+An obstacle enters its path.
+
+00:00:05.050 --> 00:00:07.510
+Can the rover stop with a metre to spare?
+
+00:00:09.780 --> 00:00:13.900
+This is HERMES, running in Gazebo under Mars gravity.
+
+00:00:13.900 --> 00:00:16.070
+The AI proposes a drive.
+
+00:00:16.070 --> 00:00:19.490
+A separate supervisor decides whether the wheels may turn.
+
+00:00:21.810 --> 00:00:25.770
+Watch the same hidden hazard in two earlier experiments.
+
+00:00:25.770 --> 00:00:27.940
+The first system allowed motion.
+
+00:00:27.940 --> 00:00:32.490
+The next blocked it, then allowed a fresh request once the path was clear.
+
+00:00:34.760 --> 00:00:36.490
+Now watch the crossing.
+
+00:00:36.490 --> 00:00:39.110
+On the right, colour shows distance.
+
+00:00:39.110 --> 00:00:44.770
+The range model also looks sideways, estimating whether a surface will enter the driving corridor.
+
+00:00:46.720 --> 00:00:50.000
+It shares simulator geometry with the final guard.
+
+00:00:50.000 --> 00:00:53.480
+If that geometry is wrong, both can miss the hazard.
+
+00:00:55.760 --> 00:00:57.910
+What if the monitor crashes?
+
+00:00:57.910 --> 00:01:00.860
+We kill it during motion, then measure the time to zero
+
+00:01:00.860 --> 00:01:04.430
+and the time until every wheel and the chassis stop.
+
+00:01:06.710 --> 00:01:09.800
+The drive stays locked while the operator is away.
+
+00:01:09.800 --> 00:01:12.880
+Acknowledging the alert alone cannot restart it.
+
+00:01:14.750 --> 00:01:17.570
+We also test a vacuum under Earth gravity.
+
+00:01:17.570 --> 00:01:19.050
+Its results are separate.
+
+00:01:20.700 --> 00:01:25.120
+An obstacle appearing inside one metre can still breach the boundary.
+
+00:01:25.120 --> 00:01:28.950
+Open the logs and replay the evidence, including the failures.
