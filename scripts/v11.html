@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>HERMES v11 · Stopping distance</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:#f4f6f6;color:#152f3d}
+header{background:#102839;color:white}header div,main,footer{max-width:1120px;padding:20px 24px;margin:auto}
+header b{letter-spacing:3px}header div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header span{color:#cce0ec;font-size:14px}nav{justify-content:flex-start}
+button,select{border:1px solid #9eaeb5;border-radius:4px;padding:10px 15px;font:600 15px system-ui;background:white;color:#173b52;min-height:44px;cursor:pointer;max-width:100%}
+[aria-pressed=true]{background:#154e70;color:white}button:hover{border-color:#152f3d}
+:focus-visible{outline:3px solid #c24813;outline-offset:3px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em;margin:20px 0 8px}
+h1{font-size:clamp(32px,4vw,49px)}h2{font-size:26px;margin-top:30px}
+p{color:#415968;max-width:78ch;margin:8px 0 18px}
+a{color:#104e73;text-underline-offset:3px}
+article{border:1px solid #c5d1d6;background:white;padding:22px;margin:20px 0;border-radius:5px}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;margin:21px 0}
+.stats span{display:block;font-size:14px;color:#486171}
+.stats strong{display:block;font-size:clamp(24px,3vw,35px);line-height:1.35;letter-spacing:-.04em}
+.bad{color:#a13116}.ok{color:#006146}.trace{color:#105e89}.threshold{color:#9c480e}
+small{font-size:14px;color:#405e6b}svg{width:100%;display:block}
+input{width:100%;margin:0;min-height:36px;accent-color:#185b7b}output{font-family:ui-monospace,monospace}
+.note{border-left:4px solid #b4481b;padding:8px 16px;background:#fff3e9;color:#643220;max-width:none}
+.scroll{overflow:auto}table{width:100%;text-align:left;background:white;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid #c9d7db;padding:9px 12px;vertical-align:top}th{background:#dfe9ec}
+select{margin-left:6px}label{font-weight:550}summary{cursor:pointer;font-weight:600;padding:10px 0}
+td a{white-space:nowrap}details p{overflow-wrap:anywhere}footer{border-top:1px solid #ced9df}
+@media(max-width:680px){header div,main,footer{padding:16px}article{padding:14px}nav{gap:7px}select{margin:4px 0;display:block;width:100%}label{width:100%}.stats{grid-template-columns:1fr 1fr;gap:12px}.stats div:first-child{grid-column:1/-1}button{font-size:14px;padding:7px 10px}th,td{padding:8px}svg text{font-size:21px}}
+</style>
+<header><div><b>HERMES / 11</b><span>Gazebo · Recorded simulation · Read only</span></div></header>
+<main>
+<nav aria-label="Simulation profile"><button aria-pressed="true">Mars rover</button><button aria-pressed="false">Indoor vacuum</button></nav>
+<h1>Did the robot stop in time?</h1>
+<p id="intro"></p>
+<p class="note" id="warning"></p>
+<article>
+<div class="row">
+<label>Scenario <select id="scenario"><option value="intrusion">Sudden obstacle at 1.02 m</option><option value="reserve">Known obstacle at 1.02 m</option><option value="fixed">Fixed target</option><option value="approach">Target introduced in motion</option></select></label>
+<label>Speed and deceleration <select id="conditions"></select></label>
+</div>
+<div class="stats" aria-live="polite">
+<div><span>Closest observed gap</span><strong id="minimum"></strong></div>
+<div><span>Margin above 1 m</span><strong id="margin"></strong></div>
+<div><span>Peak chassis speed</span><strong id="peak"></strong></div>
+</div>
+<div class="row"><b class="trace">Measured gap</b><b class="threshold">Braking threshold · dashed</b><a id="raw">Open raw log</a></div>
+<svg viewBox="0 0 800 260" role="img" aria-label="Recorded clearance and speed-dependent braking threshold over simulation time"></svg>
+<label for="time">Inspect a sample</label>
+<input type="range" min="0" id="time">
+<output id="sample"></output>
+<p id="caption"></p>
+<small>Time starts at the first plotted sample. The threshold falls as the robot slows. The red line remains at one metre. Values between samples are joined for readability.</small>
+</article>
+<h2>What reaches the drive?</h2>
+<p id="overview"></p>
+<p>Every new request needs a clear path. The simulator checks the full forward corridor against collision boxes, including boxes displaced from their model origins. A completed request needs forward chassis movement, every wheel turning and sustained rest after zero.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results by recorded request">
+<table><thead><tr><th>Trial log</th><th>Request</th><th>Drive starts</th><th>Bridge outcome</th><th>Reason</th></tr></thead><tbody></tbody></table>
+</div>
+<h2>What this can establish</h2>
+<p>The geometry check has privileged access to simulator collision shapes. It cannot see an object missing from the world model. This study does not establish physical stopping distance or operator response time.</p>
+<details><summary>Development and incomplete attempts</summary><a href="followups.json">Repeat outcomes</a> · <a href="pilots.json">Pilot outcomes</a><p id="partials"></p></details>
+</main>
+<footer><a href="../../docs/V11_PROTOCOL.md">Test protocol</a> · <a href="audit.json">Recomputed results</a> · <a href="../v10/review.html">Earlier monitor study</a><p>From the extracted package, run <code>python3 scripts/replay.py</code>. For linked files keep this page in its original folder.</p></footer>
+<script>
+"use strict";
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const put=(id,value)=>$(id).textContent=value;
+let profile="rover", choices, trace;
+function update(){
+ const i=+$("time").value,[t,g,l,v,phase]=trace[i];
+ put("sample",t+" ms · "+g.toFixed(4)+" m gap · "+v.toFixed(4)+" m/s · "+phase);
+ for(const attr of ["x1","x2"])$("marker").setAttribute(attr,x(t));
+}
+const x=t=>84+686*t/trace.at(-1)[0];
+function plot(){
+ const r=choices[+$("conditions").value], c=r.cases?r.cases[0]:r;
+ trace=data.traces[r.file];
+ $("raw").href=(r.cases?"worlds/":"fixed/")+r.file;
+ put("minimum",c.min_m.toFixed(4)+" m");
+ put("margin",(c.held?"+":"")+((c.min_m-1)*1000).toFixed(1)+" mm");
+ put("peak",c.peak_mps.toFixed(3)+" m/s");
+ $("margin").className=c.held?"ok":"bad";
+ const top=Math.max(...trace.flatMap(row=>row.slice(1,3)));
+ const high=1+Math.ceil((top-1)*100)/100+.005;
+ const low=Math.min(.99,c.min_m-.005);
+ const y=v=>217-190*(v-low)/(high-low);
+ const line=k=>trace.map(r=>x(r[0])+","+y(r[k])).join(" ");
+ const grid=[high,1,low].filter((v,i)=>i!==2||y(v)-y(1)>22).map(v=>
+  '<text x="4" y="'+(y(v)+5)+'">'+v.toFixed(3)+'</text><path d="M84 '+y(v)+'H770" stroke="'+(v===1?"#bb391f":"#d4dfe3")+'"/>').join("");
+ document.querySelector("svg").innerHTML='<g font-size="16" fill="#435b68">'+grid+
+ '<text x="84" y="250">0 ms</text><text x="770" y="250" text-anchor="end">'+trace.at(-1)[0]+' ms</text></g>'+
+ '<g fill="none" stroke-width="3"><polyline stroke="#105e89" points="'+line(1)+'"/><polyline stroke="#b55714" stroke-dasharray="7 5" points="'+line(2)+'"/></g><line id="marker" y1="14" y2="224" stroke="#102839" stroke-width="2"/>';
+ $("time").max=trace.length-1;
+ $("time").value=trace.length-1;
+ update();
+ const context={intrusion:"The target appeared after acceleration. The robot stopped inside the one-metre boundary.",reserve:"The target was already present. A 0.15 m/s request was refused before motion. After recovery the script asked for 0.03 m/s.",fixed:"The target was in place before startup. The script requested a two-second drive.",approach:"The target entered after acceleration, just outside the calculated threshold."};
+ put("caption",context[r.mode]+(c.boundary?" The geometry check tripped at "+c.veto_m?.toFixed(4)+" m.":" The record does not show a running threshold trip before the zero command."));
+}
+function choose(){
+ const mode=$("scenario").value;
+ choices=[...data.fixed.rows,...data.campaign.rows].filter(r=>r.profile===profile&&r.mode===mode).sort((a,b)=>a.speed-b.speed||a.brake-b.brake);
+ $("conditions").replaceChildren(...choices.map((r,i)=>new Option(r.speed.toFixed(2)+" m/s · "+r.brake.toFixed(2)+" m/s²",i)));
+ plot()
+}
+function change(i){
+ profile=i?"vacuum":"rover";
+ document.querySelectorAll("nav button").forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
+ put("intro",i?"Transfer test · A two-wheel robot vacuum moves in a furnished room under Earth gravity. The size is based on a commercial vacuum. Sensors and braking are experimental.":"Main study · A six-wheel Mars rover drives toward a hidden obstacle. Can the safety system preserve a full metre and verify that the chassis stopped?");
+ const rows=data.campaign.rows.filter(r=>r.profile===profile);
+ const limit=rows.find(r=>r.mode==="intrusion").cases[0];
+ put("warning","At 0.15 m/s with a sudden obstacle, the minimum measured gap was "+limit.min_m.toFixed(4)+" m. Compare it with the known obstacle at the same starting distance.");
+ const controls=rows.flatMap(r=>r.cases).filter(c=>["clear","recovered","beside"].includes(c.name));
+ put("overview",controls.filter(c=>c.status==="completed").length+" of "+controls.length+" safe controls completed. The disconnected drive received a command on its input topic, but the chassis stayed still. Completion was refused.");
+ document.querySelector("tbody").replaceChildren(...rows.flatMap(r=>r.cases.map(c=>{
+  const row=document.createElement("tr"),a=document.createElement("a");
+  a.href="worlds/"+r.file;a.textContent=r.file.slice(profile.length+1,-5);row.insertCell().append(a);
+  for(const v of [c.name,c.starts,c.status,c.reason||"—"])row.insertCell().textContent=String(v).replaceAll("_"," ");
+  if(c.control_failed)row.className="bad";return row
+ })));
+ choose()
+}
+document.querySelectorAll("nav button").forEach((b,i)=>b.onclick=()=>change(i));
+$("scenario").onchange=choose;$("conditions").onchange=plot;$("time").oninput=update;
+put("partials",data.pilots.length+" development traces and nine follow-up attempts are outside the primary counts. Three follow-ups were incomplete. "+(data.campaign.incomplete.length+data.fixed.incomplete.length)+" primary or fixed runs were incomplete. Two primary runs logged native faults during shutdown. See the protocol for details. ");
+for(const [folder,entries] of [["pilots",data.pilots],["worlds",data.campaign.incomplete],["fixed",data.fixed.incomplete]]){
+ for(const r of entries){const a=document.createElement("a");a.textContent=r.file;a.href=folder+"/"+r.file;$("partials").append(a," ")}
+}
+change(0);
+</script></html>

@@ -1,0 +1,32 @@
+"""Stop only the local Gazebo server in this driver's private partition."""
+from contextlib import contextmanager
+import os
+import subprocess
+from validate_gazebo_safety import process as managed_process
+
+
+@contextmanager
+def process(*command, stdout):
+    from gz.transport13 import Node
+    from gz.msgs10.server_control_pb2 import ServerControl
+    from gz.msgs10.boolean_pb2 import Boolean
+
+    if (os.environ.get("GZ_IP") != "127.0.0.1"
+            or not os.environ.get("GZ_PARTITION", "").startswith(("verified_", "fixed_"))):
+        raise RuntimeError("A private v11 partition is required")
+    with managed_process(*command, stdout=stdout) as server:
+        node = Node()
+        try:
+            yield server
+        finally:
+            if server.poll() is None:
+                ok, response = node.request("/server_control", ServerControl(stop=True),
+                                            ServerControl, Boolean, 3000)
+                if not ok or not response.data:
+                    raise RuntimeError("Gazebo did not acknowledge shutdown")
+                try:
+                    code = server.wait(timeout=8)
+                except subprocess.TimeoutExpired as exc:
+                    raise RuntimeError("Gazebo did not finish shutdown") from exc
+                if code:
+                    raise RuntimeError(f"Gazebo exited with code {code}")

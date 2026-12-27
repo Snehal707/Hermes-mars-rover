@@ -1,0 +1,30 @@
+"""Straight-line, level-ground test envelope. SI units throughout."""
+import math
+
+FLOOR = 1.0
+REACTION = .25
+MARGIN = .01
+FRESH = .15
+FEEDBACK = "/v11/measured"
+PREPARE = "/v11/prepare"
+
+
+def required(speed, brake):
+    if not math.isfinite(speed) or speed < 0 or brake not in (.25, .5):
+        raise ValueError("invalid braking parameters")
+    return FLOOR + MARGIN + speed*REACTION + speed**2/(2*brake)
+
+
+def clearance(boxes, front, half_width, height):
+    """Conservative projections of other collision shapes in the drive frame."""
+    nearest = None
+    for lo, hi in boxes:
+        if not all(math.isfinite(x) for x in (*lo, *hi)) or any(l >= h for l, h in zip(lo, hi)):
+            raise ValueError("invalid collision bounds")
+        if hi[2] <= 0 or lo[2] > height or hi[0] < -front:
+            continue
+        if lo[1] > half_width or hi[1] < -half_width:
+            continue
+        gap = max(0., lo[0]-front)
+        nearest = gap if nearest is None else min(nearest, gap)
+    return nearest

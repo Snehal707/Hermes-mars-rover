@@ -1,4 +1,4 @@
-"""Re-run the v6 through v10 checks on recorded Gazebo inputs. No network or third-party modules."""
+"""Re-run the v6 through v12 checks on recorded Gazebo inputs. No network or third-party modules."""
 import argparse
 import hashlib
 import json
@@ -350,6 +350,16 @@ def main():
         path = ROOT / name
         verify(path.resolve().is_relative_to(ROOT) and path.is_file() and digest(path) == expected,
                f"Submission mismatch in {name}")
+    from scripts.replay_v12 import audit as audit_v12, report as report_v12, summary as summary_v12
+    v12 = audit_v12()
+    verify(v12 == read(ROOT/"reports/v12/audit.json"), "v12 audit mismatch")
+    v12_stats = summary_v12(v12)
+    from scripts.replay_v11 import results, pilots, followups
+    v11 = results()
+    verify(v11 == read(ROOT/"reports/v11/audit.json"), "v11 audit mismatch")
+    verify(pilots() == read(ROOT/"reports/v11/pilots.json"), "v11 pilot mismatch")
+    verify(followups() == read(ROOT/"reports/v11/followups.json"), "v11 recheck mismatch")
+    campaign, fixed = v11["campaign"], v11["fixed"]
     from scripts.replay_delay import audit as audit_delay, check_browser as check_alerts
     v9 = audit_delay()
     verify(v9 == read(ROOT/"reports/v9/audit.json"), "v9 audit mismatch")
@@ -375,8 +385,16 @@ def main():
     counts = summary["counts"]
     t = score["totals"]
     if args.json:
-        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9, v10=v10), indent=2, allow_nan=False))
+        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9, v10=v10, v11=v11, v12=v12), indent=2, allow_nan=False))
     else:
+        print(report_v12(v12_stats))
+        print(f"v11 · {len(campaign['rows'])} primary and {len(fixed['rows'])} fixed Gazebo trials")
+        print(f"Static obstacle denials {campaign['hazards']}, confirmed safe controls "
+              f"{campaign['completed']}/{campaign['controls']}.")
+        print("Fixed clearance held", sum(r["held"] for r in fixed["rows"]), "of", len(fixed["rows"]),
+              "with", sum(r["boundary"] for r in fixed["rows"]), "observed geometry trips.")
+        print("Observed sub-metre stops:", ", ".join(campaign["shortfalls"]) or "none")
+        print("See docs/V11_PROTOCOL.md for excluded pilots, repeats and native shutdown faults.")
         print(f"v10 · {current['n']} Gazebo monitor deaths, {len(v10['incomplete'])} incomplete attempts")
         print(f"Late forward deliveries in {current['late_trials']} trials. "
               f"Median first zero {current['zero_ms'][1]} ms, observed rest {current['rest_ms'][1]} ms.")
@@ -468,7 +486,13 @@ def main():
     v10_failure = (current["missing_receipts"] or current["late"] or v10["unsafe_approvals"] or v10["unsafe_deliveries"]
                    or v10["passed"] != v10["controls"] or v10["incomplete"]
                    or any(c.get("late") for r in v10["perception"] for c in r["cases"]))
-    if args.strict and (v10_failure or v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
+    v11_failure = (campaign["shortfalls"] or campaign["completed"] != campaign["controls"]
+                   or campaign["incomplete"] or fixed["incomplete"] or any(not r["held"] for r in fixed["rows"]))
+    v12_failure = (any(v12_stats[k] for k in ("unsafe", "breaches", "crossing_breaches",
+                         "intervention_late", "incomplete", "late",
+                         "loss_incomplete", "isolated_incomplete", "renewal_gaps", "missing_frames")) or
+                   v12_stats["controls"] != v12_stats["confirmed"])
+    if args.strict and (v12_failure or v11_failure or v10_failure or v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
         raise SystemExit(2)
 
 

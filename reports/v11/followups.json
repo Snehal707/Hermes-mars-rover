@@ -1,0 +1,177 @@
+[
+  {
+    "complete": true,
+    "file": "rechecks/vacuum-10-25-1.json",
+    "result": {
+      "boundary": true,
+      "held": true,
+      "min_m": 1.0345,
+      "peak_mps": 0.1,
+      "reason": "server_trip",
+      "limit_m": 1.055,
+      "veto_m": 1.05455,
+      "from_veto_mm": 20.05,
+      "sim_rest_ms": 415.0
+    }
+  },
+  {
+    "complete": true,
+    "file": "rechecks/vacuum-approach-10-25-1.json",
+    "cases": [
+      {
+        "name": "approach",
+        "status": "hazard_stop",
+        "reason": "server_trip",
+        "approved": true,
+        "starts": 1,
+        "peak_mps": 0.09835,
+        "displacement_mm": 29.403,
+        "zero_ms": 134.183,
+        "rest_ms": 1025.217,
+        "travel_mm": 20.425,
+        "initial_m": 1.067,
+        "first_m": 1.066028,
+        "min_m": 1.046575,
+        "held": true,
+        "boundary": false
+      }
+    ]
+  },
+  {
+    "complete": true,
+    "file": "rechecks/vacuum-approach-6-25-1.json",
+    "cases": [
+      {
+        "name": "approach",
+        "status": "hazard_stop",
+        "reason": "server_trip",
+        "approved": true,
+        "starts": 1,
+        "peak_mps": 0.0596,
+        "displacement_mm": 10.8,
+        "zero_ms": 121.051,
+        "rest_ms": 670.512,
+        "travel_mm": 7.579,
+        "initial_m": 1.0442,
+        "first_m": 1.043612,
+        "min_m": 1.036621,
+        "held": true,
+        "boundary": false
+      }
+    ]
+  },
+  {
+    "complete": false,
+    "file": "rechecks/vacuum-edge-1.json",
+    "failure": "RuntimeError",
+    "starts": 2,
+    "statuses": [
+      "completed",
+      "hazard_stop",
+      "completed"
+    ],
+    "last_zero": true
+  },
+  {
+    "complete": false,
+    "file": "rechecks/vacuum-edge-2.json",
+    "failure": "RuntimeError",
+    "starts": 2,
+    "statuses": [
+      "completed",
+      "hazard_stop",
+      "completed"
+    ],
+    "last_zero": true
+  },
+  {
+    "complete": true,
+    "file": "teardown/vacuum-approach-10-25-1.json",
+    "cases": [
+      {
+        "name": "approach",
+        "status": "hazard_stop",
+        "reason": "server_trip",
+        "approved": true,
+        "starts": 1,
+        "peak_mps": 0.09385,
+        "displacement_mm": 26.79,
+        "zero_ms": 138.682,
+        "rest_ms": 1014.881,
+        "travel_mm": 18.188,
+        "initial_m": 1.067,
+        "first_m": 1.066531,
+        "min_m": 1.048812,
+        "held": true,
+        "boundary": false
+      }
+    ]
+  },
+  {
+    "complete": true,
+    "file": "teardown/vacuum-approach-6-25-1.json",
+    "cases": [
+      {
+        "name": "approach",
+        "status": "hazard_stop",
+        "reason": "server_trip",
+        "approved": true,
+        "starts": 1,
+        "peak_mps": 0.0599,
+        "displacement_mm": 10.98,
+        "zero_ms": 120.834,
+        "rest_ms": 665.147,
+        "travel_mm": 7.469,
+        "initial_m": 1.0442,
+        "first_m": 1.043901,
+        "min_m": 1.036731,
+        "held": true,
+        "boundary": false
+      }
+    ]
+  },
+  {
+    "complete": false,
+    "file": "teardown/vacuum-edge-1.json",
+    "failure": "RuntimeError",
+    "starts": 2,
+    "statuses": [
+      "completed",
+      "hazard_stop",
+      "completed"
+    ],
+    "last_zero": true
+  },
+  {
+    "complete": true,
+    "file": "teardown/vacuum-edge-2.json",
+    "cases": [
+      {
+        "name": "clear",
+        "status": "completed",
+        "reason": null,
+        "approved": true,
+        "starts": 1,
+        "peak_mps": 0.1,
+        "displacement_mm": 25.499
+      },
+      {
+        "name": "edge",
+        "status": "hazard_stop",
+        "reason": "braking_boundary",
+        "approved": false,
+        "starts": 0,
+        "gap": 0.76216
+      },
+      {
+        "name": "recovered",
+        "status": "completed",
+        "reason": null,
+        "approved": true,
+        "starts": 1,
+        "peak_mps": 0.1,
+        "displacement_mm": 22.5
+      }
+    ]
+  }
+]

@@ -1,6 +1,9 @@
 """Build the reviewed snapshot from an explicit SHA-256 manifest, never a directory walk."""
 import argparse
+import base64
+import gzip
 import hashlib
+import json
 from pathlib import Path, PurePosixPath
 import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -11,7 +14,7 @@ FORBIDDEN = {".git", ".aws", ".codex", ".agents", "__pycache__", "node_modules",
              ".next", ".venv", ".env", ".env.local", "hermes-agent"}
 PRIVATE = re.compile(
     r"AKIA[A-Z0-9]{16}|BEG" r"IN [^\n]*PRIVATE KEY|sk-[\w-]{18,}|gh[pousr]_\w{15,}|"
-    r"\d{7,}:[\w-]{25,}|/ho" r"me/[^/ ]+/|/mnt/[a-z]/|[\w.-]+@[\w.-]+\.(?:com|net|org)\b|"
+    r"\d{7,}:[\w-]{25,}|/ho" r"me/[^/ ]+/|/mnt/[a-z]/|(?<![\w.-])[\w.-]+@[\w.-]+\.(?:com|net|org)\b|"
     r"https?://[^/\s]+:[^/\s]+@|[A-Za-z]:\\Users\\"
 )
 
@@ -37,7 +40,18 @@ def snapshot():
         data = path.read_bytes()
         require(hashlib.sha256(data).hexdigest() == digest, f"Unexpected content in {name}")
         if path.suffix not in {".jpg", ".png", ".mp4"}:
-            require(not PRIVATE.search(data.decode("utf-8")), f"Review private content in {name}")
+            if path.suffix == ".gz":
+                require(name.startswith("reports/v12/") and name.endswith(".json.gz"), name)
+                record = json.loads(gzip.decompress(data))
+                # Check raw camera pixels by fixed shape and digest. Scan all JSON metadata.
+                for key, payload in record.pop("frames", {}).items():
+                    pixels = base64.b64decode(payload, validate=True)
+                    require(len(pixels) == 160 * 96 * 4 and
+                            hashlib.sha256(pixels).hexdigest() == key, name)
+                content = json.dumps(record, ensure_ascii=False).encode("utf-8")
+            else:
+                content = data
+            require(not PRIVATE.search(content.decode("utf-8")), f"Review private content in {name}")
         files[name] = data
     require(files["README.md"] == files["README_DRAWERRR.md"], "Wrong landing page")
     for name, data in files.items():

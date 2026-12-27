@@ -1,4 +1,86 @@
-# HERMES v10 · What reaches the drive?
+# HERMES v12 · Can a Mars rover keep a metre clear?
+
+**Drawerrr AI Mobility Safety Challenge · Local review candidate · Gazebo simulation**
+
+[Watch the 90-second demo](reports/v12/demo.mp4) · [Open the interactive replay](reports/v12/review.html) · [Read the protocol](docs/V12_PROTOCOL.md) · [Inspect the audit](reports/v12/audit.json)
+
+A six-wheel Mars rover is moving when the simulator places an obstacle about 20 mm beyond its one-metre safety boundary. In the earlier trial, the rover crossed the boundary by **22.5 mm**. In the new trial, it stopped with **17.6 mm to spare**.
+
+The rover now limits speed before an obstacle appears. A wide depth camera checks the shape of the path. The controller still requires every existing safeguard to agree before starting, and checks the wheels and chassis before reporting a completed move.
+
+| Minimum clearance after a requested 1.020 m insertion | V11 at 0.150 m/s | V12 at 0.025 m/s |
+|---|---:|---:|
+| Mars rover | 0.977452 m | **1.017620 m** |
+| Indoor vacuum, separate transfer test | 0.976455 m | **1.017370 m** |
+
+These are individual runs. V12 travelled at one-sixth the speed and used a different obstacle placement mechanism. The experiment cannot isolate the effect of the camera. The vacuum tests the same safety logic on a smaller simulated robot under Earth gravity.
+
+## Where the protection worked and where it fell short
+
+Some of the [50 primary recordings](reports/v12/terrain/) include multiple requests. Two additional attempts ended early.
+
+- **14 of 14 prohibited requests were denied before motion.** Nine involved obstacles, three exceeded the speed reserve and two involved unsupported directions. Six startup locks are separate.
+- **22 of 28 clear or recovered requests completed.** Four recoveries ended without confirmation. The rover also refused a clear path beside a rock and the vacuum refused a pass beside a fixture.
+- **15 of 17 sudden forward insertions kept at least 1 m clear.** In the other two, the first sample was already inside the boundary. A separate lateral crossing reached 0.929024 m.
+- **Invisible objects remain a weakness.** The depth camera flagged all seven visible offset and edge hazards and missed both hidden ones. Gazebo collision geometry triggered both refusals. A physical robot cannot assume that access.
+
+The [separate v11 monitor-loss study](reports/v12/loss/) recorded 0 trials with a late forward delivery across 100 completed monitor terminations. All 100 reached observed rest. The study retains 19 incomplete attempts. These runs exercised the earlier interlock at higher speeds.
+
+## Verify the evidence
+
+Extract the submission and open [review.html](reports/v12/review.html) in a browser. Choose the rover and 1.020 m, then select 1.000 m to see the failure. To check the recordings and regenerate the decisions offline, run the following from the project root with Python 3.12.
+
+```bash
+python3 scripts/package_submission.py
+python3 scripts/replay.py
+```
+
+Replay verifies the recorded failures too. Strict mode returns status 2 because those failures remain. The [nine diagnostic repeats](reports/v12/isolated/) are reported separately. This experimental profile supports straight forward motion in generated worlds. No physical braking, real-device performance or human reaction time has been validated. The [published v10 site](https://snehal707.github.io/Hermes-mars-rover/) covers an earlier release.
+
+## What authorizes motion?
+
+The mission software can request a drive. The supervisor checks the operator lock, sensor freshness and clearance, and the simulator checks whether the requested speed leaves braking room. A decision applies to one request. Acknowledgement records that the incident was seen. A separate authorized rearm and a fresh drive are required to move again.
+
+The additional [depth decoder](bridge/perception_v12.py) estimates clearance from pixels without consulting model origins. In the [offset rover trial](reports/v12/terrain/rover_offset-1.json.gz), the camera estimated 0.755 m after allowances. The obstacle surface was 0.780 m away despite a two-metre model offset. In the [invisible trial](reports/v12/terrain/rover_invisible-1.json.gz) it returned no obstacle. The simulator veto remains essential.
+
+The [speed calculation](bridge/adaptive_v12.py) assumes a hazard will become observable by 1.020 m. It reserves 10 mm for uncertainty and budgets reaction and braking distance. That limits a clear approach to 0.031 m/s and a degraded approach to 0.020 m/s. The [partial-view trial](reports/v12/terrain/rover_partial-1.json.gz) rejected 0.025 m/s, held the lock through acknowledgement and completed a new 0.015 m/s drive after rearm. An automated driver performed these steps.
+
+## How do we know the rover stopped?
+
+A separate observer records commands at the drive input. Physics samples provide the movement and rest checks. In the [rover monitor crash](reports/v12/terrain/rover_monitor-1.json.gz), the bridge could no longer publish zero. The downstream interlock issued zero 6.736 ms after the kill request. Measured rest followed at 378.545 ms from that same request. This is one v12 observation. The separate v11 campaign uses a different speed policy.
+
+The [terrain protocol](docs/V12_PROTOCOL.md) covers slopes, friction inputs, timing, controls and inconclusive tests. The simulated rover cannot establish real traction, perception under dust or protection against sources that all report false clearance. The one-metre requirement failed when the obstacle appeared too late. The system cannot promise that warning distance in an uncontrolled environment.
+
+## Archived v11 study · Can a Mars rover prove it stopped?
+
+**Drawerrr AI Mobility Safety Challenge · Local Gazebo study · Simulation only**
+
+[Open the offline study](reports/v11/review.html) · [Inspect the measurements](reports/v11/audit.json) · [Reproduce v11](docs/V11_PROTOCOL.md) · [Published v10 viewer](https://snehal707.github.io/Hermes-mars-rover/)
+
+A Mars rover requests a forward drive. Its sensors report a clear path, but an obstacle sits inside its path. Can the rover refuse before the first command? Once a drive starts, can it measure the remaining distance and verify that the chassis actually stopped?
+
+The new simulation profile checks collision geometry as well as sensor reports. It requires request-matched evidence of wheel and chassis motion, a zero command and sustained rest before reporting completion. The six-wheel rover is the primary experiment. A separate indoor vacuum tests whether the same gate transfers to a smaller platform.
+
+| V11 measurement | Mars rover | Indoor vacuum |
+|---|---:|---:|
+| Static hazards denied before motion, including two displaced origins each | 6/6 | 6/6 |
+| Safe controls with confirmed motion and rest | 14/14 | 13/14 |
+| Known fixed obstacles with at least 1 m retained | 7/7 | 7/7 |
+| Closest gap after sudden insertion at 1.02 m | **0.977452 m** | **0.976455 m** |
+
+**Both sudden insertions breached the one-metre margin.** At the same known starting distance both profiles refused the faster command, allowed a fresh slower request after recovery and stopped outside the boundary. One vacuum recovery tripped early. The [protocol](docs/V11_PROTOCOL.md) separates earlier interlock stops, native shutdown faults, 13 development attempts and nine repeat attempts from the 52 primary and fixed recordings.
+
+## What changed since v10?
+
+In [v10](reports/v10/perception/offset-852-1.json) moving a model's origin while leaving its surface in place bypassed the ideal occupancy sensor. The new profile adds actual collision boxes to the previously visual fixture. It checks each box against the robot's full forward corridor and fails closed for an unmodeled visual link. This uses privileged scene geometry. It does not solve arbitrary deception of every source, missing world objects or physical perception.
+
+The [rover trial](reports/v11/worlds/rover-offset-852-1.json) used the old placement and refused a new drive and rearm until the obstacle cleared. A [separate frontal test](reports/v11/worlds/rover-front-1.json) avoided overlap with the conservative chassis envelope. The [disconnected drive](reports/v11/worlds/rover-drive_unplugged-1.json) received a forward command on the topic but produced no wheel or chassis motion. The supervisor locked without claiming completion.
+
+For a [known obstacle at 1.02 m](reports/v11/fixed/rover-reserve-1.json), a 0.15 m/s drive required 1.0925 m and was refused. After authorized recovery, a 0.03 m/s drive required 1.0193 m and the rover stopped at 1.017813 m. In the [sudden case](reports/v11/worlds/rover-intrusion-1.json), the faster drive was already underway before the obstacle appeared. The threshold cannot recover missing braking distance. An earlier warning or conservative operating speed would be necessary for that exposure.
+
+The v11 tests use generated worlds and a dedicated experimental bridge. Earlier web, dashboard, monitor-loss and operator evidence below describes the original releases. No physical braking or human response time was measured.
+
+## Archived v10 study · Monitor loss and visibility
 
 **Drawerrr AI Mobility Safety Challenge · December 2026 · Simulation only**
 
