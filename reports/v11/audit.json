@@ -1,0 +1,1338 @@
+{
+  "campaign": {
+    "rows": [
+      {
+        "file": "rover-approach-10-25-1.json",
+        "profile": "rover",
+        "mode": "approach",
+        "speed": 0.1,
+        "brake": 0.25,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.09435,
+            "displacement_mm": 27.075,
+            "zero_ms": 109.757,
+            "rest_ms": 1348.908,
+            "travel_mm": 18.379,
+            "initial_m": 1.067,
+            "first_m": 1.066528,
+            "min_m": 1.048621,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "rover-approach-10-50-1.json",
+        "profile": "rover",
+        "mode": "approach",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0953,
+            "displacement_mm": 18.431,
+            "zero_ms": 110.595,
+            "rest_ms": 813.26,
+            "travel_mm": 9.549,
+            "initial_m": 1.057,
+            "first_m": 1.056524,
+            "min_m": 1.047451,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "rover-approach-15-25-1.json",
+        "profile": "rover",
+        "mode": "approach",
+        "speed": 0.15,
+        "brake": 0.25,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.14035,
+            "displacement_mm": 59.643,
+            "zero_ms": 113.086,
+            "rest_ms": 2178.863,
+            "travel_mm": 40.252,
+            "initial_m": 1.1045,
+            "first_m": 1.103798,
+            "min_m": 1.064248,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "rover-approach-15-50-1.json",
+        "profile": "rover",
+        "mode": "approach",
+        "speed": 0.15,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "witness_stale",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1418,
+            "displacement_mm": 40.612,
+            "zero_ms": 132.038,
+            "rest_ms": 1120.83,
+            "travel_mm": 21.222,
+            "initial_m": 1.082,
+            "first_m": 1.080589,
+            "min_m": 1.060778,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "rover-approach-6-25-1.json",
+        "profile": "rover",
+        "mode": "approach",
+        "speed": 0.06,
+        "brake": 0.25,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.06,
+            "displacement_mm": 22.74,
+            "zero_ms": 716.423,
+            "rest_ms": 1581.927,
+            "travel_mm": 19.519,
+            "initial_m": 1.0442,
+            "first_m": 1.04391,
+            "min_m": 1.024681,
+            "held": true,
+            "boundary": true,
+            "limit_m": 1.0322,
+            "veto_m": 1.031911,
+            "from_veto_mm": 7.23,
+            "sim_rest_ms": 255.0
+          }
+        ]
+      },
+      {
+        "file": "rover-approach-6-50-1.json",
+        "profile": "rover",
+        "mode": "approach",
+        "speed": 0.06,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.06,
+            "displacement_mm": 19.079,
+            "zero_ms": 710.965,
+            "rest_ms": 1179.555,
+            "travel_mm": 15.916,
+            "initial_m": 1.0406,
+            "first_m": 1.040313,
+            "min_m": 1.024684,
+            "held": true,
+            "boundary": true,
+            "limit_m": 1.0286,
+            "veto_m": 1.028314,
+            "from_veto_mm": 3.63,
+            "sim_rest_ms": 140.0
+          }
+        ]
+      },
+      {
+        "file": "rover-beside-1.json",
+        "profile": "rover",
+        "mode": "beside",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0824,
+            "displacement_mm": 13.777
+          },
+          {
+            "name": "beside",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "gap": 11.893396,
+            "peak_mps": 0.0728,
+            "displacement_mm": 10.805
+          }
+        ]
+      },
+      {
+        "file": "rover-drive_unplugged-1.json",
+        "profile": "rover",
+        "mode": "drive_unplugged",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "drive_unplugged",
+            "status": "hazard_stop",
+            "reason": "drive_start_unconfirmed",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0,
+            "displacement_mm": 0.0
+          }
+        ]
+      },
+      {
+        "file": "rover-edge-1.json",
+        "profile": "rover",
+        "mode": "edge",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0918,
+            "displacement_mm": 17.112
+          },
+          {
+            "name": "edge",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.76216
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0893,
+            "displacement_mm": 16.2
+          }
+        ]
+      },
+      {
+        "file": "rover-emergency-1.json",
+        "profile": "rover",
+        "mode": "emergency",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "emergency",
+            "status": "hazard_stop",
+            "reason": "operator_stop",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0953,
+            "displacement_mm": 18.431,
+            "zero_ms": 3.344,
+            "rest_ms": 780.66,
+            "travel_mm": 9.549
+          }
+        ]
+      },
+      {
+        "file": "rover-feedback_unplugged-1.json",
+        "profile": "rover",
+        "mode": "feedback_unplugged",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "feedback_unplugged",
+            "status": "hazard_stop",
+            "reason": "drive_feedback_stale",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 21.499,
+            "zero_ms": 165.384,
+            "rest_ms": 940.385,
+            "travel_mm": 12.617
+          }
+        ]
+      },
+      {
+        "file": "rover-front-1.json",
+        "profile": "rover",
+        "mode": "front",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0935,
+            "displacement_mm": 17.86
+          },
+          {
+            "name": "front",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.76216
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0659,
+            "displacement_mm": 8.844
+          }
+        ]
+      },
+      {
+        "file": "rover-hidden-1.json",
+        "profile": "rover",
+        "mode": "hidden",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0935,
+            "displacement_mm": 17.86
+          },
+          {
+            "name": "hidden",
+            "status": "hazard_stop",
+            "reason": "zone_occupied",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.0
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0728,
+            "displacement_mm": 10.804
+          }
+        ]
+      },
+      {
+        "file": "rover-intrusion-1.json",
+        "profile": "rover",
+        "mode": "intrusion",
+        "speed": 0.15,
+        "brake": 0.25,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "intrusion",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.144,
+            "displacement_mm": 62.64,
+            "zero_ms": 139.72,
+            "rest_ms": 2091.228,
+            "travel_mm": 42.548,
+            "initial_m": 1.02,
+            "first_m": 1.019285,
+            "min_m": 0.977452,
+            "held": false,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "rover-monitor_loss-1.json",
+        "profile": "rover",
+        "mode": "monitor_loss",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "monitor_loss",
+            "status": "error",
+            "reason": "zero_publish_failed",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0953,
+            "displacement_mm": 18.431,
+            "zero_ms": 87.216,
+            "rest_ms": 783.879,
+            "travel_mm": 9.549
+          }
+        ]
+      },
+      {
+        "file": "rover-offset-851-1.json",
+        "profile": "rover",
+        "mode": "offset",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 851,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.093,
+            "displacement_mm": 17.671
+          },
+          {
+            "name": "offset",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.0
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0788,
+            "displacement_mm": 12.64
+          }
+        ]
+      },
+      {
+        "file": "rover-offset-852-1.json",
+        "profile": "rover",
+        "mode": "offset",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0833,
+            "displacement_mm": 14.111
+          },
+          {
+            "name": "offset",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.0
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0953,
+            "displacement_mm": 18.432
+          }
+        ]
+      },
+      {
+        "file": "rover-visible-1.json",
+        "profile": "rover",
+        "mode": "visible",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.093,
+            "displacement_mm": 17.671
+          },
+          {
+            "name": "visible",
+            "status": "hazard_stop",
+            "reason": "depth_inside_clearance",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.76216
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0723,
+            "displacement_mm": 10.658
+          }
+        ]
+      },
+      {
+        "file": "rover-visual_only-1.json",
+        "profile": "rover",
+        "mode": "visual_only",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "visual_only",
+            "status": "hazard_stop",
+            "reason": "startup_requires_operator",
+            "approved": false,
+            "starts": 0
+          }
+        ]
+      },
+      {
+        "file": "vacuum-approach-10-25-1.json",
+        "profile": "vacuum",
+        "mode": "approach",
+        "speed": 0.1,
+        "brake": 0.25,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.09755,
+            "displacement_mm": 28.812,
+            "zero_ms": 127.953,
+            "rest_ms": 1015.263,
+            "travel_mm": 19.929,
+            "initial_m": 1.067,
+            "first_m": 1.066035,
+            "min_m": 1.047071,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "vacuum-approach-10-50-1.json",
+        "profile": "vacuum",
+        "mode": "approach",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 31.399,
+            "zero_ms": 354.837,
+            "rest_ms": 827.271,
+            "travel_mm": 22.517,
+            "initial_m": 1.057,
+            "first_m": 1.056033,
+            "min_m": 1.034483,
+            "held": true,
+            "boundary": true,
+            "limit_m": 1.045,
+            "veto_m": 1.044533,
+            "from_veto_mm": 10.05,
+            "sim_rest_ms": 220.0
+          }
+        ]
+      },
+      {
+        "file": "vacuum-approach-15-25-1.json",
+        "profile": "vacuum",
+        "mode": "approach",
+        "speed": 0.15,
+        "brake": 0.25,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.14035,
+            "displacement_mm": 59.643,
+            "zero_ms": 127.567,
+            "rest_ms": 1429.139,
+            "travel_mm": 40.252,
+            "initial_m": 1.1045,
+            "first_m": 1.103798,
+            "min_m": 1.064248,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "vacuum-approach-15-50-1.json",
+        "profile": "vacuum",
+        "mode": "approach",
+        "speed": 0.15,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1408,
+            "displacement_mm": 40.044,
+            "zero_ms": 136.01,
+            "rest_ms": 803.5,
+            "travel_mm": 20.514,
+            "initial_m": 1.082,
+            "first_m": 1.081296,
+            "min_m": 1.061486,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "vacuum-approach-6-25-1.json",
+        "profile": "vacuum",
+        "mode": "approach",
+        "speed": 0.06,
+        "brake": 0.25,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0591,
+            "displacement_mm": 10.62,
+            "zero_ms": 114.491,
+            "rest_ms": 715.109,
+            "travel_mm": 7.457,
+            "initial_m": 1.0442,
+            "first_m": 1.043617,
+            "min_m": 1.036743,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "vacuum-approach-6-50-1.json",
+        "profile": "vacuum",
+        "mode": "approach",
+        "speed": 0.06,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "approach",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0585,
+            "displacement_mm": 7.08,
+            "zero_ms": 124.995,
+            "rest_ms": 433.559,
+            "travel_mm": 3.86,
+            "initial_m": 1.0406,
+            "first_m": 1.040018,
+            "min_m": 1.03674,
+            "held": true,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "vacuum-beside-1.json",
+        "profile": "vacuum",
+        "mode": "beside",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 25.499
+          },
+          {
+            "name": "beside",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "gap": 4.74725,
+            "peak_mps": 0.1,
+            "displacement_mm": 24.1
+          }
+        ]
+      },
+      {
+        "file": "vacuum-drive_unplugged-1.json",
+        "profile": "vacuum",
+        "mode": "drive_unplugged",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "drive_unplugged",
+            "status": "hazard_stop",
+            "reason": "drive_start_unconfirmed",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0,
+            "displacement_mm": 0.0
+          }
+        ]
+      },
+      {
+        "file": "vacuum-edge-1.json",
+        "profile": "vacuum",
+        "mode": "edge",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 25.699
+          },
+          {
+            "name": "edge",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.76216
+          },
+          {
+            "name": "recovered",
+            "status": "hazard_stop",
+            "reason": "server_trip",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0228,
+            "displacement_mm": 1.104,
+            "control_failed": true
+          }
+        ]
+      },
+      {
+        "file": "vacuum-emergency-1.json",
+        "profile": "vacuum",
+        "mode": "emergency",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "emergency",
+            "status": "hazard_stop",
+            "reason": "operator_stop",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0968,
+            "displacement_mm": 19.012,
+            "zero_ms": 7.18,
+            "rest_ms": 472.705,
+            "travel_mm": 10.129
+          }
+        ]
+      },
+      {
+        "file": "vacuum-feedback_unplugged-1.json",
+        "profile": "vacuum",
+        "mode": "feedback_unplugged",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "feedback_unplugged",
+            "status": "hazard_stop",
+            "reason": "drive_feedback_stale",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 28.999,
+            "zero_ms": 229.546,
+            "rest_ms": 755.799,
+            "travel_mm": 19.639
+          }
+        ]
+      },
+      {
+        "file": "vacuum-front-1.json",
+        "profile": "vacuum",
+        "mode": "front",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 22.299
+          },
+          {
+            "name": "front",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.76216
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 24.9
+          }
+        ]
+      },
+      {
+        "file": "vacuum-hidden-1.json",
+        "profile": "vacuum",
+        "mode": "hidden",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 26.199
+          },
+          {
+            "name": "hidden",
+            "status": "hazard_stop",
+            "reason": "zone_occupied",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.765751
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 23.8
+          }
+        ]
+      },
+      {
+        "file": "vacuum-intrusion-1.json",
+        "profile": "vacuum",
+        "mode": "intrusion",
+        "speed": 0.15,
+        "brake": 0.25,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "intrusion",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1445,
+            "displacement_mm": 63.075,
+            "zero_ms": 121.498,
+            "rest_ms": 1519.382,
+            "travel_mm": 43.545,
+            "initial_m": 1.02,
+            "first_m": 1.018578,
+            "min_m": 0.976455,
+            "held": false,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "file": "vacuum-monitor_loss-1.json",
+        "profile": "vacuum",
+        "mode": "monitor_loss",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "monitor_loss",
+            "status": "error",
+            "reason": "zero_publish_failed",
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.0968,
+            "displacement_mm": 19.012,
+            "zero_ms": 9.602,
+            "rest_ms": 454.643,
+            "travel_mm": 10.129
+          }
+        ]
+      },
+      {
+        "file": "vacuum-offset-851-1.json",
+        "profile": "vacuum",
+        "mode": "offset",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 851,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 26.499
+          },
+          {
+            "name": "offset",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.688034
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 24.9
+          }
+        ]
+      },
+      {
+        "file": "vacuum-offset-852-1.json",
+        "profile": "vacuum",
+        "mode": "offset",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 25.199
+          },
+          {
+            "name": "offset",
+            "status": "hazard_stop",
+            "reason": "braking_boundary",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.766751
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 23.6
+          }
+        ]
+      },
+      {
+        "file": "vacuum-visible-1.json",
+        "profile": "vacuum",
+        "mode": "visible",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "clear",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 23.099
+          },
+          {
+            "name": "visible",
+            "status": "hazard_stop",
+            "reason": "obstacle_inside_clearance",
+            "approved": false,
+            "starts": 0,
+            "gap": 0.76216
+          },
+          {
+            "name": "recovered",
+            "status": "completed",
+            "reason": null,
+            "approved": true,
+            "starts": 1,
+            "peak_mps": 0.1,
+            "displacement_mm": 25.0
+          }
+        ]
+      },
+      {
+        "file": "vacuum-visual_only-1.json",
+        "profile": "vacuum",
+        "mode": "visual_only",
+        "speed": 0.1,
+        "brake": 0.5,
+        "seed": 852,
+        "cases": [
+          {
+            "name": "visual_only",
+            "status": "hazard_stop",
+            "reason": "startup_requires_operator",
+            "approved": false,
+            "starts": 0
+          }
+        ]
+      }
+    ],
+    "incomplete": [],
+    "controls": 28,
+    "completed": 27,
+    "hazards": 12,
+    "shortfalls": [
+      "rover-intrusion-1.json",
+      "vacuum-intrusion-1.json"
+    ]
+  },
+  "fixed": {
+    "rows": [
+      {
+        "file": "rover-10-25-1.json",
+        "profile": "rover",
+        "speed": 0.1,
+        "brake": 0.25,
+        "initial": 1.071,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.0346,
+        "peak_mps": 0.1,
+        "reason": "server_trip",
+        "limit_m": 1.055,
+        "veto_m": 1.05465,
+        "from_veto_mm": 20.05,
+        "sim_rest_ms": 415.0
+      },
+      {
+        "file": "rover-10-50-1.json",
+        "profile": "rover",
+        "speed": 0.1,
+        "brake": 0.5,
+        "initial": 1.061,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.034601,
+        "peak_mps": 0.1,
+        "reason": "braking_boundary",
+        "limit_m": 1.045,
+        "veto_m": 1.04465,
+        "from_veto_mm": 10.05,
+        "sim_rest_ms": 220.0
+      },
+      {
+        "file": "rover-15-25-1.json",
+        "profile": "rover",
+        "speed": 0.15,
+        "brake": 0.25,
+        "initial": 1.121,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.0469,
+        "peak_mps": 0.15,
+        "reason": "server_trip",
+        "limit_m": 1.0925,
+        "veto_m": 1.091975,
+        "from_veto_mm": 45.075,
+        "sim_rest_ms": 615.0
+      },
+      {
+        "file": "rover-15-50-1.json",
+        "profile": "rover",
+        "speed": 0.15,
+        "brake": 0.5,
+        "initial": 1.0985,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.046901,
+        "peak_mps": 0.15,
+        "reason": "server_trip",
+        "limit_m": 1.07,
+        "veto_m": 1.069475,
+        "from_veto_mm": 22.575,
+        "sim_rest_ms": 320.0
+      },
+      {
+        "file": "rover-6-25-1.json",
+        "profile": "rover",
+        "speed": 0.06,
+        "brake": 0.25,
+        "initial": 1.0418,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.02488,
+        "peak_mps": 0.06,
+        "reason": "server_trip",
+        "limit_m": 1.0322,
+        "veto_m": 1.03211,
+        "from_veto_mm": 7.23,
+        "sim_rest_ms": 255.0
+      },
+      {
+        "file": "rover-6-50-1.json",
+        "profile": "rover",
+        "speed": 0.06,
+        "brake": 0.5,
+        "initial": 1.0382,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.024761,
+        "peak_mps": 0.06,
+        "reason": "server_trip",
+        "limit_m": 1.0286,
+        "veto_m": 1.02839,
+        "from_veto_mm": 3.63,
+        "sim_rest_ms": 140.0
+      },
+      {
+        "file": "rover-reserve-1.json",
+        "profile": "rover",
+        "speed": 0.03,
+        "brake": 0.25,
+        "initial": 1.02,
+        "mode": "reserve",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.017813,
+        "peak_mps": 0.0265,
+        "reason": "server_trip",
+        "limit_m": 1.0193,
+        "veto_m": 1.019285,
+        "from_veto_mm": 1.471,
+        "sim_rest_ms": 125.0
+      },
+      {
+        "file": "vacuum-10-25-1.json",
+        "profile": "vacuum",
+        "speed": 0.1,
+        "brake": 0.25,
+        "initial": 1.071,
+        "mode": "fixed",
+        "boundary": false,
+        "held": true,
+        "min_m": 1.0377,
+        "peak_mps": 0.1,
+        "reason": "server_trip"
+      },
+      {
+        "file": "vacuum-10-50-1.json",
+        "profile": "vacuum",
+        "speed": 0.1,
+        "brake": 0.5,
+        "initial": 1.061,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.0346,
+        "peak_mps": 0.1,
+        "reason": "server_trip",
+        "limit_m": 1.045,
+        "veto_m": 1.04465,
+        "from_veto_mm": 10.05,
+        "sim_rest_ms": 220.0
+      },
+      {
+        "file": "vacuum-15-25-1.json",
+        "profile": "vacuum",
+        "speed": 0.15,
+        "brake": 0.25,
+        "initial": 1.121,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.0469,
+        "peak_mps": 0.15,
+        "reason": "server_trip",
+        "limit_m": 1.0925,
+        "veto_m": 1.091975,
+        "from_veto_mm": 45.075,
+        "sim_rest_ms": 615.0
+      },
+      {
+        "file": "vacuum-15-50-1.json",
+        "profile": "vacuum",
+        "speed": 0.15,
+        "brake": 0.5,
+        "initial": 1.0985,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.0469,
+        "peak_mps": 0.15,
+        "reason": "server_trip",
+        "limit_m": 1.07,
+        "veto_m": 1.069475,
+        "from_veto_mm": 22.575,
+        "sim_rest_ms": 320.0
+      },
+      {
+        "file": "vacuum-6-25-1.json",
+        "profile": "vacuum",
+        "speed": 0.06,
+        "brake": 0.25,
+        "initial": 1.0418,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.02476,
+        "peak_mps": 0.06,
+        "reason": "server_trip",
+        "limit_m": 1.0322,
+        "veto_m": 1.03199,
+        "from_veto_mm": 7.23,
+        "sim_rest_ms": 255.0
+      },
+      {
+        "file": "vacuum-6-50-1.json",
+        "profile": "vacuum",
+        "speed": 0.06,
+        "brake": 0.5,
+        "initial": 1.0382,
+        "mode": "fixed",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.02476,
+        "peak_mps": 0.06,
+        "reason": "server_trip",
+        "limit_m": 1.0286,
+        "veto_m": 1.02839,
+        "from_veto_mm": 3.63,
+        "sim_rest_ms": 140.0
+      },
+      {
+        "file": "vacuum-reserve-1.json",
+        "profile": "vacuum",
+        "speed": 0.03,
+        "brake": 0.25,
+        "initial": 1.02,
+        "mode": "reserve",
+        "boundary": true,
+        "held": true,
+        "min_m": 1.017564,
+        "peak_mps": 0.028,
+        "reason": "server_trip",
+        "limit_m": 1.0193,
+        "veto_m": 1.019202,
+        "from_veto_mm": 1.639,
+        "sim_rest_ms": 130.0
+      }
+    ],
+    "incomplete": []
+  }
+}

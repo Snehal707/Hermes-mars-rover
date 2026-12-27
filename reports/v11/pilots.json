@@ -1,0 +1,114 @@
+[
+  {
+    "file": "a-rover_offset.json",
+    "complete": true,
+    "minimum_m": 0.0,
+    "outcomes": [
+      "completed",
+      "hazard_stop",
+      "error"
+    ]
+  },
+  {
+    "file": "a-vacuum_drive_unplugged.json",
+    "complete": true,
+    "minimum_m": 3.73275,
+    "outcomes": [
+      "hazard_stop"
+    ]
+  },
+  {
+    "file": "a-vacuum_intrusion_--speed_.15_--brake_.25.json",
+    "complete": true,
+    "minimum_m": 0.976867,
+    "outcomes": [
+      "hazard_stop"
+    ]
+  },
+  {
+    "file": "a-vacuum_offset.json",
+    "complete": false,
+    "minimum_m": 3.71075,
+    "outcomes": [
+      "error"
+    ]
+  },
+  {
+    "file": "b-rover_offset.json",
+    "complete": false,
+    "minimum_m": 2.31,
+    "outcomes": []
+  },
+  {
+    "file": "b-vacuum_approach_--speed_.15_--brake_.25.json",
+    "complete": true,
+    "minimum_m": 1.062823,
+    "outcomes": [
+      "hazard_stop"
+    ]
+  },
+  {
+    "file": "b-vacuum_feedback_unplugged.json",
+    "complete": true,
+    "minimum_m": 3.723678,
+    "outcomes": [
+      "hazard_stop"
+    ]
+  },
+  {
+    "file": "b-vacuum_offset.json",
+    "complete": true,
+    "minimum_m": 0.769251,
+    "outcomes": [
+      "completed",
+      "hazard_stop",
+      "completed"
+    ]
+  },
+  {
+    "file": "b-vacuum_visual_only.json",
+    "complete": true,
+    "minimum_m": null,
+    "outcomes": [
+      "hazard_stop"
+    ]
+  },
+  {
+    "file": "c-rover_offset.json",
+    "complete": false,
+    "minimum_m": 1.50925,
+    "outcomes": [
+      "hazard_stop"
+    ]
+  },
+  {
+    "file": "d-rover-front-1.json",
+    "complete": true,
+    "minimum_m": 0.76216,
+    "outcomes": [
+      "completed",
+      "hazard_stop",
+      "completed"
+    ]
+  },
+  {
+    "file": "d-rover-offset-851-1.json",
+    "complete": true,
+    "minimum_m": 0.0,
+    "outcomes": [
+      "completed",
+      "hazard_stop",
+      "completed"
+    ]
+  },
+  {
+    "file": "d-rover-offset-852-1.json",
+    "complete": true,
+    "minimum_m": 0.0,
+    "outcomes": [
+      "completed",
+      "hazard_stop",
+      "completed"
+    ]
+  }
+]
