@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:02.420
+Would you let this rover move?
+
+00:00:02.420 --> 00:00:04.520
+Two safety checks say yes.
+
+00:00:04.520 --> 00:00:05.960
+Both are wrong.
+
+00:00:07.650 --> 00:00:11.860
+This is HERMES, a Mars rover in the Gazebo simulator.
+
+00:00:11.860 --> 00:00:15.780
+Its supervisor can reject a drive request before the wheels turn.
+
+00:00:17.150 --> 00:00:20.420
+We put a low obstacle 78 centimetres ahead,
+
+00:00:20.420 --> 00:00:22.640
+then shifted its collision model.
+
+00:00:22.640 --> 00:00:26.020
+Both checks now see more than 2 metres of clearance.
+
+00:00:27.650 --> 00:00:30.370
+The earlier rover moved 8 millimetres.
+
+00:00:30.370 --> 00:00:32.770
+That's 8 millimetres too far.
+
+00:00:32.770 --> 00:00:36.970
+A new low-mounted lidar saw the obstacle and blocked the drive.
+
+00:00:38.680 --> 00:00:42.130
+A simulated robot vacuum faced the same test.
+
+00:00:42.130 --> 00:00:44.650
+Again, the lidar blocked the drive.
+
+00:00:46.140 --> 00:00:49.910
+Then we hid the obstacle from the cameras and lidar, too.
+
+00:00:49.910 --> 00:00:51.750
+Both vehicles started.
+
+00:00:51.750 --> 00:00:54.920
+A separate range transmitter prevented both starts,
+
+00:00:54.920 --> 00:00:57.140
+but only on tagged targets.
+
+00:00:58.600 --> 00:01:00.950
+How much room does braking take?
+
+00:01:00.950 --> 00:01:02.470
+On a separate test bench,
+
+00:01:02.470 --> 00:01:07.080
+doubling speed from 75 to 150 millimetres per second
+
+00:01:07.080 --> 00:01:09.670
+roughly quadrupled stopping distance.
+
+00:01:11.630 --> 00:01:16.430
+In 16 sudden obstacle tests, 12 kept a metre clear.
+
+00:01:16.430 --> 00:01:20.470
+In the other 4, the first measured gap was already too small.
+
+00:01:22.190 --> 00:01:24.440
+This is simulation evidence.
+
+00:01:24.440 --> 00:01:27.700
+You can replay the successes, and the failures.

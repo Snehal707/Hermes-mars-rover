@@ -342,7 +342,7 @@ def verify_case(d, c, index):
     return item
 
 
-def trial(d):
+def validate_streams(d):
     count, _ = frames(d)
     validate_fan(d)
     index = {r["seq"]: r for r in d["samples"]}
@@ -390,6 +390,11 @@ def trial(d):
                 and not check(r, e["monotonic_seconds"], r["target"], d["brake"]),
                 "unsafe permit",
             )
+    return index, count
+
+
+def trial(d):
+    index, count = validate_streams(d)
     items = [verify_case(d, c, index) for c in d["cases"]]
     cameras = 0
     if d.get("film"):

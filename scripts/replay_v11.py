@@ -351,6 +351,11 @@ def pilots():
 
 def fixed_trial(d):
     verify(d["complete"], "missing run")
+    return fixed_measurements(d)
+
+
+def fixed_measurements(d):
+    """Inspect a closed measurement stream. Lifecycle success is checked separately."""
     check_incidents(d["events"])
     index = samples(d)
     reserve = d["mode"] == "reserve"

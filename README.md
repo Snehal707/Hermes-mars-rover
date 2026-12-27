@@ -1,44 +1,33 @@
-# HERMES · Can a Mars rover keep a metre clear?
+# HERMES · When two sensors agree on the wrong distance
 
-**Drawerrr AI Mobility Safety Challenge · V13 · Gazebo simulation**
+**Drawerrr AI Mobility Safety Challenge · V14 · Gazebo simulation**
 
-[90-second demonstration](reports/v13/demo.mp4) · [Interactive replay](reports/v13/review.html) · [Safety case](AI_SAFETY_CASE_STUDY.md) · [Raw trials](reports/v13/trials/) · [Engineering protocol](docs/V13_PROTOCOL.md)
+[Watch the narrated 90-second demo](reports/v14/demo.mp4) · [Interactive comparisons](reports/v14/review.html) · [Safety case](AI_SAFETY_CASE_STUDY.md) · [Evidence ledger](reports/v14/audit.json) · [Protocol](docs/V14_PROTOCOL.md)
 
-A rover is moving when an obstacle crosses its path. The safety system has to decide when to brake, hold the stop if the operator is away and still let a clear drive finish.
+A Mars rover is asked to drive forward. A low obstacle sits **0.78 m** away, inside a one-metre safety boundary. Its simulated collision surface is incorrectly registered at **2.38 m**. Two safety checks share that incorrect measurement.
 
-In [dynamic13](reports/v13/trials/dynamic13-1.json.gz), the new side-range check tripped while the rover was moving. The chassis and all six wheels reached confirmed rest **50 ms before the first observed corridor entry** in simulation time. In [dynamic01](reports/v13/trials/dynamic01-2.json.gz), the test obstacle entered inside the one-metre boundary after the rover stopped. That still counts as a breach.
+With the v13 controller the rover moved 8.05 mm. A low-mounted lidar in the new controller refused the same request before forward output. The vacuum comparison under Earth gravity reproduced the difference. Both untagged vehicles still moved when the rendered surface disappeared as well. A separate cooperative range signal stopped both tagged cases.
 
-[![Gazebo exterior, onboard RGB, depth and measured rover motion](reports/v13/preview.png)](reports/v13/review.html)
+## Replay offline
 
-## Results from the current rover profile
-
-| Test | Recorded result |
-|---|---|
-| Hazardous starts in the control campaign | 18/18 blocked before motion |
-| Intended clear and recovery requests in that campaign | 48/48 completed with measured rest |
-| Monitor killed during verified motion | 100 stopped, 0 late forward deliveries |
-| Worst observed host delay after the kill request | 151.027 ms to downstream zero, 549.805 ms to confirmed rest |
-| Sudden appearances holding at least 1 m | 20/25 |
-| Lateral crossings holding at least 1 m | 20/25 |
-
-The monitor losses are fresh **v13** runs. We kept 20 unsuccessful or interrupted monitor attempts. A WSL restart erased some temporary logs. Those observations are excluded, and the replacement runs have new evidence. [See recording history](docs/V13_PROTOCOL.md#recording-history-and-missing-data).
-
-A separate vacuum study confirmed 27/30 intended safe requests in completed scenarios under Earth gravity. It retained the one-metre gap in all three lateral crossings and breached it in all three sudden placements at exactly 1.000 m. [Inspect all groups and retries](reports/v13/audit.json).
-
-## Replay in one command
-
-From the extracted submission or v13 checkout, run this command with Python 3.12.
+Extract the submission and run this command from its root with Python 3.12.
 
 ```bash
 python3 scripts/replay.py
 ```
 
-Replay runs offline with the standard library. It verifies the evidence, including the failures. Use `--json` for machine-readable output. Use `--strict` to return exit code 2 for retained safety or availability failures.
+The replay uses the standard library and checks earlier campaigns too. A successful replay reproduces recorded failures. Use `--strict` for a nonzero exit on retained failures, or `--json` for machine-readable results. Open [the viewer](reports/v14/review.html) from the extracted files. GitHub source view does not execute the HTML.
 
-Open [reports/v13/review.html](reports/v13/review.html) locally for the interactive version. GitHub's source view does not execute HTML. Select **Braking** to compare entry and rest, **Operator** to practice the recovery sequence or **Evidence** to filter for breaches and incomplete runs. [Video captions](reports/v13/demo.vtt) are included.
+| Evidence | Observed outcome |
+|---|---|
+| Matched untagged hazards across both bodies | V13 blocked 6/10. V14 blocked 8/10 |
+| Tagged, optically hidden hazards with wrong collision data | 2/2 blocked by a separate simulated range signal |
+| Lost tag signal during motion | Both completed runs stopped. An earlier attempt was already braking at the first recorded trip and remains excluded |
+| V14 intended clear, nearby and recovery requests | Rover 10/12 and vacuum 28/30 confirmed, for 38/42 overall |
+| Sudden placements while moving | 12/16 retained 1 m. All four programmed at exactly 1 m breached it |
+| Separate fixed-target brake bench | 24 speed, body and brake combinations reached the geometry veto and held 1 m. One additional recording stopped early |
+| Coverage | 84 conditions, 85 finished recordings, 29 incomplete attempts, four separate pilots |
 
-## Scope
+The operating controller retains its conservative speed checks. The faster tests use a separate Gazebo bench. The new optical channel shares the renderer. The cooperative model requires a transmitter on the hazard and uses simulated endpoints. These experiments do not establish physical braking, human response times or safety around arbitrary objects.
 
-The experiments use scripted requests at the AI drive boundary. The additional range model can detect some obstacles hidden from rendered sensors because it uses simulator collision data. It shares that dependency with the final guard. The measurements do not establish physical braking performance, human response times or safety outside the tested worlds.
-
-[Original Nous Research project](https://github.com/Snehal707/Hermes-mars-rover/tree/main) · [Archived v12 case and previous studies](CASE_STUDY_V12.md) · [Reproduce the simulation and film](docs/V13_PROTOCOL.md)
+[Raw v14 trials](reports/v14/trials/) · [V13 cameras and operator handoff](reports/v13/review.html) · [V13 monitor-loss study](CASE_STUDY_V13.md) · [Original Nous Research project](https://github.com/Snehal707/Hermes-mars-rover/tree/main)

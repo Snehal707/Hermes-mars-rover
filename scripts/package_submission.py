@@ -39,9 +39,9 @@ def snapshot():
         require(path.resolve() == path and path.is_file(), name)
         data = path.read_bytes()
         require(hashlib.sha256(data).hexdigest() == digest, f"Unexpected content in {name}")
-        if path.suffix not in {".jpg", ".png", ".mp4"} and name != "reports/v13/narration.mp3":
+        if path.suffix not in {".jpg", ".png", ".mp4"} and name not in {"reports/v13/narration.mp3", "reports/v14/narration.mp3"}:
             if path.suffix == ".gz":
-                require(name.startswith(("reports/v12/", "reports/v13/trials/")) and name.endswith(".json.gz"), name)
+                require(name.startswith(("reports/v12/", "reports/v13/trials/", "reports/v14/trials/", "reports/v14/pilots/")) and name.endswith(".json.gz"), name)
                 record = json.loads(gzip.decompress(data))
                 # Check raw camera pixels by fixed shape and digest. Scan all JSON metadata.
                 for key, payload in record.pop("frames", {}).items():

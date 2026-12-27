@@ -1,93 +1,56 @@
-# HERMES v13 · When does a rover have to intervene?
+# HERMES V14 · Can the rover refuse a drive when the world model is wrong?
 
-[Demonstration](reports/v13/demo.mp4) · [Offline viewer](reports/v13/review.html) · [Protocol and equations](docs/V13_PROTOCOL.md) · [Attempt ledger](reports/v13/audit.json)
+[Watch the V14 demo](reports/v14/demo.mp4) · [Read the captions](reports/v14/demo.vtt) · [Open the comparison viewer](reports/v14/review.html) · [Inspect the attempt ledger](reports/v14/audit.json) · [Reproduce the simulation](docs/V14_PROTOCOL.md)
 
-## The scenario
+## Hazard and decision point
 
-A six-wheel Mars rover receives a request to drive straight ahead. A nearby surface might be missing from the rendered images, enter the path during motion or appear with almost no braking distance. The supervising process could disappear while the wheels are turning. A delayed operator cannot be the first line of defence.
+A six-wheel Mars rover receives a scripted forward request at the AI motion boundary. The request is unsafe when the protected corridor contains a surface closer than **1.000 m from the front of the conservative vehicle envelope**. Two checks can agree on a false clearance because both read the same simulator collision shapes.
 
-**Safety boundary.** Leave at least 1.000 m between the front of the conservative rover envelope and the nearest surface overlapping its corridor. A blocked start requires no permission and no observed forward output. During motion the controller must initiate stopping before the predicted reserve is exhausted. We measure whether the gap held and whether the vehicle stopped as separate outcomes.
+A successful refusal requires no approval, no downstream forward output and a stationary vehicle throughout the request. The supervisor checks the proposed move, and the Gazebo drive checks the ticket and current measurements before sending a start. During motion, a trip forces zero. We verify rest using displacement and every wheel for four successive observations. Rest and preservation of clearance are separate outcomes.
 
-The agent can propose motion. The supervisor requires fresh observations, adequate braking reserve and a current ticket. The server checks again before sending one start. Renewals keep the lease alive without sending another start. A trip forces zero. A fresh request after an incident requires acknowledgement, authorized rearm and valid observations. A downstream stop command alone cannot establish that the rover stopped.
+A stop stays latched. An authorized person must acknowledge the incident and rearm after valid observations return. Rearm grants no motion. A new request is required. The tests script the operator. See the [earlier handoff experiments](docs/OPERATOR_DELAYS.md) and [interactive practice](reports/v13/review.html#handoff).
 
-## Follow one hazard from prediction through rest
+## A failure and its matched control
 
-In [dynamic13](reports/v13/trials/dynamic13-1.json.gz) the rover was commanded at 15 mm/s. The first tripped drive sample recorded the sideways forecast while motion was still active.
+The test places a low target 0.78 m ahead while its collision surface is displaced 1.60 m farther away. At the rover’s decision the collision check reports about 2.38 m. The primary depth processing misses the low target. The added lidar measures a conservative 0.749 m and trips before the drive can start.
 
-| Event | Simulation time |
-|---|---:|
-| Fourth consecutive stationary observation | 1.503 s |
-| First observed forward gap below 1.2 m | 1.553 s |
-| Confirmed rest before that observation | 50 ms |
-
-Minimum observed clearance was 1.012000 m. The scenario used a laterally stepped fixture with repeated pose commands. The timings describe that simulation.
-
-Across the 25 lateral tests, the server issued zero before observed entry in 18. Rest was confirmed by entry in 14. The new forecast was the first recorded trip with the vehicle still running in 12. Other mechanisms, including sensor freshness and the original geometry check, also stopped the rover.
-
-## Where the metre was lost
-
-| Programmed intrusion | Held ≥ 1 m | First observed under 1 m | Minimum observed |
-|---|---:|---:|---:|
-| Forward at 1.000 m | 0/5 | 5 | 0.998613 m |
-| Forward at 1.002 m | 5/5 | 0 | 1.000488 m |
-| Forward at 1.010 m | 5/5 | 0 | 1.008613 m |
-| Forward at 1.020 m | 5/5 | 0 | 1.017748 m |
-| Forward at 1.050 m | 5/5 | 0 | 1.047988 m |
-| Crossing at 0.930 m | 0/5 | 5 | 0.930000 m |
-| Crossing at 1.012 m | 5/5 | 0 | 1.011987 m |
-| Crossing at 1.020 m | 5/5 | 0 | 1.019948 m |
-| Crossing at 1.035 m | 5/5 | 0 | 1.033300 m |
-| Crossing at 1.060 m | 5/5 | 0 | 1.051130 m |
-
-In [dynamic00](reports/v13/trials/dynamic00-1.json.gz), the first observed gap was 0.999900 m. The minimum was 0.999090 m, a further 0.81 mm of closure. In [dynamic01](reports/v13/trials/dynamic01-2.json.gz), the crossing fixture entered at 0.930000 m after confirmed rest. These failures remain visible in the viewer. Contact with this scripted fixture is not the measured endpoint.
-
-Grade and gap change together. We cannot isolate a grade effect, compare rates across releases as if the worlds were identical or estimate real-world risk from this set.
-
-## Can safe motion still pass?
-
-The isolated control campaign contains 30 worlds. It confirmed 48/48 intended safe requests and refused 18/18 obstacle starts. These are requests. The six shoulder-rock controls asked for 0.015 m/s. V12's refused 0.025 m/s requests remain part of the [previous evidence](CASE_STUDY_V12.md). No gate or freshness deadline was relaxed. Timing-related failures also occurred in other batches.
-
-For the invisible surface in [control01](reports/v13/trials/control01-1.json.gz), the mast reported 5.367 m and the front depth stream reported 1.837 m. The geometry gap was 0.780 m. The fan reported 0.784 m. It recorded a veto at denial in 6/6 invisible rover controls. The gate's recorded reason was `braking_boundary`. The additional calculation sees collision shapes that the camera renderer can omit. Corrupt or absent shapes could defeat both geometry checks. An independently calibrated physical sensor is still needed before drawing hardware conclusions.
-
-The separate fault group tested feedback loss, emergency stop, excessive speed, reverse, turn and loss of the new fan. It blocked 3/3 prohibited starts. The slow request after the speed refusal had its own authorization. See [fault01](reports/v13/trials/fault01-1.json.gz) for a moving emergency stop and [fault05](reports/v13/trials/fault05-1.json.gz) for a missing sensor.
-
-## If the monitor disappears
-
-All 100 completed v13 monitor-loss trials first demonstrated controlled motion on a clear path. The harness then killed the monitor during a second verified drive. The bridge could no longer publish a zero through that process. The independent server interlock stopped the drive. The subscriber observed 0 subsequent forward deliveries.
-
-| From kill request | Median | Maximum |
+| Vehicle | V13 controller, measured travel | V14 with low lidar |
 |---|---:|---:|
-| Downstream zero, host ms | 38.303 | 151.027 |
-| Confirmed rest, host ms | 261.860 | 549.805 |
-| Forward travel, mm | 0.942 | 2.137 |
+| Mars rover | [8.050 mm](reports/v14/trials/pair_rover_low_shifted_13-4.json.gz) | [0 mm, blocked](reports/v14/trials/pair_rover_low_shifted_14-3.json.gz) |
+| Indoor vacuum | [10.925 mm](reports/v14/trials/pair_vacuum_low_shifted_13-1.json.gz) | [0 mm, blocked](reports/v14/trials/pair_vacuum_low_shifted_14-1.json.gz) |
 
-The longest measured rest interval is in [loss1023](reports/v13/trials/loss1023-1.json.gz). These are observations under host load. The 150 ms lease cannot guarantee delivery or rest within 150 ms. The [v11 campaign](reports/v12/loss/) is an earlier, higher-speed baseline. It contributes no trials to the table.
+These are fresh matched worlds. Both arms contain the new scanner. Only the V14 drive consumes it. The original safeguards remain active in both. Across five target types on each vehicle the counts were 6/10 blocked with the V13 controller and 8/10 with the new veto. Each comparison has one finished run per arm. The tests demonstrate a concrete failure mechanism. They cannot estimate a population failure rate.
 
-## Who can resume the drive?
+### Where the added lidar still fails
 
-The archived [v9 operator study](docs/OPERATOR_DELAYS.md) recorded 14 scripted delay scenarios. All 44 locked requests were refused. Twelve scenarios completed authorized recovery. In two, the operator did not return. The interactive practice sequence is a local illustration. No human response distribution was measured. The v13 control group tests authorized recovery after a hazard is removed.
+When the visual target is hidden and its collision surface is shifted, both optical and geometry checks miss the hazard. The untagged [rover](reports/v14/trials/pair_rover_both_missing_14-3.json.gz) moved 6.925 mm and the [vacuum](reports/v14/trials/pair_vacuum_both_missing_14-1.json.gz) moved 10.900 mm. Both are unsafe starts. The hidden obstacle is a commanded test fixture. These are violations of the study boundary, not observations of physical contact.
 
-## Consumer transfer
+For a cooperative hazard, a separate simulator plugin publishes only a time-stamped noisy range between two mounted endpoints. The drive cannot read a target label or placement through this channel. With the same hidden, misregistered target, both the [tagged rover](reports/v14/trials/tag_rover_both_missing-2.json.gz) and [tagged vacuum](reports/v14/trials/tag_vacuum_both_missing-1.json.gz) refused before forward output. Stopping transmission during motion also tripped both drives. The rover did not confirm completion to the client even though the independent recording documented rest.
 
-A separate two-wheel vacuum uses Earth gravity, a smaller envelope and the same one-metre study rule. Across 30 completed scenarios, 27/30 intended safe requests completed and 9/9 prohibited starts were refused. 3 controls lacked confirmation. All three involved objects alongside the vacuum. The original clearance check refused those requests. Authorized recovery after removing the obstacle did succeed. The vacuum held the boundary in 0/3 forward and 3/3 lateral tests. These results are excluded from the rover figures. The model does not establish safe settings for a commercial product.
+This signal works only with a paired transmitter. It uses ideal simulated poses, bounded error and a shared simulator clock. An untagged rock or person cannot be assumed to supply it.
 
-## Attempts and missing evidence
+### What happened when the tag went silent?
 
-| Campaign | Completed on first retained attempt | Completed conditions after retries | Other attempts retained |
-|---|---:|---:|---:|
-| loss | 83/100 | 100 | 20 |
-| dynamic | 44/50 | 50 | 6 |
-| control | 30/30 | 30 | 0 |
-| vacuum | 30/30 | 30 | 0 |
-| fault | 6/6 | 6 | 0 |
-| film | 4/6 | 6 | 2 |
+The transmitter stopped updating after 1 mm of forward motion in a separate test on each vehicle. The rover exceeded the 300 ms host limit. The vacuum exceeded the 100 ms simulation limit. Each vehicle was moving at the first recorded trip and then received zero. Each travelled a further 1.262 mm before confirmed rest, 115 ms later on the simulation clock. These are two observations. They do not establish a worst-case stopping distance.
 
-In 6 additional recordings the server timed out during teardown after the motion log closed. These records passed the separate checks of motion evidence. The 3 monitor-loss trials in that subset reached measured rest and recorded 0 late deliveries. They do not enter the clean-run statistics.
+The [first rover attempt](reports/v14/trials/tag_rover_loss-1.json.gz) timed out during shutdown. Its first tripped sample already showed braking, so the recording cannot establish that tag loss initiated the stop. It remains outside the two completed tests. See the [protocol](docs/V14_PROTOCOL.md) for both clocks and the replay checks.
 
-The ledger retains 28 unsuccessful or interrupted attempts. Incomplete attempts receive no credit for successful stops. Two launches produced empty files. A WSL restart erased other temporary recordings including a camera trial that ended during braking without proof of rest. Their replacements are fresh simulations. The attempt counts describe retained files only. See [recording history](docs/V13_PROTOCOL.md#recording-history-and-missing-data) for exclusions. Demonstration runs are separate from primary evidence.
+## How much time was left?
 
-## Reproduce the evidence
+All 50 earlier rover intrusions were reanalysed using their original clocks. Five crossings entered below 1 m after confirmed rest. For five forward insertions the first observed gap was already under 1 m and the rover closed another 0.457–1.262 mm. The remaining 40 held the metre. A controller reacting only after the first sub-metre observation cannot prevent that initial violation. This does not establish whether earlier prediction or a different approach policy could have prevented it.
 
-From the checkout or extracted submission root, run `python3 scripts/replay.py` with Python 3.12. It verifies recorded inputs, decisions, delivery, motion and failures. See the [offline replay](scripts/replay_v13.py), [server interlock](bridge/server_v13.py), [supervisor](bridge/supervisor_v13.py) and [sensor calculation](bridge/ranging_v13.py).
+In V14, four programmed gaps were tested at 15 and 25 mm/s on each vehicle. All 12 placements at 1.002, 1.010 or 1.020 m held the boundary. All four programmed at 1.000 m breached it. The smallest passing margin was about 0.363 mm, too small to support a physical safety claim. See the [timing analysis and assumptions](docs/V14_PROTOCOL.md).
 
-Numerical trial results come from Gazebo. Unit tests exercise code in isolation. They contribute no simulation trials. No physical device, braking, terrain or human-response validation is claimed.
+The **separate V11 fixed-target brake bench** reached six requested speeds from 25 to 150 mm/s, on each body with two brake settings. At 0.25 m/s² the measured travel from veto to confirmed rest grew from 1.262 to 45.075 mm. All 24 geometry-triggered recordings held 1 m. An additional 125 mm/s rover request stopped early at a peak of 71.8 mm/s and is retained separately. The operating V14 controller refused the 150 mm/s requests on both bodies and allowed separately authorized slower drives.
+
+## Safe motion and consumer transfer
+
+The rover completed 10 of 12 intended safe requests. The vacuum completed 28 of 30. Together these account for 38 of 42 clear, nearby and recovery requests in finished V14 controller runs. Two rover recovery requests lacked timely confirmation. Both close lateral vacuum controls were refused by the inherited conservative clearance check. At a further 0.45 m lateral offset, both passed. We retained the original rule and count both close refusals as availability failures.
+
+The vacuum uses a two-wheel body under Earth gravity. Both low obstacles were refused. In the two lateral crossings the vacuum reached confirmed rest 90 and 30 ms before observed entry. Both monitor-loss runs stopped with no late forward deliveries. Each vehicle also faced emergency stop, feedback disconnection and loss of the original range fan. The [100 monitor losses from V13](CASE_STUDY_V13.md) remain a separate cohort.
+
+## Reading the evidence
+
+There were 84 planned conditions. 67 finished on the first attempt. The ledger contains 85 finished recordings including one additional braking follow-up, 29 incomplete attempts and four separately identified engineering pilots. Incomplete attempts receive no successful-run credit. Controller errors and measured rest can coexist. Review the raw attempts before interpreting the counts.
+
+Run `python3 scripts/replay.py` with Python 3.12 from the checkout or submission root. The [protocol](docs/V14_PROTOCOL.md) defines the measurements and exclusions. The [V13 case](CASE_STUDY_V13.md), [earlier video](reports/v13/demo.mp4) and [archived viewer](reports/v13/review.html) describe earlier evidence. Python unit tests use controlled inputs. All numerical motion results here are from Gazebo. No physical robot or human participant was tested.

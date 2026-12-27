@@ -1,0 +1,300 @@
+{
+  "B": {
+    "hash": "4f4f5b7c5a85dcd32737c168efdae7d63ddb5a2974b2523c9f75ec466cdaf0b5",
+    "cut": [
+      0,
+      5.54,
+      13.9,
+      23,
+      32.55,
+      38.78,
+      50,
+      61.25,
+      70.3,
+      76.08
+    ],
+    "start": [
+      0,
+      7,
+      16.5,
+      27,
+      38,
+      45.5,
+      58,
+      71,
+      81.5,
+      90
+    ],
+    "lines": [
+      [
+        [
+          0,
+          "Would you let this rover move?"
+        ],
+        [
+          2,
+          "Two safety checks say yes."
+        ],
+        [
+          4.1,
+          "Both are wrong."
+        ]
+      ],
+      [
+        [
+          5.77,
+          "This is HERMES, a Mars rover in the Gazebo simulator."
+        ],
+        [
+          9.98,
+          "Its supervisor can reject a drive request before the wheels turn."
+        ]
+      ],
+      [
+        [
+          14.13,
+          "We put a low obstacle 78 centimetres ahead,"
+        ],
+        [
+          17.4,
+          "then shifted its collision model."
+        ],
+        [
+          19.62,
+          "Both checks now see more than 2 metres of clearance."
+        ]
+      ],
+      [
+        [
+          23.23,
+          "The earlier rover moved 8 millimetres."
+        ],
+        [
+          25.95,
+          "That's 8 millimetres too far."
+        ],
+        [
+          28.35,
+          "A new low-mounted lidar saw the obstacle and blocked the drive."
+        ]
+      ],
+      [
+        [
+          32.81,
+          "A simulated robot vacuum faced the same test."
+        ],
+        [
+          36.26,
+          "Again, the lidar blocked the drive."
+        ]
+      ],
+      [
+        [
+          39,
+          "Then we hid the obstacle from the cameras and lidar, too."
+        ],
+        [
+          42.77,
+          "Both vehicles started."
+        ],
+        [
+          44.61,
+          "A separate range transmitter prevented both starts,"
+        ],
+        [
+          47.78,
+          "but only on tagged targets."
+        ]
+      ],
+      [
+        [
+          50.18,
+          "How much room does braking take?"
+        ],
+        [
+          52.53,
+          "On a separate test bench,"
+        ],
+        [
+          54.05,
+          "doubling speed from 75 to 150 millimetres per second"
+        ],
+        [
+          58.66,
+          "roughly quadrupled stopping distance."
+        ]
+      ],
+      [
+        [
+          61.46,
+          "In 16 sudden obstacle tests, 12 kept a metre clear."
+        ],
+        [
+          66.26,
+          "In the other 4, the first measured gap was already too small."
+        ]
+      ],
+      [
+        [
+          70.57,
+          "This is simulation evidence."
+        ],
+        [
+          72.82,
+          "You can replay the successes, and the failures."
+        ]
+      ]
+    ]
+  },
+  "A": {
+    "hash": "567da31ed6e6a4d76a83b5d571a90fe8bef38cc0ace67a1269f29392ede4ca87",
+    "cut": [
+      0,
+      7.9,
+      16.75,
+      25.96,
+      36.14,
+      40.63,
+      51.87,
+      63.7,
+      72.62,
+      78.4
+    ],
+    "start": [
+      0,
+      9,
+      19,
+      29.5,
+      41,
+      46.5,
+      59,
+      72,
+      82,
+      90
+    ],
+    "lines": [
+      [
+        [
+          0,
+          "Two safety checks agree."
+        ],
+        [
+          1.72,
+          "The path is clear."
+        ],
+        [
+          3.21,
+          "But there's an obstacle less than a metre ahead."
+        ],
+        [
+          6.08,
+          "Would you let this rover move?"
+        ]
+      ],
+      [
+        [
+          8.38,
+          "This is HERMES, a Mars rover in the Gazebo simulator."
+        ],
+        [
+          12.5,
+          "Every drive request has to pass a safety check before the wheels can turn."
+        ]
+      ],
+      [
+        [
+          17,
+          "We put a low obstacle 78 centimetres ahead,"
+        ],
+        [
+          20.23,
+          "then shifted its collision model."
+        ],
+        [
+          22.52,
+          "Both checks now see more than 2 metres of clearance."
+        ]
+      ],
+      [
+        [
+          26.19,
+          "The earlier rover moved 8 millimetres."
+        ],
+        [
+          28.91,
+          "Even that small start broke our rule."
+        ],
+        [
+          31.86,
+          "A new low-mounted lidar saw the obstacle and blocked the drive."
+        ]
+      ],
+      [
+        [
+          36.35,
+          "We repeated the test on a simulated robot vacuum."
+        ],
+        [
+          39.56,
+          "Same result."
+        ]
+      ],
+      [
+        [
+          40.88,
+          "Then we hid the obstacle from the cameras and lidar, too."
+        ],
+        [
+          44.71,
+          "Both vehicles started."
+        ],
+        [
+          46.51,
+          "A separate range transmitter prevented both starts,"
+        ],
+        [
+          49.55,
+          "but only on tagged targets."
+        ]
+      ],
+      [
+        [
+          52.21,
+          "How much room does braking take?"
+        ],
+        [
+          54.81,
+          "On a separate test bench,"
+        ],
+        [
+          56.39,
+          "doubling speed from 75 to 150 millimetres per second"
+        ],
+        [
+          61.13,
+          "roughly quadrupled stopping distance."
+        ]
+      ],
+      [
+        [
+          63.92,
+          "In 16 sudden obstacle tests, 12 kept a metre clear."
+        ],
+        [
+          68.57,
+          "In the other 4, the first measured gap was already too small."
+        ]
+      ],
+      [
+        [
+          72.92,
+          "These are simulation results."
+        ],
+        [
+          75.11,
+          "Replay every decision, including the failures."
+        ]
+      ]
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-"""Re-run the v6 through v13 checks on recorded Gazebo inputs. No network or third-party modules."""
+"""Re-run the v6 through v14 checks on recorded Gazebo inputs. No network or third-party modules."""
 import argparse
 import hashlib
 import json
@@ -350,6 +350,10 @@ def main():
         path = ROOT / name
         verify(path.resolve().is_relative_to(ROOT) and path.is_file() and digest(path) == expected,
                f"Submission mismatch in {name}")
+    from scripts.replay_v14 import report as report_v14
+    v14 = report_v14()
+    verify(v14 == read(ROOT/"reports/v14/audit.json"), "v14 audit mismatch")
+    latest = v14["summary"]
     from scripts.replay_v13 import audit as audit_v13, summary as summary_v13
     v13 = audit_v13()
     verify(v13 == read(ROOT/"reports/v13/audit.json"), "v13 audit mismatch")
@@ -389,8 +393,18 @@ def main():
     counts = summary["counts"]
     t = score["totals"]
     if args.json:
-        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9, v10=v10, v11=v11, v12=v12, v13=v13, v13_stats=v13_stats), indent=2, allow_nan=False))
+        print(json.dumps(dict(v6=score, v7=summary, monitor_loss=loss, v8=v8, v9=v9, v10=v10, v11=v11, v12=v12, v13=v13, v13_stats=v13_stats, v14=v14), indent=2, allow_nan=False))
     else:
+        print(f"V14 · {latest['completed']} completed Gazebo recordings, {latest['incomplete']} incomplete attempts")
+        print(f"Matched hazards blocked by v13 {latest['baseline_blocked']}/{latest['baseline_exposures']}, "
+              f"by v14 {latest['untagged_blocked']}/{latest['untagged_exposures']}. "
+              f"Separate tagged denials {latest['tagged_blocked']}/{latest['tagged_exposures']}. "
+              f"Moving tag-loss stops {latest['tag_stops']}/{latest['tag_losses']}.")
+        print(f"Separate v11 bench {latest['fixed_held']}/{latest['fixed']} held 1 m "
+              f"({latest['vetoes']} geometry vetoes). "
+              f"Moving insertions {latest['held']}/{latest['insertions']} held 1 m.")
+        print(f"V14 exposure starts {latest['exposure_starts']}/{latest['exposures']}. "
+              f"Intended controls confirmed {latest['confirmed']}/{latest['controls']}.")
         print("V13 · Recorded Gazebo trials · host timing")
         for group, r in v13_stats.items():
             print(f"{group:9} {r['completed']} complete, {r['incomplete']} incomplete, "
@@ -510,7 +524,10 @@ def main():
     v13_failure = any(r["incomplete"] or r["late"] or r["controls"] != r["confirmed"]
                       or any(r[k]["held"] != r[k]["total"] for k in ("late_trials", "crossing_trials"))
                       for r in v13_stats.values())
-    if args.strict and (v13_failure or v12_failure or v11_failure or v10_failure or v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
+    v14_failure = (latest["incomplete"] or latest["exposure_starts"] or
+                   latest["controls"] != latest["confirmed"] or latest["held"] != latest["insertions"]
+                   or latest["fixed_held"] != latest["fixed"])
+    if args.strict and (v14_failure or v13_failure or v12_failure or v11_failure or v10_failure or v8_failure or v7_failure or t["hazard_allowed"] or t["clear_blocked"]):
         raise SystemExit(2)
 
 

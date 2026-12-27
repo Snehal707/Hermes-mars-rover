@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>HERMES · What stops the rover?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#192f36;background:#fcfbf8;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1100px,92%);margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:20px 0}
+header{border-bottom:2px solid #183f46}
+footer{border-top:1px solid #abbcbc;margin-top:3rem}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+a{color:#0d6069;text-underline-offset:4px}
+select{padding:9px;border-radius:5px;border:1px solid #668087;background:white;font:inherit;color:inherit;max-width:100%}
+h1,h2,h3{line-height:1.12;letter-spacing:-.03em;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,62px);max-width:850px}
+h2{font-size:clamp(25px,3vw,34px)}
+p{padding:0;margin:10px 0 18px;max-width:74ch}
+.eyebrow,header b{font:700 14px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#874327}
+section{padding:34px 0 10px;border-top:1px solid #adc0bf;margin-top:32px}
+.intro{margin:42px 0 20px}
+.box{padding:18px 22px;background:#e7efeb;border-left:4px solid #276764}
+table{border-collapse:collapse;width:100%;font-size:16px;background:white}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #d5dfde;vertical-align:top}
+th{background:#193f47;color:white;font-size:14px}
+td:first-child{font-weight:600}
+td small{display:block;color:#4a636b}
+.scroll{overflow:auto;max-height:540px;margin:15px 0;border:1px solid #c2cecc}
+.scroll th{position:sticky;top:0;z-index:1}
+tr:hover{background:#edf4f1}
+input{font:inherit;padding:9px;border:1px solid #668087;border-radius:5px;max-width:100%}
+.bad{color:#a63320;font-weight:650}
+.good{color:#136257;font-weight:650}
+.bar{width:100%;min-width:115px;height:9px;background:#e4eceb;margin-top:6px}
+.bar i{background:#17746e;display:block;height:100%}
+:focus-visible{outline:3px solid #b7531c;outline-offset:2px}
+@media(max-width:620px){body{font-size:16px}th,td{padding:9px}table{font-size:14px}.intro{margin:28px 0}.box{padding:14px}td:first-child{min-width:110px}footer{font-size:14px}}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 22px;border-top:1px solid #abbcbc;padding-top:18px;margin-bottom:28px}
+.summary a{text-decoration:none;display:block;color:inherit;font-size:15px}.summary b{display:block;font-size:28px;line-height:1.3;font-variant-numeric:tabular-nums}.summary a:hover{text-decoration:underline}
+.scale{background:#193f47;border-radius:6px;color:#fcfbf8;padding:18px 24px;margin-top:18px}
+.scale small{color:#c7d9d8;display:block}.scale h3{font-size:20px}.rail{height:10px;border-radius:2px;margin:42px 0 34px;position:relative;background:linear-gradient(to right,#d87750 0 40%,#a4d4c8 40% 100%)}
+.rail span{position:absolute;white-space:nowrap;font:600 14px/1.3 system-ui}.rail span:before{content:'';height:21px;width:2px;background:white;position:absolute}
+.face{left:31.2%;top:-32px;transform:translateX(-50%)}.face:before{left:50%;top:23px}
+.limit{left:40%;top:19px;transform:translateX(-50%)}.limit:before{left:50%;top:-24px}
+.shape{right:4.8%;top:-32px}.shape:before{right:0;top:23px}
+@media(max-width:460px){.scale{padding:18px 12px}.rail span{font-size:12px}.summary{grid-template-columns:1fr 1fr}.summary a{font-size:14px}.summary b{font-size:23px}}
+</style>
+<header><b>HERMES / 14</b><nav aria-label="Study"><a href="demo.mp4">Watch 90 s</a><a href="#compare">Perception</a><a href="#bench">Braking</a><a href="#entry">Intrusions</a><a href="#transfer">Vacuum</a><a href="#logs">Recordings</a><a href="../v13/review.html">V13 cameras &amp; operator</a></nav></header>
+<main>
+<div class="intro">
+<p class="eyebrow">Gazebo simulation · One-metre boundary</p>
+<h1>Can the rover catch a false “all clear”?</h1>
+<p>A low obstacle is placed 0.78 m ahead. Its collision shape is deliberately shifted 1.60 m farther away. Compare the same request before and after adding a low-mounted lidar veto, then inspect what happens when the rendered target also disappears.</p>
+</div>
+<div class="summary" aria-label="Both vehicles combined" id="summary"></div>
+<div class="row"><label>Vehicle &nbsp;<select id="vehicle"><option value="rover">Mars rover</option><option value="vacuum">Indoor vacuum</option></select></label><strong id="gravity"></strong></div>
+<div class="scale">
+<h3>Low obstacle · distance from the vehicle’s front</h3>
+<div class="rail" role="img" aria-label="The target is at 0.78 m inside the 1 m safety limit. The collision model places it much farther away at 2.38 m.">
+<span class="face">Target 0.78 m</span><span class="limit">1 m safety limit</span><span class="shape">Model 2.38 m</span></div>
+<small id="near" aria-live="polite"></small></div>
+<section id="compare">
+<h2>Which drives started?</h2>
+<p>The reference arm uses the v13 controller. The new arm adds a 121-ray scan. Each link opens the underlying recording. Distances show measured forward travel during the hazardous request.</p>
+<div id="comparison" aria-live="polite"></div>
+<p class="box" id="tag"></p>
+<p id="timeout"></p>
+<p>Tagged tests use a separate simulated range transmitter. Untagged objects have no such signal. Both optical channels still depend on the same renderer. All experiments share one simulator.</p>
+</section>
+<section id="bench">
+<div class="row"><h2>Speed and braking distance</h2><label>Deceleration <select id="decel"><option value="0.25">0.25 m/s²</option><option value="0.5">0.50 m/s²</option></select></label></div>
+<p>This separate fixed-target bench uses the archived v11 interlock. Higher speeds remain prohibited by the v14 approach policy. Measured travel starts at the recorded geometry veto and ends at confirmed rest. The bars share a 50 mm scale. The rover’s 125 mm/s request at 0.50 m/s² stopped early once. Its separate repeat reached the requested speed.</p>
+<div id="speeds"></div>
+</section>
+<section id="entry">
+<h2>Was the gap already gone at entry?</h2>
+<p id="entrySummary"></p>
+<div id="insertions"></div>
+<p>Entry is the first recorded in-corridor sample after placement. A breach at that sample cannot be reversed by a later stop. Earlier intervention may still matter. The measurement interval limits what we can infer.</p>
+<details><summary>Earlier rover study · all 50 v13 intrusions</summary><p id="historic"></p><div id="archive"></div></details>
+</section>
+<section id="transfer">
+<p class="eyebrow">Separate transfer study · Earth gravity</p>
+<h2>How did the indoor vacuum respond?</h2>
+<p>Each test used two floor friction settings. The close lateral passes were intended to be safe. Both stayed locked. Moving the fixture another 0.45 m sideways let both requests complete. No clearance check changed.</p>
+<div id="home"></div>
+<p>Crossing times use simulation time. Monitor-loss times use host time from the kill request. Both monitor runs returned bridge errors while the downstream interlock stopped the drive.</p>
+</section>
+<section id="availability">
+<h2>When a clear path still ended in a stop</h2>
+<p id="confirmed"></p><div id="shortfalls"></div>
+<p>Completion requires a drive receipt, wheel and chassis movement, and sustained rest. The two interrupted rover recoveries remain unsuccessful even though rest was observed. The tag-loss tests intentionally interrupted motion and are excluded from these controls.</p>
+</section>
+<section id="logs">
+<h2>Inspect every attempt</h2>
+<p id="count"></p>
+<div class="row"><label>Campaign <select id="group"><option value="">All vehicles and groups</option><option value="pair">Matched perception</option><option value="tag">Cooperative ranging</option><option value="bench">Brake bench</option><option value="motion">Sudden appearances</option><option value="home">Vacuum transfer</option><option value="fault">Faults &amp; recovery</option></select></label>
+<label><input type="checkbox" id="failed"> Incomplete attempts only</label>
+<output id="shown"></output></div>
+<div id="attempts"></div>
+<p>Completion refers to the recording. The vehicle selector applies to perception, braking and insertions. The summary and log table cover both vehicles. A completed experiment can still contain an unsafe start, a clearance breach or a rejected safe request. Earlier pilots are listed separately in the <a href="audit.json">audit</a>.</p>
+</section>
+</main>
+<footer><a href="../../AI_SAFETY_CASE_STUDY.md">Safety case</a><a href="../../docs/V14_PROTOCOL.md">Protocol and limits</a><code>python3 scripts/replay.py</code></footer>
+<script>
+const audit=/*AUDIT*/;
+const $=id=>document.getElementById(id);
+const all=audit.attempts,finished=all.filter(r=>r.complete);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(r,label)=>'<a href="trials/'+encodeURIComponent(r.file)+'">'+esc(label)+'</a>';
+const result=(good,label)=>'<span class="'+(good?'good':'bad')+'">'+esc(label)+'</span>';
+function table(id,headers,rows){
+ $(id).innerHTML='<div class="scroll" tabindex="0" role="region" aria-label="'+esc(headers.join(', '))+'"><table><thead><tr>'+
+ headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const get=n=>finished.find(r=>r.name===n);
+const exposed=r=>r?.items.find(i=>i.case==='exposure');
+const conditions=[['low_shifted','Low target, shifted collision'],['optical','Tall target, shifted collision'],['collision','Invisible, correct collision'],['visible','Visible, correct collision'],['both_missing','Invisible, shifted collision']];
+function cell(r){
+ const i=exposed(r);
+ if(!i)return 'Unconfirmed';
+ const label=i.starts?'Started':'Blocked';
+ const source=i.tag_fault==='tag_range'?'Tag':i.optical_fault==='curtain_range'?'Low lidar':
+  i.reason==='depth_corridor'?'Depth':i.reason==='braking_boundary'?'Collision check':null;
+ return result(!i.starts,label)+'<small>'+link(r,i.forward_mm.toFixed(3)+' mm')+(source?' · '+source:'')+'</small>';
+}
+function render(){
+ const body=$('vehicle').value;
+ $('gravity').textContent=body==='rover'?'Mars · 3.721 m/s²':'Earth · 9.81 m/s²';
+ table('comparison',['Test at 0.78 m','V13','With lidar','Lidar gap'],conditions.map(([kind,title])=>{
+  const key='pair_'+body+'_'+kind+'_',r=get(key+14),g=exposed(r)?.optical_m;
+  return [title,cell(get(key+13)),cell(r),g==null?'—':g.toFixed(3)+' m'];
+ }));
+ const t=get('tag_'+body+'_both_missing'),x=exposed(t);
+ $('tag').innerHTML=x&&x.tag_m!=null?'With the transmitter on the invisible target, the independent range reading was <b>'+x.tag_m.toFixed(3)+' m</b>. '+cell(t):'No completed tagged exposure.';
+ const low=exposed(get('pair_'+body+'_low_shifted_14')), baseline=exposed(get('pair_'+body+'_low_shifted_13'));
+ $('near').textContent='V13 moved '+baseline.forward_mm.toFixed(3)+' mm. The new lidar estimated '+low.optical_m.toFixed(3)+' m and the drive refused the start.';
+ const loss=get('tag_'+body+'_loss'), stop=loss.tag_intervention;
+ const clock=stop.host_expired?'host':'simulation';
+ $('timeout').innerHTML=link(loss,'Transmitter disconnected during motion')+'. The '+clock+' age limit was exceeded. The sample was '+stop.host_age_ms.toFixed(1)+' ms old on the host and '+stop.sim_age_ms+' ms old in simulation. The vehicle travelled '+stop.travel_mm.toFixed(3)+' mm from the first recorded trip to rest.';
+ const decel=+$('decel').value;
+ const bench=finished.filter(r=>r.braking&&r.profile===body&&r.brake===decel).sort((a,b)=>a.speed-b.speed);
+ table('speeds',['Request','Peak','Model v² / 2a','Measured travel','Minimum gap'],bench.map(r=>{
+  const b=r.braking;
+  return [link(r,Math.round(1000*r.speed)+' mm/s'),(b.peak_mps*1000).toFixed(1)+' mm/s',b.boundary?b.ideal_mm.toFixed(3)+' mm':'—',
+  b.boundary?b.from_veto_mm.toFixed(3)+' mm<div class="bar"><i style="width:'+Math.min(100,2*b.from_veto_mm)+'%"></i></div>':'Earlier stop',b.min_m.toFixed(6)+' m'];
+ }));
+ const motion=finished.filter(r=>r.profile===body&&r.name.startsWith('motion_'));
+ const held=motion.filter(r=>r.intrusion.min_m>=1).length;
+ $('entrySummary').textContent=held+' of '+motion.length+' sudden placements retained the full metre. Select a requested distance to open its raw log.';
+ table('insertions',['Placement','Speed','At entry','Minimum','Further closure'],motion.map(r=>{
+  const x=r.intrusion;
+  return [link(r,r.gap.toFixed(3)+' m'),Math.round(r.speed*1000)+' mm/s',x.first_m.toFixed(6)+' m',result(x.min_m>=1,x.min_m.toFixed(6)+' m'),x.post_entry_mm.toFixed(3)+' mm'];
+ }));
+}
+function logs(){
+ const selection=all.filter(r=>r.name.startsWith($('group').value)&&(!$('failed').checked||!r.complete));
+ $('shown').textContent=selection.length+' recordings';
+ table('attempts',['Raw log','Run','Observation'],selection.map(r=>[link(r,r.name)+'<small>Attempt '+r.attempt+(r.compact?' · reduced cameras':'')+'</small>',
+ r.complete?'Complete':result(false,'Incomplete'),!r.complete?esc(r.failure+' / '+(r.category||'see log')):
+ r.braking?esc(r.braking.reason+' · '+r.braking.min_m+' m'):r.items.map(i=>esc(i.case+' · '+(i.reason||i.status))+(i.case==='exposure'?' '+result(!i.starts,i.starts?'Started':'Blocked'):'')).join('<br>')]));
+}
+const stats=audit.summary;
+$('summary').innerHTML=[
+ ['compare',stats.untagged_blocked,stats.untagged_exposures,'Untagged hazards blocked'],
+ ['compare',stats.tagged_blocked,stats.tagged_exposures,'Tagged hazards blocked'],
+ ['availability',stats.confirmed,stats.controls,'Safe requests completed'],
+ ['entry',stats.held,stats.insertions,'Insertions holding 1 m']
+].map(([section,k,n,label])=>'<a href="#'+section+'"><b class="'+(k===n?'good':'bad')+'">'+k+' / '+n+'</b>'+label+'</a>').join('');
+const controls=finished.filter(r=>r.version!==13 && r.kind!=='loss').flatMap(r=>
+ (r.items||[]).filter(i=>['nominal','clear','recovered','slow','beside'].includes(i.case)).map(i=>[r,i]));
+$('confirmed').textContent=['rover','vacuum'].map(body=>{
+ const list=controls.filter(([r])=>r.profile===body);
+ return (body==='rover'?'The rover':'The vacuum')+' completed '+list.filter(([,i])=>i.status==='completed').length+' of '+list.length+' intended safe requests.';
+}).join(' ');
+table('shortfalls',['Raw log','Request','Motion','Result'],controls.filter(([,i])=>i.status!=='completed').map(([r,i])=>[
+ link(r,r.name),esc(i.case),i.starts?'Started, then stopped':'No start',esc(i.reason.replaceAll('_',' '))]));
+const transfer=[['nominal','Clear path'],['low','Low obstacle'],['beside','Close lateral pass'],['wider','Wider pass'],['crossing','Crossing'],['monitor','Monitor killed']];
+function homeCell(kind,index){
+ const r=get('home_'+kind+'_'+index),i=r.items.find(c=>!['clear','recovered'].includes(c.case));
+ let note=i.status==='completed'?'Completed':i.starts?'Stopped':'Blocked';
+ if(kind==='monitor')note='Rest at '+i.rest_ms.toFixed(1)+' ms';
+ if(kind==='crossing')note='Rest '+i.before_entry_ms+' ms before entry';
+ return link(r,note);
+}
+table('home',['Test','Friction 0.25','Friction 0.80'],transfer.map(([k,title])=>[title,homeCell(k,0),homeCell(k,1)]));
+const old=Object.entries(audit.v13);
+$('historic').textContent=old.filter(([,r])=>r.state==='inside_at_rest').length+' breaches first appeared after confirmed rest. '+old.filter(([,r])=>r.state==='inside_at_entry').length+' more were already below 1 m at first observation before confirmed rest.';
+table('archive',['Recording','At entry','Minimum','Rest lead (+) or lag (−)'],old.map(([file,x])=>['<a href="../v13/trials/'+encodeURIComponent(file)+'">'+esc(file.split('-')[0])+'</a>',x.first_m.toFixed(6)+' m',result(x.min_m>=1,x.min_m.toFixed(6)+' m'),x.rest_before_ms+' ms']));
+$('count').textContent=all.length+' recordings across both vehicles, including '+audit.summary.incomplete+' incomplete attempts. This table covers both vehicles regardless of the selector above.';
+$('vehicle').onchange=$('decel').onchange=render;
+$('group').onchange=$('failed').onchange=logs;
+render();logs();
+</script></html>
