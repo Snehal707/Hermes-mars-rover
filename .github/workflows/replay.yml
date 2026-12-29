@@ -2,19 +2,19 @@ name: Check recorded Gazebo evidence
 on:
   pull_request:
   push:
-    branches: [drawerrr-v8, drawerrr-v9, drawerrr-v10, drawerrr-v11, drawerrr-v12, drawerrr-v13, drawerrr-v14]
+    branches: [drawerrr-v8, drawerrr-v9, drawerrr-v10, drawerrr-v11, drawerrr-v12, drawerrr-v13, drawerrr-v14, drawerrr-v15]
 permissions:
   contents: read
 jobs:
   replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: python3 scripts/package_submission.py
-      - run: python3 scripts/replay.py
+      - run: python3 -S scripts/verify_v15.py
       - run: python3 scripts/build_review.py --check
       - run: python3 scripts/build_v7.py --check
       - run: python3 scripts/build_v8.py --check

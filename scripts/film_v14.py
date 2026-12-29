@@ -116,25 +116,25 @@ def audio_filter(edit):
         )
     pieces.append(
         "".join(f"[a{i}]" for i in range(len(pieces)))
-        + "amix=inputs=9:normalize=0,apad=whole_dur=90[voice]"
+        + f"amix=inputs={len(pieces)}:normalize=0,apad=whole_dur=90[voice]"
     )
     return ";".join(pieces)
 
 
-def render(out, original, edit, preview):
+def render(out, original, edit, preview, *, scenes=None, canvas=None, threads=4):
     import imageio_ffmpeg
     from playwright.sync_api import sync_playwright
 
     if hashlib.sha256(original.read_bytes()).hexdigest() != edit["hash"]:
         raise ValueError("Mismatched Bella recording")
-    data = materials()
+    data = materials() if scenes is None else scenes()
     data.update(start=edit["start"], cues=list(cues(edit)))
     with sync_playwright() as pw, TemporaryDirectory() as tmp:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1600, "height": 900})
         page.context.set_offline(True)
         page.set_content('<canvas width="1600" height="900"></canvas>')
-        page.evaluate(Path(__file__).with_suffix(".js").read_text(), data)
+        page.evaluate((canvas or Path(__file__).with_suffix(".js")).read_text(), data)
         if preview:
             out.mkdir(parents=True, exist_ok=True)
             for i, (a, b) in enumerate(zip(edit["start"], edit["start"][1:])):
@@ -169,7 +169,7 @@ def render(out, original, edit, preview):
                 "-c:v",
                 "libx264",
                 "-threads",
-                "4",
+                str(threads),
                 "-preset",
                 "veryfast",
                 "-crf",

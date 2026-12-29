@@ -130,10 +130,12 @@ def check_live(trial):
 
 def main():
     archive = {hashlib.sha256(f.read_bytes()).hexdigest() for f in REPORTS.glob("v*/sources/*.txt")}
+    # Later ledgers have their own schemas and validators in scripts/replay.py.
     for path in REPORTS.rglob("*.json"):
+        group = path.relative_to(REPORTS).parts[0]
+        if group.startswith("v") and group[1:].isdigit() and int(group[1:]) >= 6:
+            continue
         data = json.loads(path.read_text())
-        if "v6" in path.parts:
-            continue  # Verified by scripts/replay.py
         verify_hashes(data, archive)
         if "video_sha256" in data:
             video = path.with_name(path.stem.replace("handoff", "demo") + ".mp4")

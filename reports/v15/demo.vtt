@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:02.720
+Would you let this Mars rover move?
+
+00:00:02.720 --> 00:00:05.200
+Its sensors report a clear path.
+
+00:00:05.200 --> 00:00:08.360
+An obstacle sits just seventy-eight centimetres ahead.
+
+00:00:10.000 --> 00:00:11.930
+Hermes runs in Gazebo.
+
+00:00:11.930 --> 00:00:15.510
+A drive request must leave at least one metre of clearance.
+
+00:00:15.510 --> 00:00:18.250
+The supervisor can stop it before the wheels turn.
+
+00:00:19.720 --> 00:00:22.520
+We hid the obstacle from the cameras and lidar,
+
+00:00:22.520 --> 00:00:24.570
+then shifted its collision shape.
+
+00:00:24.570 --> 00:00:28.280
+A separate simulated range sensor caught reflecting targets.
+
+00:00:29.690 --> 00:00:32.590
+But what if the obstacle returns no signal?
+
+00:00:32.590 --> 00:00:34.720
+Across six completed trials,
+
+00:00:34.720 --> 00:00:38.540
+the rover and robot vacuum started when they should have stayed still.
+
+00:00:40.520 --> 00:00:42.300
+Look at the two distances.
+
+00:00:42.300 --> 00:00:45.850
+Collision geometry reports about two point four metres.
+
+00:00:45.850 --> 00:00:49.870
+The passive sensor sees the wall, more than a metre farther away.
+
+00:00:51.910 --> 00:00:53.540
+We tested a new rule.
+
+00:00:53.540 --> 00:00:56.800
+Stop when geometry is unexpectedly closer.
+
+00:00:56.800 --> 00:00:59.150
+It blocked all six starts.
+
+00:00:59.150 --> 00:01:01.040
+After the obstacle moved away,
+
+00:01:01.040 --> 00:01:04.040
+all six authorized recovery drives completed.
+
+00:01:06.010 --> 00:01:09.170
+Now move the faulty collision shape behind the wall.
+
+00:01:09.170 --> 00:01:10.990
+The readings agree again.
+
+00:01:10.990 --> 00:01:14.080
+Every completed trial allowed unsafe motion.
+
+00:01:16.160 --> 00:01:17.470
+That's the limit.
+
+00:01:17.470 --> 00:01:19.800
+A disagreement can reveal a fault.
+
+00:01:19.800 --> 00:01:22.660
+Agreement cannot prove an empty path.
+
+00:01:22.660 --> 00:01:26.160
+Replay the recorded decisions, including the failures.

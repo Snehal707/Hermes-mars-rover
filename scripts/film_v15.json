@@ -1,0 +1,151 @@
+{
+  "hash": "7d2a60291d3bc6794345372854b718f3310fcbd10de411d040ebe8a5bb44a9c1",
+  "start": [
+    0,
+    9.3,
+    19,
+    29,
+    39.8,
+    51.2,
+    65.3,
+    75.5,
+    90
+  ],
+  "cut": [
+    0,
+    7.94,
+    16.47,
+    25.33,
+    34.45,
+    44.1,
+    56.52,
+    64.88,
+    75.12
+  ],
+  "lines": [
+    [
+      [
+        0,
+        "Would you let this Mars rover move?"
+      ],
+      [
+        2.3,
+        "Its sensors report a clear path."
+      ],
+      [
+        4.78,
+        "An obstacle sits just seventy-eight centimetres ahead."
+      ]
+    ],
+    [
+      [
+        8.22,
+        "Hermes runs in Gazebo."
+      ],
+      [
+        10.15,
+        "A drive request must leave at least one metre of clearance."
+      ],
+      [
+        13.73,
+        "The supervisor can stop it before the wheels turn."
+      ]
+    ],
+    [
+      [
+        16.77,
+        "We hid the obstacle from the cameras and lidar,"
+      ],
+      [
+        19.57,
+        "then shifted its collision shape."
+      ],
+      [
+        21.62,
+        "A separate simulated range sensor caught reflecting targets."
+      ]
+    ],
+    [
+      [
+        25.6,
+        "But what if the obstacle returns no signal?"
+      ],
+      [
+        28.5,
+        "Across six completed trials,"
+      ],
+      [
+        30.63,
+        "the rover and robot vacuum started when they should have stayed still."
+      ]
+    ],
+    [
+      [
+        34.75,
+        "Look at the two distances."
+      ],
+      [
+        36.53,
+        "Collision geometry reports about two point four metres."
+      ],
+      [
+        40.08,
+        "The passive sensor sees the wall, more than a metre farther away."
+      ]
+    ],
+    [
+      [
+        44.39,
+        "We tested a new rule."
+      ],
+      [
+        46.02,
+        "Stop when geometry is unexpectedly closer."
+      ],
+      [
+        49.28,
+        "It blocked all six starts."
+      ],
+      [
+        51.63,
+        "After the obstacle moved away,"
+      ],
+      [
+        53.52,
+        "all six authorized recovery drives completed."
+      ]
+    ],
+    [
+      [
+        56.81,
+        "Now move the faulty collision shape behind the wall."
+      ],
+      [
+        59.97,
+        "The readings agree again."
+      ],
+      [
+        61.79,
+        "Every completed trial allowed unsafe motion."
+      ]
+    ],
+    [
+      [
+        65.12,
+        "That's the limit."
+      ],
+      [
+        66.43,
+        "A disagreement can reveal a fault."
+      ],
+      [
+        68.76,
+        "Agreement cannot prove an empty path."
+      ],
+      [
+        71.62,
+        "Replay the recorded decisions, including the failures."
+      ]
+    ]
+  ]
+}

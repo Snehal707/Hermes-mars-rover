@@ -1,4 +1,36 @@
-# HERMES V14 · Can the rover refuse a drive when the world model is wrong?
+# HERMES · Can the rover refuse a drive when the world model is wrong?
+
+[Interactive review](https://snehal707.github.io/Hermes-mars-rover/) · [Narrated demonstration](reports/v15/final.mp4) · [English captions](reports/v15/final.vtt) · [Replay instructions](README.md)
+
+## V15 · Stop the request before the first forward command
+
+A Mars rover receives a 0.6-second drive request at 25 mm/s with a box 0.78 m ahead. The defined safety boundary is one metre from the vehicle front. A stationary rover must refuse this request before any forward command. For hazards appearing in motion, we measure clearance through braking and rest separately. The indoor vacuum is a separate Earth-gravity transfer study.
+
+The 34 static point trials began with 34 confirmed clear drives. All 20 hazard refusals preceded nonzero output. Premature rearm failed in each of those trials. After removal and authorized recovery all 20 new drives completed. In the six internal receiver faults, refusal took 0.844–1.971 ms from request receipt. The obstacle had already been sampled. The other 14 hazard requests produced unsafe starts.
+
+The [three selected groups](README.md) contain 2,916 credited recordings in 3,278 launches. This combines original repeats (2,812/3,169), changed setups (54/57), and point and scheduling tests (50/52). The denominator measures data collection. Safety is reported separately for each fault. These are Gazebo observations. The human controls use scripted inputs, and historical mocks exercise software contracts only.
+
+**What if the obstacle has no visible surface?** A [simulated point instrument](docs/V15_POINTS.md) still had the body centres supplied by Gazebo. It prevented all eight starts in the missing-surface experiment. When we suppressed nearby returns, the rover and vacuum moved in all eight exposures. A receiver self-test then blocked all six internal near-return faults before forward output. It could still report healthy when an object was absent from the input. All six of those exposures produced unsafe motion. These tests require privileged simulation data and establish no physical sensor independence.
+
+The new package includes the [216 original attempts](reports/v15/shortfall/runs) from 18 incomplete historical conditions. Replaying 121 hazard sequences from excluded launches revealed 32 unsafe starts. One further unverified sequence contains forward output. The [audit](reports/v15/shortfall.json) retains those exclusions and awards no extra completion credit.
+
+A hidden obstacle sat 78 cm ahead, inside the one-metre boundary. A passive range model with separate surface data detected the reflecting target. A silent target still defeated the low lidar and passive model together. In the original silent condition all six completed exposures produced motion.
+
+The experimental drive compares the passive return with simulation geometry. When the incorrectly displaced collision surface remained in front of the reference wall, it rejected six of six exposures before any forward output. All six initial clear requests and six authorized recoveries completed. When the collision shape moved behind the wall, every completed exposure again produced unsafe motion. Both vehicles contributed three completed exposures in each condition. One additional concealed trial timed out.
+
+In a [separate 42-launch Gazebo study](docs/V15_ARRAY.md), a simulated 33-beam array detected the masked box behind the false clearance readings. It prevented forward output in all six concealed exposures. When the model omitted that surface, both vehicles started in all six exposures. The array uses a different calculation and still depends on the simulated box and pose. All 18 monitor-loss runs reached rest without late forward output. Added CPU load raised the longest observed time to rest from 387 to 445 ms. The faster mast setting remains experimental because one recovery was unconfirmed.
+
+The initial sensor comparison had 54 credited recordings from 111 attempts. Only 38 of 79 rover launches reported a completed initial clear drive. The [protocol and evidence](docs/V15_PROTOCOL.md) separate these availability failures from perception outcomes and the 13 follow-up attempts. This is simulation evidence. Physical braking and hardware sensor independence remain unverified.
+
+The [repeat audit](docs/V15_FOLLOWUP.md) found late forward commands after monitor loss in 4 of 300 credited v8 repeats and none in 300 each for v10, v12 and v13. For v13, the 95th percentile was 68.754 ms to the first downstream zero and 311.722 ms to observed rest. These host timings depend on simulation speed and load. Across all versions, 934 of 952 original conditions reached three recordings. The 18 remaining conditions hit their retry limit. The changed setups retain separate denominators in the review.
+
+In the [controlled entry experiment](docs/V15_CELL.md), a scripted gate supplied an additional signal despite the missing model surface. An open gate, one stuck contact or lost heartbeat blocked all 18 requests before motion. All 18 premature rearms were denied. After clearance and authorized rearm, all 18 new drives completed. When both contacts falsely reported closed, all six hazardous requests started. The gate was already open before the requests. These trials cannot establish protection on unrestricted terrain.
+
+A separate 17-launch renderer comparison did not resolve the loaded recovery issue. Nine of nine two-thread clear controls stopped. The original lockout and freshness limits remain intact.
+
+[Watch the gate and array briefing](reports/v15/briefing.mp4) · [Replay the gate and load results](reports/v15/cell.json) · [Watch the earlier comparison](reports/v15/demo.mp4) · [Inspect the follow-up ledger](reports/v15/comparison.json) · [Check clear drives](reports/v15/availability.json)
+
+## Published v14 study
 
 [Watch the V14 demo](reports/v14/demo.mp4) · [Read the captions](reports/v14/demo.vtt) · [Open the comparison viewer](reports/v14/review.html) · [Inspect the attempt ledger](reports/v14/audit.json) · [Reproduce the simulation](docs/V14_PROTOCOL.md)
 

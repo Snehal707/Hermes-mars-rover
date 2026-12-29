@@ -1,0 +1,39 @@
+"""Follow-up driver. Serialize post-update callbacks without changing rover sensors."""
+
+import os
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts import world_v14, tagged_v14
+
+
+def specification(name):
+    spec = tagged_v14 if name.startswith("tag_") else world_v14
+    cfg = dict(dict(spec.scenarios())[name], name=name, serial_postupdate=True)
+    return spec, cfg, spec.SOURCES + ["scripts/serial_v15.py"]
+
+
+def world(folder, d):
+    spec, _, _ = specification(d["name"])
+    path = spec.world(folder, d)
+    tree = ET.parse(path)
+    scene = tree.find("world")
+    if any(e.tag.endswith("policies") for e in scene):
+        raise ValueError("ambiguous simulator policy")
+    policy = ET.SubElement(scene, "gz:policies", {"xmlns:gz": "https://gazebosim.org"})
+    ET.SubElement(policy, "parallel_postupdates").text = "false"
+    tree.write(path)
+    return path
+
+
+if __name__ == "__main__":
+    from loss_v11 import record
+    from scripts.trial_v13 import run
+
+    output, name = sys.argv[1:]
+    _, d, files = specification(name)
+    os.environ.update(HERMES_FAN_SEED=str(d["seed"]), HERMES_FAN_LOSS="0")
+    record(Path(output), d, files, world, run)

@@ -39,9 +39,13 @@ def snapshot():
         require(path.resolve() == path and path.is_file(), name)
         data = path.read_bytes()
         require(hashlib.sha256(data).hexdigest() == digest, f"Unexpected content in {name}")
-        if path.suffix not in {".jpg", ".png", ".mp4"} and name not in {"reports/v13/narration.mp3", "reports/v14/narration.mp3"}:
+        if path.suffix not in {".jpg", ".png", ".mp4"} and name not in {"reports/v13/narration.mp3", "reports/v14/narration.mp3", "reports/v15/narration.mp3", "reports/v15/briefing.mp3", "reports/v15/final.mp3"}:
             if path.suffix == ".gz":
-                require(name.startswith(("reports/v12/", "reports/v13/trials/", "reports/v14/trials/", "reports/v14/pilots/")) and name.endswith(".json.gz"), name)
+                require(name.startswith(("reports/v12/", "reports/v13/trials/", "reports/v14/trials/", "reports/v14/pilots/", "reports/v15/trials/", "reports/v15/comparison/", "reports/v15/pilots/", "reports/v15/retests/", "reports/v15/beam_pilots/", "reports/v15/array/", "reports/v15/cadence/", "reports/v15/renderer/", "reports/v15/access/", "reports/v15/affinity/", "reports/v15/default/", "reports/v15/scatter/", "reports/v15/reference/", "reports/v15/shortfall/runs/v14/")) and name.endswith(".json.gz"), name)
+                # Preserve the empty marker from the interrupted first block.
+                if not data and name == "reports/v15/trials/vacuum_low_both-3.json.gz":
+                    files[name] = data
+                    continue
                 record = json.loads(gzip.decompress(data))
                 # Check raw camera pixels by fixed shape and digest. Scan all JSON metadata.
                 for key, payload in record.pop("frames", {}).items():

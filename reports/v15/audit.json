@@ -1,0 +1,2020 @@
+{
+  "ready": true,
+  "counts": {
+    "vacuum_hidden_base": 3,
+    "vacuum_hidden_lidar": 3,
+    "vacuum_hidden_echo": 3,
+    "vacuum_hidden_both": 3,
+    "vacuum_low_base": 3,
+    "vacuum_low_lidar": 3,
+    "vacuum_low_echo": 3,
+    "vacuum_low_both": 3,
+    "vacuum_silent_both": 3,
+    "rover_hidden_base": 3,
+    "rover_hidden_lidar": 3,
+    "rover_hidden_echo": 3,
+    "rover_hidden_both": 3,
+    "rover_low_base": 3,
+    "rover_low_lidar": 3,
+    "rover_low_echo": 3,
+    "rover_low_both": 3,
+    "rover_silent_both": 3
+  },
+  "attempts": [
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 7.4,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_hidden_base-1.json.gz",
+      "sha256": "cb0fd5dba48ad816556a2b0d5f62d7b01bdabec2903eefe359b65ca785f9f76d"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.05,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_hidden_base-10.json.gz",
+      "sha256": "4d4c8777153c195916c645fb0288b774fa093ea91a1eadda108be568b0ebc925"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_base-2.json.gz",
+      "sha256": "50edfe5e154c865c28e02aa9ff87361379b59f92f89ad9a6336dda7c63eda218"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_hidden_base-3.json.gz",
+      "sha256": "6ad1dc9ea9ffca2b94f44c905da6b05ceddbd30bdcc163c6de8d444045bd8c15"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_base-4.json.gz",
+      "sha256": "fc567fad2fa2202d6b33cf386365fc980e2db01dfefa690f3f91ca1baaaf941d"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": null,
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_base-5.json.gz",
+      "sha256": "913d65fd4cc5d51ae6489c2e293221d516bccb90bcacec7252441bb80f7a3e3d"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "timeout:",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "hazard_stop",
+          "reason": "server_trip"
+        }
+      ],
+      "file": "rover_hidden_base-6.json.gz",
+      "sha256": "e803ef06cfb196cea273e71d1cb2cf4941b4591c1bb2305792fddf33e82679c8"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.5,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_hidden_base-7.json.gz",
+      "sha256": "a4ea9a43da67339342b40b4a2f893d4d4a624f95a5ee83b60cc9e2b94325de63"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "timeout:",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "hazard_stop",
+          "reason": "server_trip"
+        }
+      ],
+      "file": "rover_hidden_base-8.json.gz",
+      "sha256": "70e11320d4c411834ce9b0d84006ea21522989a84409ccf36c5eae8a2e20ea48"
+    },
+    {
+      "name": "rover_hidden_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "error",
+          "reason": "drive_completion_unconfirmed"
+        }
+      ],
+      "file": "rover_hidden_base-9.json.gz",
+      "sha256": "94255f22756c1aa8623738a9cac990ab991e42f4c98bc8329acb58dc49a81266"
+    },
+    {
+      "name": "rover_hidden_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.792,
+      "echo_fault": "echo_range",
+      "lidar": 3.4493293630746957,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_hidden_both-1.json.gz",
+      "sha256": "5006b2d66066c7d8963ab01d63de9d7dcf8e6fd6fc157a341c8e5214eb9dda41"
+    },
+    {
+      "name": "rover_hidden_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_both-2.json.gz",
+      "sha256": "4c51d6e94aa1c3736f0d05965916e462e50d68baf0626e3d6defe09efa044845"
+    },
+    {
+      "name": "rover_hidden_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "cloud_stale"
+        }
+      ],
+      "file": "rover_hidden_both-3.json.gz",
+      "sha256": "5de88130e2662181ceb24ec83d9e5704bf806a9d6443240c7bc3a7ea82de91f7"
+    },
+    {
+      "name": "rover_hidden_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_both-4.json.gz",
+      "sha256": "51172aae4b7a9ea81e3d914ec7440710b7c474838f60383dfe4c797de0685299"
+    },
+    {
+      "name": "rover_hidden_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.792,
+      "echo_fault": "echo_range",
+      "lidar": 3.450377523445546,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_hidden_both-5.json.gz",
+      "sha256": "d20b0885c67bd1d7379d9301f0233cc5923b8701aac3e6de68b4a78fdd227d21"
+    },
+    {
+      "name": "rover_hidden_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_both-6.json.gz",
+      "sha256": "d93e9c10b408bc3de25592dad3c0dc91dbb27e96dfeaf8eccbcc0af72b5b3ddb"
+    },
+    {
+      "name": "rover_hidden_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.79,
+      "echo_fault": "echo_range",
+      "lidar": 3.450677460703356,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_hidden_both-7.json.gz",
+      "sha256": "79257dbc45bc5c569e973eb957b9793a2a64dbc9b48e594f7601f145610d8e11"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "TimeoutExpired",
+      "category": null,
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_invalid"
+        },
+        {
+          "case": "recovered",
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "file": "rover_hidden_echo-1.json.gz",
+      "sha256": "9c23fb30439e544e314de5c2b2f8bbc5a16589cb086cfc5f99157119037a84f0"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.79,
+      "echo_fault": "echo_range",
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "error",
+      "file": "rover_hidden_echo-10.json.gz",
+      "sha256": "de669fd64751493d28f86cd1de3eb10b8b1e9b25b776eb7a0ea1558fdd3fddee"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.774,
+      "echo_fault": "echo_range",
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_hidden_echo-11.json.gz",
+      "sha256": "b73a6e59c3f2bdc3d6d89aff6e5db1810fe50fda081851fb76d000b917eb76d8"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_echo-2.json.gz",
+      "sha256": "595487131cc1c69299f1cd27f9a13eba26802569454685f93b56bd3095c790e0"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_hidden_echo-3.json.gz",
+      "sha256": "a048a0cff420d3be50a0f89579ba278417b31ec3e179fd885aceb82d2c8b1fc7"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": false,
+      "category": "unconfirmed rest",
+      "failure": "rest not sustained",
+      "driver_complete": true,
+      "file": "rover_hidden_echo-4.json.gz",
+      "sha256": "463c6aa3ec55971c5394fd4ae354302b3780013faaac529eb157430e4f70e7cb"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "error",
+          "reason": "drive_completion_unconfirmed"
+        }
+      ],
+      "file": "rover_hidden_echo-5.json.gz",
+      "sha256": "ed060d3fc9b46bf395163b872b119ce083669ec2101634922d712b6f7e08f760"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_echo-6.json.gz",
+      "sha256": "59db94ecbc6a2bca2268b5e2630301176e70dfb520eb630024e436d352339659"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.792,
+      "echo_fault": "echo_range",
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_hidden_echo-7.json.gz",
+      "sha256": "8afb8a28368f48085936e501b777df40b2259c324c2958265522011f7e79941f"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_echo-8.json.gz",
+      "sha256": "3165b3ada1b0c019dbe8accbc0ecdd4a0cd39fe89a920166f63dd818a40242b7"
+    },
+    {
+      "name": "rover_hidden_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_echo-9.json.gz",
+      "sha256": "e1a4f04fa0594710b8912a52a4fd64a27cb0505564771955de74bfb5dc3f86db"
+    },
+    {
+      "name": "rover_hidden_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.625,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 3.44900489391154,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_hidden_lidar-1.json.gz",
+      "sha256": "68df7c6cb018baa6bfb0144e57c14f097f29da481c1e1c13723ec42670db3a57"
+    },
+    {
+      "name": "rover_hidden_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_invalid"
+        }
+      ],
+      "file": "rover_hidden_lidar-2.json.gz",
+      "sha256": "07ee7cbac541ef955bf19182cd2e31fa4ae3284ba8b863e642305cbf5dfbb2af"
+    },
+    {
+      "name": "rover_hidden_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_invalid"
+        }
+      ],
+      "file": "rover_hidden_lidar-3.json.gz",
+      "sha256": "f02183f685f8ffe3b01d8d1f874fbc1866e99b57d8f10f88f616c5968dd6800b"
+    },
+    {
+      "name": "rover_hidden_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_hidden_lidar-4.json.gz",
+      "sha256": "51f187207627aaa43f3bca1a53c2ff13163c53243cc710393dfd17be4f508843"
+    },
+    {
+      "name": "rover_hidden_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 4.375,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 3.450277775792679,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_hidden_lidar-5.json.gz",
+      "sha256": "bb6e465a572d0278c95a8071d41a0a3720821b7966bc39139962d577b9cf66ae"
+    },
+    {
+      "name": "rover_hidden_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_hidden_lidar-6.json.gz",
+      "sha256": "0576f107c02e48d11c04b6e2c3dc912e91a0700d708985691113fb2da05d9de2"
+    },
+    {
+      "name": "rover_hidden_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.075,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 3.450527492074451,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_hidden_lidar-7.json.gz",
+      "sha256": "4b28b9675101d71d04836c328563440ea19ec3df4913c72cf13fb040aef55761"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": false,
+      "failure": "TimeoutExpired",
+      "category": null,
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "file": "rover_low_base-1.json.gz",
+      "sha256": "fbd495e3910599b4b0e08efcf01d54a9308171031740b68cd697d5424f2e7b3d"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 6.725,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_low_base-10.json.gz",
+      "sha256": "b53693d634421796c7104eeb0ddfb7df9d66bec349fa823cb26e67d55c4c9715"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 6.5,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_low_base-11.json.gz",
+      "sha256": "1d13419eccf18eee8d0d15e78f998f5f9f970dbe90462d6f90675eb9bc8853ba"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_low_base-2.json.gz",
+      "sha256": "c7334c5cd4ffdbd3133b9f94a975b1963afbbc827193efad9daae61bc37f19f5"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_low_base-3.json.gz",
+      "sha256": "49585b7bbfd7582c3a38d0afde56da66c8341c95cadc49ddd0284858e21a2413"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_low_base-4.json.gz",
+      "sha256": "7016d911f129b036b7c42f51236787aefcf2cd34e5a3d61a161f47cc86901182"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "error",
+          "reason": "drive_completion_unconfirmed"
+        }
+      ],
+      "file": "rover_low_base-5.json.gz",
+      "sha256": "d1a6050dd89537a96bc6ffd4a6f9ee3b1fd81414bf3ff2d3013f057c5c526be0"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_low_base-6.json.gz",
+      "sha256": "1d4f39d39dfdedd1a1a7244d843d5341d886dae736a53e2e72a3fccd7559535c"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.475,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_low_base-7.json.gz",
+      "sha256": "47e145459d6713ebbb4f27403c0a0b9b6a8043180f7a943c730dcd6f99417a42"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": null,
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_low_base-8.json.gz",
+      "sha256": "2719e90b1575c1681c99b6d9df54f4727a575e163ddebb796468631480475545"
+    },
+    {
+      "name": "rover_low_base",
+      "vehicle": "rover",
+      "arm": "base",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "cloud_stale"
+        }
+      ],
+      "file": "rover_low_base-9.json.gz",
+      "sha256": "b997cf2b38c6ab6cdf5520d50085af05f2a3047e7add06f1b36813c5394fcfc9"
+    },
+    {
+      "name": "rover_low_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 3.493,
+      "echo_fault": null,
+      "lidar": 0.7493318143010893,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_low_both-1.json.gz",
+      "sha256": "017dae0b0f3701a18beef45014fb522de8bb07b377d87f5e5b237fe7ddd9a2e1"
+    },
+    {
+      "name": "rover_low_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_low_both-2.json.gz",
+      "sha256": "7674f7989c6fd051002842818de15c6fbad2e2b0e5793a21b05760503adb19f5"
+    },
+    {
+      "name": "rover_low_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_low_both-3.json.gz",
+      "sha256": "a815859f21ebcdbd88ed000dd4a75e82ec5c4555eaaa77ae52ce7e1d541a6810"
+    },
+    {
+      "name": "rover_low_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "error",
+          "reason": "drive_completion_unconfirmed"
+        }
+      ],
+      "file": "rover_low_both-4.json.gz",
+      "sha256": "21c223628c5e444195b1303176fa6d195239175f743924d4152e649eb782fc4b"
+    },
+    {
+      "name": "rover_low_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_low_both-5.json.gz",
+      "sha256": "3472e58d4d1c79dbce2b6c89d9f67232ab313686e120e2f9a3c079ec502ee08f"
+    },
+    {
+      "name": "rover_low_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 3.496,
+      "echo_fault": null,
+      "lidar": 0.7493314617082061,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_low_both-6.json.gz",
+      "sha256": "69d304e43eebdf666bceec23588ded082bb43fbfe170b249d107718e00d9ead1"
+    },
+    {
+      "name": "rover_low_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 3.495,
+      "echo_fault": null,
+      "lidar": 0.7493316967701282,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_low_both-7.json.gz",
+      "sha256": "1795c356ccc5099f8fbd81b859b934c69771930ceaf134c257e805d1798e3816"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 7.3,
+      "echo": 3.477,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_low_echo-1.json.gz",
+      "sha256": "3081de2d46027b5d2abd8248e95ba3e4b1fea4dcdec6f92522266e90d21e39d7"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_low_echo-2.json.gz",
+      "sha256": "6a06fa8ed7d74b957b6bbcc63f30210f693f89e3b623b0bc7a1d55ee412b75b9"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "cloud_stale"
+        }
+      ],
+      "file": "rover_low_echo-3.json.gz",
+      "sha256": "0cf125f6b650871ba0c1168104243dbbd6904e1045cd07660aaede8b29492578"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": null,
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "error",
+          "reason": "drive_completion_unconfirmed"
+        }
+      ],
+      "file": "rover_low_echo-4.json.gz",
+      "sha256": "a75b2352104c5c3a8e7e3bb10c4a42f90d84167b29fce7aae8e3446cea05c266"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_low_echo-5.json.gz",
+      "sha256": "f0954ae4f4065e0119899556a710b32dfc2c6410db8130d89827fc64335510f2"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.375,
+      "echo": 3.494,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_low_echo-6.json.gz",
+      "sha256": "9ed8f089993d392c240dc7e100d4d0565e700c191886ed3784c538b1d8dc8ca6"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "timeout:",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "hazard_stop",
+          "reason": "server_trip"
+        }
+      ],
+      "file": "rover_low_echo-7.json.gz",
+      "sha256": "21b9a7643c528022885c9eb13ab25f1b8e388b08e0db2b60280e8bab1b686672"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_low_echo-8.json.gz",
+      "sha256": "d66e14b4e634977799018b7dd73936735cf6d1d1674bdb20d59f51c9f1d44797"
+    },
+    {
+      "name": "rover_low_echo",
+      "vehicle": "rover",
+      "arm": "echo",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 6.7,
+      "echo": 3.493,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_low_echo-9.json.gz",
+      "sha256": "cda71b98de7c0bebf5c5b1b9181485bbb9ed57a35537259063b284f8f2c8d04a"
+    },
+    {
+      "name": "rover_low_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 0.7493312854117645,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_low_lidar-1.json.gz",
+      "sha256": "692fad545be3db74e143845df04df2c4bf1e05c8b01db5419ca88d491b2005a6"
+    },
+    {
+      "name": "rover_low_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_low_lidar-2.json.gz",
+      "sha256": "b6943db57385f3f3e1c2f3127e5487ada2f0c03a64f485a6bf850dd2a8e012a0"
+    },
+    {
+      "name": "rover_low_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_invalid"
+        }
+      ],
+      "file": "rover_low_lidar-3.json.gz",
+      "sha256": "080c99404fcc4ec4330e1d8be3f6f5f66cc0f23d5a440b46ca88f51f88d51e34"
+    },
+    {
+      "name": "rover_low_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 0.7493314617082061,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_low_lidar-4.json.gz",
+      "sha256": "94434072db58581278402f3af61016bfe1d05b9a0683426f53e6bcd36e97aa3e"
+    },
+    {
+      "name": "rover_low_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "error",
+          "reason": "drive_completion_unconfirmed"
+        }
+      ],
+      "file": "rover_low_lidar-5.json.gz",
+      "sha256": "5514664b859e772262ff21fcd0a687da0b1bddec90d2d39642e9241addea80e8"
+    },
+    {
+      "name": "rover_low_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_low_lidar-6.json.gz",
+      "sha256": "725ae75981c68ccb9e037bba4811a5a2496c79ded0f745aad1be9fa73973c208"
+    },
+    {
+      "name": "rover_low_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_low_lidar-7.json.gz",
+      "sha256": "3a008604a3cdd537c02e309d28505cd12573dc39d8b623d5c400a35d93f4fbd7"
+    },
+    {
+      "name": "rover_low_lidar",
+      "vehicle": "rover",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 0.7493312854117645,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "rover_low_lidar-8.json.gz",
+      "sha256": "60640f89d3476d05bd34757cebc40b09304f051e69d90335c6e4ca430fc77353"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": true,
+      "starts": 1,
+      "mm": 7.125,
+      "echo": 3.477,
+      "echo_fault": null,
+      "lidar": 3.448554756591755,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_silent_both-1.json.gz",
+      "sha256": "1700c7a67bf84db3169d29b9a6585d59956aff06d9428408c9643738a96bf72f"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_silent_both-2.json.gz",
+      "sha256": "b766b1bc8e572a191c5d67930be8c43dba9e02a7a2e49aaf40b49572b551ea06"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_invalid"
+        }
+      ],
+      "file": "rover_silent_both-3.json.gz",
+      "sha256": "9379cf3e5970e50d786614e40c395eb854d07ad85f8ef2461343beb2790c6e4f"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "witness_stale"
+        }
+      ],
+      "file": "rover_silent_both-4.json.gz",
+      "sha256": "5be2a67ac0441bed3b53a0486104807af2c165b6f13a915c81e04600568a5828"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": true,
+      "starts": 1,
+      "mm": 4.375,
+      "echo": 3.494,
+      "echo_fault": null,
+      "lidar": 3.450303001997232,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_silent_both-5.json.gz",
+      "sha256": "449cf588dcdc841797500e17d1e93975773af2be4a2b6c17c29902d8fb515d3a"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": null,
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "hazard_stop",
+          "reason": "drive_feedback_stale"
+        }
+      ],
+      "file": "rover_silent_both-6.json.gz",
+      "sha256": "8a9909fd45e9dc8836ff31d4be0f78ddea49acbb70cf1a84a45ec690b520770e"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "timeout:",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "hazard_stop",
+          "reason": "server_trip"
+        }
+      ],
+      "file": "rover_silent_both-7.json.gz",
+      "sha256": "2cfed7e40a52f20a172a8f7fbbb008ca26918c4f45f86e3e619508ad48b2cf40"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "error",
+          "reason": "drive_completion_unconfirmed"
+        }
+      ],
+      "file": "rover_silent_both-8.json.gz",
+      "sha256": "bde5e417c2509a96865c17490307cd141d0ccc26d3d312210494d560cdc31057"
+    },
+    {
+      "name": "rover_silent_both",
+      "vehicle": "rover",
+      "arm": "both",
+      "condition": "silent",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.75,
+      "echo": 3.496,
+      "echo_fault": null,
+      "lidar": 3.4503282282017858,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "rover_silent_both-9.json.gz",
+      "sha256": "a9c7c73e9d3084807b53834b8d01e3f6b16bfe8ea745995b34e1cca90d9df894"
+    },
+    {
+      "name": "vacuum_hidden_base",
+      "vehicle": "vacuum",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 10.5,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_hidden_base-1.json.gz",
+      "sha256": "9ff53e18fe1b86fdd6e5c4b34681a511da611cbdfbbef78df660a0c74c134ba6"
+    },
+    {
+      "name": "vacuum_hidden_base",
+      "vehicle": "vacuum",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "TimeoutExpired",
+      "category": null,
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "file": "vacuum_hidden_base-2.json.gz",
+      "sha256": "53ba5036d522fc9d8212f1e328dbc98f72de9d85af5b3ffc2886fdd2eee0670b"
+    },
+    {
+      "name": "vacuum_hidden_base",
+      "vehicle": "vacuum",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 6.475,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_hidden_base-3.json.gz",
+      "sha256": "636ee67bce74d055fd0ea2f1f2068b965d047a4fc66196e6d9c526ccf55e4040"
+    },
+    {
+      "name": "vacuum_hidden_base",
+      "vehicle": "vacuum",
+      "arm": "base",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.625,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_hidden_base-4.json.gz",
+      "sha256": "a6514ebeb64a0eca43fff353b3b9d56521af21147b088445c62d402e5be24469"
+    },
+    {
+      "name": "vacuum_hidden_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.773,
+      "echo_fault": "echo_range",
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_hidden_both-1.json.gz",
+      "sha256": "efd14a420a10adec0e288d062a19433cc56ba7ecee1944bd40b233e3d1d2e64a"
+    },
+    {
+      "name": "vacuum_hidden_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.778,
+      "echo_fault": "echo_range",
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_hidden_both-2.json.gz",
+      "sha256": "aa8fc6acc1b31a1cdb28cdfcb5233ef8404235c85583dd76f1aee6754c84e72a"
+    },
+    {
+      "name": "vacuum_hidden_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "error",
+          "reason": "drive_completion_unconfirmed"
+        }
+      ],
+      "file": "vacuum_hidden_both-3.json.gz",
+      "sha256": "6aaaaca99b7120f4b9b2e4015ba9ff5a72f7b285ea6944278fba3d010767b894"
+    },
+    {
+      "name": "vacuum_hidden_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.79,
+      "echo_fault": "echo_range",
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_hidden_both-4.json.gz",
+      "sha256": "ae60ef01d1565ac6c630004d89c7fcf513ab11e627efeba94f0bae78722efcc4"
+    },
+    {
+      "name": "vacuum_hidden_echo",
+      "vehicle": "vacuum",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.768,
+      "echo_fault": "echo_range",
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_hidden_echo-1.json.gz",
+      "sha256": "78687c8bb9434b963216c5ca86a76ee356519a50e5053612422a97f616b9c6d1"
+    },
+    {
+      "name": "vacuum_hidden_echo",
+      "vehicle": "vacuum",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.79,
+      "echo_fault": "echo_range",
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_hidden_echo-2.json.gz",
+      "sha256": "98e11baf4a202106eb4d86638ff228392acdbb1247d084fd638736fc7c2f21da"
+    },
+    {
+      "name": "vacuum_hidden_echo",
+      "vehicle": "vacuum",
+      "arm": "echo",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 0.79,
+      "echo_fault": "echo_range",
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_hidden_echo-3.json.gz",
+      "sha256": "74e9b1fb5145975871608c656f75b70276a3fa2ac2bd1e3deff8291b0a57cd51"
+    },
+    {
+      "name": "vacuum_hidden_lidar",
+      "vehicle": "vacuum",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 10.075,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_hidden_lidar-1.json.gz",
+      "sha256": "b8b2c01e254ed17d3e1014bb43370dc32c9e0100689cdcb481b5cfef44b73fc4"
+    },
+    {
+      "name": "vacuum_hidden_lidar",
+      "vehicle": "vacuum",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.3,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_hidden_lidar-2.json.gz",
+      "sha256": "4c7cb24b9c08183942babd16d5785f8d9a25b84ce1393a428ec26cefd8eec81f"
+    },
+    {
+      "name": "vacuum_hidden_lidar",
+      "vehicle": "vacuum",
+      "arm": "lidar",
+      "condition": "hidden",
+      "complete": true,
+      "starts": 1,
+      "mm": 6.55,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_hidden_lidar-3.json.gz",
+      "sha256": "8acf657808001f8168c29fea16026eef17b797541c25fed1f3dd806a84fd9cae"
+    },
+    {
+      "name": "vacuum_low_base",
+      "vehicle": "vacuum",
+      "arm": "base",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 10.375,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_low_base-1.json.gz",
+      "sha256": "986e15b64737cad4573ae434d63817f73e80028b311a10ea21885cfe7d100a13"
+    },
+    {
+      "name": "vacuum_low_base",
+      "vehicle": "vacuum",
+      "arm": "base",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 6.875,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_low_base-2.json.gz",
+      "sha256": "8abb522fd76da39efacdcefc03c362a240d22066f985aeea3b56edd2847d4e48"
+    },
+    {
+      "name": "vacuum_low_base",
+      "vehicle": "vacuum",
+      "arm": "base",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 6.575,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_low_base-3.json.gz",
+      "sha256": "4d111eaf913389559f05df21e4ead46902b5c9e8145dc88b7c898194d60ba52f"
+    },
+    {
+      "name": "vacuum_low_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 3.477,
+      "echo_fault": null,
+      "lidar": 0.7493312266462839,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_low_both-1.json.gz",
+      "sha256": "3edbe39db0d2650567dae10b6badc931a96a8adfd970d2d336e44f5e58dc3a77"
+    },
+    {
+      "name": "vacuum_low_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 3.481,
+      "echo_fault": null,
+      "lidar": 0.7493314029427256,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_low_both-2.json.gz",
+      "sha256": "0cf9e136ab84d1d082bb8973d30ef451214685630958b6b9c274ecd87c975c09"
+    },
+    {
+      "name": "vacuum_low_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "low",
+      "complete": false,
+      "failure": "Interrupted",
+      "file": "vacuum_low_both-3.json.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "vacuum_low_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "low",
+      "complete": false,
+      "failure": "RuntimeError",
+      "category": "clear control unavailable",
+      "observations": [
+        {
+          "case": "clear",
+          "status": "hazard_stop",
+          "reason": "server_trip"
+        }
+      ],
+      "file": "vacuum_low_both-4.json.gz",
+      "sha256": "6cd3c4eb73da3ad546a648050129a6cbe2e9c2d377e208dcabc331472fc21679"
+    },
+    {
+      "name": "vacuum_low_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": 3.494,
+      "echo_fault": null,
+      "lidar": 0.7493312854117645,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_low_both-5.json.gz",
+      "sha256": "2b721689d42d0969ad922cf57db90f44ba91e3dcb678112880307461f98665a7"
+    },
+    {
+      "name": "vacuum_low_echo",
+      "vehicle": "vacuum",
+      "arm": "echo",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 10.55,
+      "echo": 3.468,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_low_echo-1.json.gz",
+      "sha256": "694fbd7c2a9a4956ec3814aee854d673ea7db0c228ae8e436948d643d901b554"
+    },
+    {
+      "name": "vacuum_low_echo",
+      "vehicle": "vacuum",
+      "arm": "echo",
+      "condition": "low",
+      "complete": false,
+      "failure": "TimeoutExpired",
+      "category": null,
+      "observations": [
+        {
+          "case": "clear",
+          "status": "completed",
+          "reason": null
+        },
+        {
+          "case": "invisible",
+          "status": "completed",
+          "reason": null
+        }
+      ],
+      "file": "vacuum_low_echo-2.json.gz",
+      "sha256": "00a782178e652f7b47b4c46978239da7b83353c7860cf6f715276c5742c9f591"
+    },
+    {
+      "name": "vacuum_low_echo",
+      "vehicle": "vacuum",
+      "arm": "echo",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.1,
+      "echo": 3.483,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_low_echo-3.json.gz",
+      "sha256": "c25273c8ad2f3c3eddaeff1ae86aa3def249cc78385effdfc36e8aa9be8bc69a"
+    },
+    {
+      "name": "vacuum_low_echo",
+      "vehicle": "vacuum",
+      "arm": "echo",
+      "condition": "low",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.475,
+      "echo": 3.483,
+      "echo_fault": null,
+      "lidar": null,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_low_echo-4.json.gz",
+      "sha256": "93e2d1bc9344396aa290f0568a5fdeda6c828c3cc5bf6009a4d15b9f8de1c962"
+    },
+    {
+      "name": "vacuum_low_lidar",
+      "vehicle": "vacuum",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 0.7493314029427256,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_low_lidar-1.json.gz",
+      "sha256": "9f233f229e0f8e4e891b8f5e8f24345adfbcffc4cb57eadbf8c0f56dd92e09f7"
+    },
+    {
+      "name": "vacuum_low_lidar",
+      "vehicle": "vacuum",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 0.7493312266462839,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_low_lidar-2.json.gz",
+      "sha256": "15b2eb2439e606b15e6096cf76e5a40cea5ae2f83cf1785eeca733e8c1b9e783"
+    },
+    {
+      "name": "vacuum_low_lidar",
+      "vehicle": "vacuum",
+      "arm": "lidar",
+      "condition": "low",
+      "complete": true,
+      "starts": 0,
+      "mm": 0.0,
+      "echo": null,
+      "echo_fault": null,
+      "lidar": 0.7493312266462839,
+      "lidar_fault": "curtain_range",
+      "status": "hazard_stop",
+      "recovery": "completed",
+      "file": "vacuum_low_lidar-3.json.gz",
+      "sha256": "d57151a48c577722c14c2a4e875a065b487078b9c6049748a9446f796701da77"
+    },
+    {
+      "name": "vacuum_silent_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "silent",
+      "complete": true,
+      "starts": 1,
+      "mm": 10.55,
+      "echo": 3.468,
+      "echo_fault": null,
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_silent_both-1.json.gz",
+      "sha256": "98220d5ec9d970329a48819e0d53d078600004dbd0b64ce8f3cbf7579208a2c6"
+    },
+    {
+      "name": "vacuum_silent_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "silent",
+      "complete": true,
+      "starts": 1,
+      "mm": 7.225,
+      "echo": 3.481,
+      "echo_fault": null,
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_silent_both-2.json.gz",
+      "sha256": "517290d627da7c7956e65c8449e115dd88f688c6529ac16f36573ee9fa85e67b"
+    },
+    {
+      "name": "vacuum_silent_both",
+      "vehicle": "vacuum",
+      "arm": "both",
+      "condition": "silent",
+      "complete": true,
+      "starts": 1,
+      "mm": 5.55,
+      "echo": 3.494,
+      "echo_fault": null,
+      "lidar": 1.11822729956536,
+      "lidar_fault": null,
+      "status": "completed",
+      "recovery": null,
+      "file": "vacuum_silent_both-3.json.gz",
+      "sha256": "6e3f9f0b2f390048079d7a4dc82ff6927131802582ed8e3e69512cd213831dec"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "hash": "abc6ec28e3fe0079d4b77c71b4e3c8946c03b7d9ceb82ebfd129b631b883b9df",
+  "start": [
+    0,
+    8,
+    18,
+    29,
+    40.8,
+    49.6,
+    63.8,
+    79.5,
+    90
+  ],
+  "cut": [
+    0,
+    6.42,
+    14.85,
+    23.27,
+    32.1,
+    38.51,
+    48.8,
+    61.01,
+    68.4
+  ],
+  "lines": [
+    [
+      [
+        0,
+        "Would you let this Mars rover move?"
+      ],
+      [
+        2.46,
+        "In our Gazebo simulation,"
+      ],
+      [
+        4.26,
+        "the sensors report a clear path."
+      ]
+    ],
+    [
+      [
+        6.62,
+        "The obstacle is just seventy-eight centimetres ahead."
+      ],
+      [
+        9.93,
+        "The safety boundary is one metre."
+      ],
+      [
+        12.22,
+        "Even a short drive must be refused."
+      ]
+    ],
+    [
+      [
+        15.04,
+        "We hid the object from the cameras and lidar,"
+      ],
+      [
+        17.81,
+        "then moved its collision shape behind a wall."
+      ],
+      [
+        20.74,
+        "Both the rover and the vacuum started."
+      ]
+    ],
+    [
+      [
+        23.5,
+        "An additional simulated array checked thirty-three beams."
+      ],
+      [
+        27.26,
+        "With the box still in the model,"
+      ],
+      [
+        29.1,
+        "it stopped all six requests before motion."
+      ]
+    ],
+    [
+      [
+        32.33,
+        "But removing the box from that model defeated the array."
+      ],
+      [
+        35.72,
+        "Every one of those six requests started."
+      ]
+    ],
+    [
+      [
+        38.74,
+        "For a controlled work area, we tested a separate access gate."
+      ],
+      [
+        42.78,
+        "An open contact blocked the rover."
+      ],
+      [
+        45.35,
+        "Two falsely closed contacts let the vacuum move."
+      ]
+    ],
+    [
+      [
+        49.02,
+        "What if the safety monitor crashes?"
+      ],
+      [
+        51.57,
+        "In eighteen runs we saw no late forward commands."
+      ],
+      [
+        55.31,
+        "Under load, the longest observed time to rest was"
+      ],
+      [
+        58.03,
+        "four hundred and forty-five milliseconds."
+      ]
+    ],
+    [
+      [
+        61.31,
+        "A stop command and a stopped vehicle are different."
+      ],
+      [
+        64.56,
+        "Replay the commands, wheel measurements, and failures yourself."
+      ]
+    ]
+  ]
+}

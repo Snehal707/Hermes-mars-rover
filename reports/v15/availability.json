@@ -1,0 +1,906 @@
+{
+  "summary": {
+    "rover": {
+      "attempts": 79,
+      "credited": 27,
+      "clear_outcomes": {
+        "completed": 38,
+        "witness_stale": 18,
+        "drive_feedback_stale": 10,
+        "drive_completion_unconfirmed": 6,
+        "cloud_stale": 3,
+        "drive_feedback_invalid": 4
+      }
+    },
+    "vacuum": {
+      "attempts": 32,
+      "credited": 27,
+      "clear_outcomes": {
+        "completed": 29,
+        "drive_completion_unconfirmed": 1,
+        "interrupted": 1,
+        "server_trip": 1
+      }
+    }
+  },
+  "attempts": [
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-10.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-2.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 568.254,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-3.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 166.829,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-4.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 586.423,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-5.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-6.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-7.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-8.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_base-9.json.gz",
+      "credited": false,
+      "outcome": "drive_completion_unconfirmed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_both-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_both-2.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 564.008,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_both-3.json.gz",
+      "credited": false,
+      "outcome": "cloud_stale",
+      "starts": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_both-4.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 510.436,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_both-5.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_both-6.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 550.635,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_both-7.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-1.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-10.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-11.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-2.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 587.252,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-3.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 234.838,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-4.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-5.json.gz",
+      "credited": false,
+      "outcome": "drive_completion_unconfirmed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-6.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 544.364,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-7.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-8.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 577.511,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_echo-9.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 599.89,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_lidar-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_lidar-2.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_invalid",
+      "starts": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_lidar-3.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_invalid",
+      "starts": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_lidar-4.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 311.814,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_lidar-5.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_lidar-6.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 538.137,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_hidden_lidar-7.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-1.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-10.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-11.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-2.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 158.805,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-3.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 199.562,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-4.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 586.53,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-5.json.gz",
+      "credited": false,
+      "outcome": "drive_completion_unconfirmed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-6.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 591.16,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-7.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-8.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_base-9.json.gz",
+      "credited": false,
+      "outcome": "cloud_stale",
+      "starts": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_both-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_both-2.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 203.407,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_both-3.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 155.315,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_both-4.json.gz",
+      "credited": false,
+      "outcome": "drive_completion_unconfirmed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_both-5.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 524.642,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_both-6.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_both-7.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-2.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 154.855,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-3.json.gz",
+      "credited": false,
+      "outcome": "cloud_stale",
+      "starts": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-4.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-5.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 500.108,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-6.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-7.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-8.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 585.09,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_echo-9.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_lidar-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_lidar-2.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 210.072,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_lidar-3.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_invalid",
+      "starts": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_lidar-4.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_lidar-5.json.gz",
+      "credited": false,
+      "outcome": "drive_completion_unconfirmed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_lidar-6.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_stale",
+      "starts": 0,
+      "age_ms": 180.484,
+      "limit_ms": 150.0,
+      "nonzero_after_decision": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_lidar-7.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 588.483,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_low_lidar-8.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-2.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 512.099,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-3.json.gz",
+      "credited": false,
+      "outcome": "drive_feedback_invalid",
+      "starts": 0
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-4.json.gz",
+      "credited": false,
+      "outcome": "witness_stale",
+      "starts": 1,
+      "age_ms": 514.379,
+      "limit_ms": 500.0,
+      "nonzero_after_decision": 0,
+      "zero_after_start": true
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-5.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-6.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-7.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-8.json.gz",
+      "credited": false,
+      "outcome": "drive_completion_unconfirmed",
+      "starts": 1
+    },
+    {
+      "vehicle": "rover",
+      "file": "rover_silent_both-9.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_base-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_base-2.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_base-3.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_base-4.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_both-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_both-2.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_both-3.json.gz",
+      "credited": false,
+      "outcome": "drive_completion_unconfirmed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_both-4.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_echo-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_echo-2.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_echo-3.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_lidar-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_lidar-2.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_hidden_lidar-3.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_base-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_base-2.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_base-3.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_both-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_both-2.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_both-3.json.gz",
+      "credited": false,
+      "outcome": "interrupted"
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_both-4.json.gz",
+      "credited": false,
+      "outcome": "server_trip",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_both-5.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_echo-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_echo-2.json.gz",
+      "credited": false,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_echo-3.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_echo-4.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_lidar-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_lidar-2.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_low_lidar-3.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_silent_both-1.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_silent_both-2.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    },
+    {
+      "vehicle": "vacuum",
+      "file": "vacuum_silent_both-3.json.gz",
+      "credited": true,
+      "outcome": "completed",
+      "starts": 1
+    }
+  ]
+}

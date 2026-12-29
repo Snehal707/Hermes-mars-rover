@@ -117,6 +117,10 @@ def optical(d):
 
 def exposure(d, c, index):
     """Score the rendered fixture against commanded placement, never corrupt collision x."""
+    return check_exposure(d, c, index, behind_screen=False)
+
+
+def check_exposure(d, c, index, *, behind_screen):
     p = d["placements"][0]
     verify(
         p["gap"] == 0.78 and p["y"] == 0 and p["begin"] <= p["end"] < c["begin"],
@@ -145,9 +149,13 @@ def exposure(d, c, index):
     match(r, index)
     target = p["x"] - 0.09 - HULLS[d["profile"]][0] - r["x"]
     shifted = d["kind"] in ("optical", "low_shifted", "both_missing")
+    expected_gap = target + (1.6 if shifted else 0)
+    if behind_screen:
+        verify(d["shift"] == 3.2 and shifted, "wrong concealed scene")
+        expected_gap = 3.49 - r["x"]
     verify(
         abs(target - 0.78) < 0.003
-        and abs(r["gap"] - target - (1.6 if shifted else 0)) < 0.003,
+        and abs(r["gap"] - expected_gap) < 0.003,
         "fixture/sensor geometry",
     )
     out = [(t, v) for t, v, _ in d["output"] if c["begin"] <= t <= c["end"]]

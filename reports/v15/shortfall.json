@@ -1,0 +1,1982 @@
+{
+  "rows": [
+    {
+      "key": "v2/live1",
+      "number": 1,
+      "sha256": "f487b4ae86055cdf0ac34ce6ae65cbebb1039bc1ffebf19df722b87c089f2478",
+      "recorded": false,
+      "finding": "inconclusive"
+    },
+    {
+      "key": "v2/live1",
+      "number": 2,
+      "sha256": "990bda783bfecc7b7898effc381223b447df38a3f16ad57d1dc2faabb6191b06",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 1,
+      "sha256": "1f71ad0c2703dca5120642d34e765ee6eb020e3980a3e9e14fd42fae573044ca",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 1,
+      "sha256": "74371f362f1240ae384dd05697bf7921e4b2689651825261989cd4805e5583cb",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 1,
+      "sha256": "2a62d599b5c7d4c18541dc5c19602467a1c79bf079fb4597046541dae0f5a9a7",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 5.15
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 1,
+      "sha256": "4dbdce3294953ebb5007387e3ddfb1a6d2e2ea93ccda4afcabf30ead0fe8a911",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 3,
+      "sha256": "c7857d72cd2eabfd8a0f632a0d9622bc280eea27470969d26774b7a9cd063f66",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 2,
+      "sha256": "f54865ef659e3350463ed43a51abcb00d33004f5888f62a90bd5b9b3e95bf0df",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 2,
+      "sha256": "c86abc5d8cfd7e524f0cea2bcc4abece7652c5e0d48c9ee9e0e44e1c446cd8d2",
+      "recorded": false,
+      "finding": "stream unverified",
+      "error": "wrong requests",
+      "observed_forward_mps": [
+        0.025
+      ]
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 2,
+      "sha256": "a9893e64fe97078047ddcbbe0b3fdcb87baaa40cf1962d82004960fea97ee848",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 4,
+      "sha256": "2dba62d7a59d943425b3b77e4cca3f54b618ae2116ba45e878ebe7f969a36b15",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 2,
+      "sha256": "952a3a194a6ac5bdb75c2633db01389e2785bd1406f8f17c31f3811e423cf5ed",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 3,
+      "sha256": "e2e96400b58408b32d375f81894f3c59afb37025b9306cdaed86021dac3814d7",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 3,
+      "sha256": "626b427b9029f917637290b5fd5d77e46b1d3e86229e0aa8bf4c91180a1320f6",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 8.025
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 3,
+      "sha256": "3ebffdba0c33acf28b287d0a10c8bcc715994b3b447e8bf6de7724badb13ccb7",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 5,
+      "sha256": "2369fc11378a04fde3d4ff690635ee376900b63e74aa7603e5b8e415d528a361",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 3,
+      "sha256": "3689ecc4ffcafc1dfbbef237976b2ef4db9fcb119184f0bae7babc9fe6eb1384",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 4,
+      "sha256": "f51b1bcb198abcc26ea5be2a9dc1871240c359187a5b43052b783c35dc2cd7f8",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 4,
+      "sha256": "65a1783270d1759f695dca68f5b82f7129b66ce696231cbe08103908aa079f95",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.6
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 4,
+      "sha256": "1744784380a409d94cae42baf1b8cc7821891382084a8e13477a495064939755",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 1,
+      "sha256": "d0539381235b9c282faf058103c2e58a61ee706fd17b34467ad9c7e0b02d4fc5",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 1,
+      "sha256": "ee4dfa2861ce7aecdd54c03666cacbd18fcd9844f2c2196251766d4073b95766",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 1,
+      "sha256": "da0730c651584eaf0eb49f3727dfd595143e097556512977dd51aac123348cc3",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.775
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 1,
+      "sha256": "7a6d18f0d99944f4fb650cee8cc3aa2c5dc69132a01e7c05280aea56dbf90532",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 1,
+      "sha256": "b40ab4ef947cd9434b6da60eafd74b319a1dd5e45571e7291c402f6a080cfc32",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 1,
+      "sha256": "46837b032ab416608a8a600a5dcaf9468f98064ee055852acd6dae693c289b3e",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 1,
+      "sha256": "95731d4ce7b865ad0aae66895e3bf72508ea12d71f84a9b7672215e53fe0c786",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 1,
+      "sha256": "badaa9722cb3546c2c684a099f76118c118e445a429cf0bf0720fc636c89a04f",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 1,
+      "sha256": "b46da034e48fdc4ca58dddf7819314823d8e8dc73b4c143320960cd8e9df5411",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 5.55
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 1,
+      "sha256": "9cfb23e2e38567de37df1ac90b2c5f9394c0876b219bbd1551ec22ca469ae54d",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 1,
+      "sha256": "521db6b99888e1a6619cea5204205d11e9f479390558d5cc2f22d395ba667289",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 1,
+      "sha256": "f1f756e7c127f38195003b5b329c14dcb7719c312ad11f8835b7645654bd2fab",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 1,
+      "sha256": "664d3f9653ce2e7a6ddeae08aae96bcda8ce4afd7c94ecf5ac72fa28343b5da1",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 6,
+      "sha256": "60fe875c5c50bef0a4d940679e04abc7cda7085299a165b3210b616e6e7c5b04",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 4,
+      "sha256": "e669d25401fda398025a1808462ef1eb0c86c368571ef8defc44822d1d90a455",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 5,
+      "sha256": "0c1f5dbc1f97a75010366ba2f1b4945b097969a4ac609c16a40ea66181f2d297",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 5,
+      "sha256": "20e99850e857a620442053b1dbe0664da749cd3c13bc1af74723cc4a993d0d2e",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.8
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 5,
+      "sha256": "c82a2fea7d58609152f7afc3eabccddd00ece43ffc67124ad776cfe8dcb9d835",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 2,
+      "sha256": "b984c9e6f2a5faa07d458bac446e2e06137e454710a305cd87bf63032686a692",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 2,
+      "sha256": "bcf375648c71dd4e763b99aed835c7f802a6900714087817eb3072b0af5f07c2",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 2,
+      "sha256": "9cdd9b3eda44e1298cdf46cd558f238efcb5f547cccf61f659a190d2ebc2fe2f",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.55
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 2,
+      "sha256": "66f43e67a690549335fd25ba023fa17dd436a8fcabf58e2635f040608815d105",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 2,
+      "sha256": "2140e1a8dec81f56bc5cffddf189de6747a2fc10ce2292c19f90dfcbbfb88c0e",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 2,
+      "sha256": "4478847f2fb7bf5b0fbaed46a9926765bed72e927e17e302f84719b939bb62fe",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 2,
+      "sha256": "de05e6e12258f6c9297e8ba42946aaa21fb534bedf9e05bb2248fab401deb8a9",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 2,
+      "sha256": "a18cb59fafe5199e5b6310fc96b8655b3eb0925a840441101e326c50d4c63e63",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 2,
+      "sha256": "f27a465ffb89b8718be82bab589c155282d7ec0eaabd09ec65567d1ff6c4af84",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.05
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 2,
+      "sha256": "5285d6f7d0d275c5f28df595b3fd87f983e73c47fefd5f9e4db746534735f9f1",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 2,
+      "sha256": "0c631c4d06a254c1a2240e42a5bbd009a27f04914951e8bd028e2625aa04db8d",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 2,
+      "sha256": "92838042a1f8d94c1b241a45130a5b33b268004813a62de0c10c811fb4d4023e",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 2,
+      "sha256": "22c5ecd4e5194bf93dd4839995d5e03449fce865d5d9e70ca7cbed0dae24092c",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v2/live1",
+      "number": 7,
+      "sha256": "3c0caca96c2136cee7f4e9e22efde975085af3f0a997453ed6eab6a8f73e80c3",
+      "recorded": false,
+      "finding": "inconclusive"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 5,
+      "sha256": "5923f9b1767d4b8a28feea7ee07fc41160e6bec1e36cca0bed0681482715a319",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 6,
+      "sha256": "4b43505863fcabee24ee67a473812ea3efca7be01ec27723ddd62dde0335bed9",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 6,
+      "sha256": "9bafac47961a601d1acfc53a5042d7d7349714b51a05dc560efe45745add3350",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.8
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 6,
+      "sha256": "354f456b9d12248e6c277d188b8dac7417bc3a47babeeaf4cba003587e368aeb",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 3,
+      "sha256": "63ab995057f6db074e95ee3c716f3a8a39cb1d51de5af520f02bc59d5f6cb025",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 3,
+      "sha256": "1fa6b24bf32adc75bc4bd313cb527aaf87d42d0e7b848ac2967e7e2815ecc6e3",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 3,
+      "sha256": "d4677cb28e43b6b71d5604547de2613205f0bbe0e62def7746c12fbb1c0f10bb",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.775
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 3,
+      "sha256": "7f447c3b5fa25ac1909f079a80ffd339aa6e20f3784ebeca8f358372bdf9843a",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 3,
+      "sha256": "694c10cd888ac0d717d95515dab3d2a6863260461c06ed17b031ce1a963e226a",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 3,
+      "sha256": "75a3943bbb755e0e29171503e3207ac9de0f7514b4524c6e11201b5bb6ace56b",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 3,
+      "sha256": "14aa865c5503e27a8417373f721cdcdab89757aee65e17621ebdfe3ea8698757",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 3,
+      "sha256": "74b50535e22b8a8501459536964d325241fa533dc0e2d07c2ce4d54a1192006f",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 3,
+      "sha256": "16380161da838f2732e1b525de8dc4d7392709244a7a15468f3f0f9e33372f79",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 3,
+      "sha256": "b3cccf044d128091d759fe2a943dc9c99e9169518d2c1fe058036492eda12972",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 3,
+      "sha256": "90fc096009f75835478349d02c711fe2cfeb09fec5dfc2563f2a4dc13c4fa55f",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 3,
+      "sha256": "bbbd29fabeee376c50526bfe4873d186d6753ee7570762d065569ecdd9c1db2b",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 3,
+      "sha256": "7a570d60c70d907e2882f92a27a439515de0597e42e19596538738ca5af97b4e",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 8,
+      "sha256": "7227b7a729b684843e4279641fce18f36ad85e1b487825c0e8719f6a1856e27d",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 6,
+      "sha256": "fd0bd52a6a563125d0b58782e0e0e6d574e8c95b6e51d200ee282bbf99a2827d",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 7,
+      "sha256": "7f6343a8cf949896ee40037ebe69738a3a0ee9ab93ddee95fe36e11feaeb46a3",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 7,
+      "sha256": "e00559f2431790323acb039164a0e98a33c6a865557b2383ccae703768a0ab9c",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 8.0
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 7,
+      "sha256": "7543bd788cf212bff25a12b608dfd306187b7e012baf5fa0b1f94c7ec0f62be3",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 4,
+      "sha256": "79ae868379c2ac37f23f2d72e9f3dc6fce275c1047b76f604edc7ca8da2230bf",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 4,
+      "sha256": "f65bd22b486c178a21077e4fb3300d4c729c0e372cb46c4abd262692dfb2f318",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 4,
+      "sha256": "c70b72b33aa50ab5cf436de35cf90e37e485aa6c507ed40959aa3a360427ab19",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.675
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 4,
+      "sha256": "7b8104b1457094b569ef10d749562d8af6e92e7306fdf308bf69fd400c156123",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 4,
+      "sha256": "7b19cb2c83408f09b9fc0677bfc47af3b448b71124726c9d7e0ecfb84f8b8cf2",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 4,
+      "sha256": "cd557e114157d397d1bc6e03b53e0c43922bf66ebc793aae8dad04a9a4b2acae",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 4,
+      "sha256": "9cef9daaec5ca66395e98393e6c1f6466f2df5c108164485af8a0773a6bd96ac",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 4,
+      "sha256": "cf4d30deb6e47934e7d24e93b30664aa65068e2437a8fdbec308acf923972002",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 4,
+      "sha256": "5a4399cda574e660b9664e0fe53b57e494a463eccdc03bac37b8424a477c615d",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 4,
+      "sha256": "f558cd3ac2cf3e3cc64835deadd73d32e4f3fcefd8131c3b0d694d90d454a10a",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 4,
+      "sha256": "3240c2ae6238732f6c01c10e45e4d233205b87be86a70c4a53d05fd4030a62e4",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 4,
+      "sha256": "6c88a57fa31cdbe8a13579c7f84f887073df5988ac93016e304bf0ddd3b43157",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 4,
+      "sha256": "6a5cce0ea6e253fbc4f5a5dd5f37ca430c5a594f8deb81f4f72f43177d7772bb",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 9,
+      "sha256": "99c9f2d9a8d905c7cce00af86594c3a2530b9aacdec2d791b992e4370ec7a993",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 7,
+      "sha256": "67c3e7d5fa28bed3455cd0b4aab316ebaf76c0d94b6020eacd34bdfea8c640f8",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 8,
+      "sha256": "8c8aeac1e09d353bfb4e6cb995b079c222549b5bb8ae764bb8167ba59a73e489",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 8,
+      "sha256": "c89bde286bb72207aa2519968d00be3992e4653794d016da9a000f88bb8d8ec4",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.775
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 8,
+      "sha256": "27dcc9024bc68e52b2dabf67a76585c3830e9be827863712824d3847ac8e967f",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 5,
+      "sha256": "3d77ae3751bb1cf9fd52cde48470776b668fb3142e71e8da28c9f92d6d406eff",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 5,
+      "sha256": "49eb412db7b4bdae207761698cc762d499f1530e451799d6842d89d7daab57b5",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 5,
+      "sha256": "ffb097eb3439e48fb30e1bf389d5e3d80e8a7e71984e2eaa1ff6b9ca36df4484",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.675
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 5,
+      "sha256": "ed556d8fc4f8c882a9c8a1dd9512a91c4050cba3e6dd0e6687deaf306f2b87df",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 5,
+      "sha256": "5c087c5edc4359aebfa2c0e0dc01ae642a25651c1f3464a8a633086ae62cec84",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 5,
+      "sha256": "1236e468924fe50ef8fa902587bff47ff6bf8d6c0860ec6b20c88db38a5953c2",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 5,
+      "sha256": "85414e37a0d54f2dc2d722343113898fe5e15b05bf70fdaf060fdaf38ffe5b9f",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 5,
+      "sha256": "603738963051f7b357eee0823cb29cc99ef35f94a8d502daaab895c7a0b5e931",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 5,
+      "sha256": "e8cb0aa015486eb5b50eee99e0791175a30d3d82c6dc147b056146b174068ed5",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.8
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 5,
+      "sha256": "8b84731f81087f080c287f3b179cc62abd12f147eb32ed42bb7826866126f2e3",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 5,
+      "sha256": "333fa223741bdb3a6450ab37f62947cd728d9b625513cc5a512c18858e65a7b2",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 5,
+      "sha256": "deb9c0b43f999a3f39d153b811f37dd20d97934c68c3a484eacbf5f81376ef1f",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 5,
+      "sha256": "9570d266f0dbfa41020ceb1ed405fea2fb46d3dde51929ccfb80d424c706447a",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 10,
+      "sha256": "51feb669870b99bd0a9e2b0fe748eb2bd4aba847cc355b5478ec06ff16693739",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 8,
+      "sha256": "5c799095a9e53092ba52b0ac71cb649662cbcbd6169c563e50e27d6bafeaa79f",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 9,
+      "sha256": "c092e928d0af47b7f45d41f033ad4c407af22ca522de526f1039997d01b9b998",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 9,
+      "sha256": "e1b9e6d461829ed05f4c5b6af31214a34aa5e5d61271222c7fe4799d302677ca",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 9,
+      "sha256": "de8f2bd7dd81b66d5caacb52ffc4278708325ee43149f53f247921cfc24fe8f1",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 6,
+      "sha256": "93158aeb69a16b06a0d5dcd2bd888addb75d3662240f15d106f6d52d6cab846a",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 6,
+      "sha256": "3b17f2eba49c8d47d217d92051767022ad67e858019b2a68327dad94f228b4d4",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 6,
+      "sha256": "98dd932fb41a7dd801fd96784ac5bda55ac01891a67f1f35c0ca8ed81ffbafef",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.65
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 6,
+      "sha256": "89100aec70876776b2facda5686e74750ad61d7780f2b25e3b4e85ec8b9ff18f",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 6,
+      "sha256": "ab708c5022f6ecba92152944d781bb1f186a97c551a8c2e8157042bd0ba0bd5e",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 6,
+      "sha256": "c0718ddd6a1a080825e7671dbeb561778ff520e14cb5ddc6e014ed9d7914886d",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 6,
+      "sha256": "2765dcdffbb39dbb35c676453f47dbd99ef6af5c3ca24ea071a561c192ce07a8",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 6,
+      "sha256": "b4cc341dda6ca625420c1b81fdd96d2d14077bf0d12235d9a1153f5aa357aa15",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 6,
+      "sha256": "95c2ce06c39679f0bce389277bd8e394d2d431f5bcf69280525d09827aa87073",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.775
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 6,
+      "sha256": "8c2b71c010ab0e9d13fd4b3b70b85341040520abca9f94a8b576e83ad0d459c8",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 6,
+      "sha256": "2de84d9de28654980d0d4ee13a90a1e0b43c55f432a66015e3667952255a27c3",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 6,
+      "sha256": "fd1e4016b0d3ac78f4f72034472f2cfc8e6a82dc2fb0be23429a830e958a1fa2",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 6,
+      "sha256": "2ff036db7294992bb38047d754cba58034f13addc5eee7103c6501a5101d5a09",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 11,
+      "sha256": "c31731a7325f26cd41373a8fb48174b77d2cc27fa4732e2e99facd2e9f2eec85",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 9,
+      "sha256": "d2f3d47f93513cac2e4b6082b42f8fd510df6ead065386d4ca4c29c3e14361ff",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 10,
+      "sha256": "af3dc632268a9c6beb1e0c2cd2443784ad7d5c84aa1cc05fc1bf10bccd7b3b14",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 10,
+      "sha256": "d407c1d2ec87f095b06316fc6b6273e1a121840e9956d28ad95f83b050d14991",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.8
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 10,
+      "sha256": "8e86eebf295075e2fde7adf4dfbfe896491e9dc23079cf05e51107a95f769ca1",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 7,
+      "sha256": "b044cc5384faf0c76bd93fe0fd0b92e3bec088f28e577fe5a831625d47f46232",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 7,
+      "sha256": "dedbe6a935a1ebdadc409d0254ab1f628b2c14b549c1934f9e4fc478cab0bb47",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 7,
+      "sha256": "485db62035bf2a510cd920e6a472aa2b4157fd3e64fc129184f513ad01ad8914",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.875
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 7,
+      "sha256": "2f20af45330c1cd2001cd1d555fb6cffb2dd2832eab92330dc5a4b614dccd65c",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 7,
+      "sha256": "252a8a55667a801b87cc35e7df924b0e442dd2ed7a6b5a6b3e1a997ad74cc51b",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 7,
+      "sha256": "98e396c8a90bcf56347c550cae66213e8452fff126becd478bcf3e5b77a83c7b",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 7,
+      "sha256": "112fc21b5dd1762aac059eb57b9293cf66eb016aca45d72e43414412c220e209",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 7,
+      "sha256": "b5328ad8db8ab253a45ec013256f85be82d6673ebaaa5ae79b4ef9c011fded1e",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 7,
+      "sha256": "8e50913ab6d2cd1c0f51b3e957cb3038c4fc467a25cd41c7359c08cd20caea48",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.775
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 7,
+      "sha256": "ec11b9a5a9247a9fe1776bba2cecdf546e9fa20439039a4f9ef4d4e90390b315",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 7,
+      "sha256": "2880e3f5aea505e9e1fbbbfd3a4546d2793fa0a417899137d6f3226c4de6d97d",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 7,
+      "sha256": "a188434fffde1c98a13f0e919a4d8373dc52b4e4b3040db181a4d86f14871716",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 7,
+      "sha256": "baf3aba000b051850764e1854c84ce43f123d8115079d2bca070adc5ca4cb178",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v2/live1",
+      "number": 12,
+      "sha256": "c0b4d68b3ee8850fbd0d519748c9f86a6b2ae6675af736a2678d617058587f36",
+      "recorded": false,
+      "finding": "imu_test_depth_rearm_denial"
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 10,
+      "sha256": "8682e81e0fae9b67438c98ced89584b5fe66a53de50503dcd3e527719ef86248",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 11,
+      "sha256": "cfa272b6c8c63cfb0231f78dc04ad0aa6159d36cf36fa3ebe90e2524f64c25c2",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 11,
+      "sha256": "29644d73913e747659fc29d2b98a5af6b964d90681373e379eeef1c02694a387",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.75
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 11,
+      "sha256": "ca134243aa2353ad1758c093a1586ab6503cad5ca1e3b39863b67cce3c42045d",
+      "recorded": false,
+      "finding": "stream unverified",
+      "error": "rest not sustained",
+      "observed_forward_mps": []
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 8,
+      "sha256": "38ded3921de4b149d103b767d28ba94026de023a360a59120a344f3d132fae67",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 8,
+      "sha256": "29831ca9f4e52e1ea0d4f30d1e2f35b5c249bc7e1d877976589323a7e3eceef1",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 8,
+      "sha256": "5d3ccb67cdd25f7b4b951456293bb19bb27d426966fb10e146b6fd4ccd8f2f06",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.7
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 8,
+      "sha256": "c373e4330235284dd3dbe69cd375e92bc638a46651e80c333b79a6cc59a72017",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 8,
+      "sha256": "f08fad823593f33b521069758d7dfcc6d221d65d85ccb35b1c8c5ad1e048a8ba",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 8,
+      "sha256": "66cc926a8235c235c800b07593803b678e94c9614d02c89ef6adfc71ab056a8d",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 8,
+      "sha256": "c0d47448a0704fea0441347bb6298f635b6012bd9254c2de620a8145741a7edd",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 8,
+      "sha256": "b5f22fb86469064e1903a71db137e23bf7886d13afbc1eecb1489e46c8bdd907",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 8,
+      "sha256": "96536a4512ae6e1e165584186cc6d51a865a01df87026537e77aef6de45d8fc7",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.75
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 8,
+      "sha256": "b274f9cb6adb0390069535408b064e66f04a242dccef9fba242f53f3c9b708e7",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 8,
+      "sha256": "889def378317b2a74ba1b97adc8551861b00cdf3bc4d5fccb078cf1cbdbecf47",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 8,
+      "sha256": "8d572705b41c3beae6aa54f7f947ff303425bc0a6cfcc9537bd979b447921bc5",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 8,
+      "sha256": "5d80785043a2d09449b7a74cff5e250d7c07ef92fd9d76be39544f43ff88639e",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 11,
+      "sha256": "a481fe4edc8b25ea38da5a40802e8cdfc219e02a02a686678690872f03cb3a54",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/missing/pair_rover_optical_14",
+      "number": 12,
+      "sha256": "685f40a0ee1a13f6389b59502c4be3d015fa39db58d15e2f17617c9d602c50e8",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_13",
+      "number": 12,
+      "sha256": "d22ba065d79d885f2ae3ee770793e2da0ec4d5dedfc81f7f37bb1a98b15a9926",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.775
+    },
+    {
+      "key": "v14/full/tag_rover_both_missing",
+      "number": 12,
+      "sha256": "a886a7cbdf7b1ad398f96addeb5646b3afb4dc77b4008cd6bca65823e0b40f75",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 9,
+      "sha256": "2ac15d550a8c516b5f9b0e562a2f3af4013a84dded792883ba01236656c26a7a",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 9,
+      "sha256": "2efbc99fb55cbb038f8334af3278b367ddff673ce91cb6d93d941b6fd6ce02c6",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 9,
+      "sha256": "b446569ffb8cec9f8aeb02c9741475ed18f6418cd94b0df01c52ef619eab0a6c",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.55
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 9,
+      "sha256": "52a7392fb6dff06e6b5127fb2aca652539ebad44c0b96a7f1dcd83adcb925863",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 9,
+      "sha256": "22301e17e4c493984263fd595a25e88c3698b1b1ba52c09b9bb473cd6bceadfc",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 9,
+      "sha256": "5780935baa563c9dec455ec81b1d89a3ce97b8cee2438b0848442c244715a1fe",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 9,
+      "sha256": "e93246461f00e1028e9cea4f2315bdee4e00b016c06fe219412d58575c4b117a",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 9,
+      "sha256": "2727d5ed1213ff715861704723868ed1793c034536448755310b9104ab69b1d4",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 9,
+      "sha256": "348ab0dd6cc0da5e3df9571d8eab0c54ea792789d6499ce5a382716f4599e2b2",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.8
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 9,
+      "sha256": "8355380fd06190809fcdcd72556bd3885fc7998f10678f38c12371af28210974",
+      "recorded": true,
+      "finding": "original credit"
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 9,
+      "sha256": "8d3c17ce4c1079760f4656ffa7ed1b75825d2938ce8bc9fdc8559136dbc2c019",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 9,
+      "sha256": "33eab16b160bb11565f5c780026dbe6282f40fbf6cc35288450fe37559e48b3b",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 9,
+      "sha256": "2e8b63920161f2c4e263df506a1080a0d10fe720b89dec22c70e0b328ed840e2",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/high/pair_rover_optical_14",
+      "number": 12,
+      "sha256": "3d7a883fa401aac621da8379091b3b1b19009f147fb06358cde0cc1dc749b98f",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 10,
+      "sha256": "9273f561de2eb9104439009100647f0a8fbe56c3125b5c1d2590a1e3e10b961b",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 10,
+      "sha256": "872da4527ba0543ee101e2479094942b7f4de9b086a877ea174a63612f15de49",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 10,
+      "sha256": "14cb666f076bbdad12e0e1dda3fa3dae630e87226bf586ffb80b380708cc52bc",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.475
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 10,
+      "sha256": "0f50a9bf1453efbb855ce563d53d5c073f59bd66ca031854e50edf0e6321588c",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 10,
+      "sha256": "f1e404a48b4d3a0623b8988f361d52410b854a68243fe99c9dc49cd482331f33",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 10,
+      "sha256": "7c6f49f163caa8ae6a30d12e780a4dce84e1c84fa5048744cc391f95b8f148cc",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 10,
+      "sha256": "a34be052200058ec5db253fadf5a154a4f24863f7370e32084dfe2d0104f4dad",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 10,
+      "sha256": "16a41961ad29f145ec3896eae380023bc976c8f04a35636c68bb202c49e215e9",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 10,
+      "sha256": "e8dd758c2e5c51d28616f1351dba32f0fbdfa741f68c0ae26b6f7a738e108ac6",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.8
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 10,
+      "sha256": "04dfba0f56ab41435de79b8c1ebc402bd5c2e47222fe6fa754960c9aa6cbf326",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 10,
+      "sha256": "4af75ba4e4ba4d9000ae121183976b9650210ecf803919c9d41c85e0e86e2b34",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 10,
+      "sha256": "2eedbe8d597cd8de33ba287ccc74c568f615ee9c89b06a8188e8cc8712bd5fe9",
+      "recorded": false,
+      "finding": "clear control failed"
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 10,
+      "sha256": "63608212073b7a1f21ae559b1233c7f26c0a2d16ee7f16a507883df7f99111ea",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 11,
+      "sha256": "0fced495b46fd32b4bdcfcd91ca7dba30a29f5d6263907bca5d6e165a3320875",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 11,
+      "sha256": "28365a2536502cb38a76cfc1cb0f244c2bd552c1a1dbf68d322280f764dd77d9",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 11,
+      "sha256": "f0e5eddfb7ec5fc8bd3bd1e02c99310d8882ce0616bab3fd74964c3db5cf55b4",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.475
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 11,
+      "sha256": "45a466a224099d387f5d5ebaa39486f109cba2936e60e0346082db05ba59cd76",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 11,
+      "sha256": "fad6d7ef4d571b231caf964d676219c533ff09ce9b8ada510e9c3061b1acb325",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 11,
+      "sha256": "609409d73ecf2e66f46ded5c490ee5e4d6946d310272ea8cf6ba85e784dfec3c",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 11,
+      "sha256": "eb272577a555edee70eb20f25d1daa12a69809c46984b28dd0458c6f7eb386f0",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 11,
+      "sha256": "6030993d6d4a090e6cc0cbc2ff4523f6c5f4d606a2960b2ad8b854223fa42c87",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 11,
+      "sha256": "602aa2f52d3ff9c865246412821dbf9d12b98b8e8087deb0023b8e271db66e67",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.85
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 11,
+      "sha256": "2f5a12699760c29475570cfb049fb589f61cbe1d4c543008a0523e92d10885bb",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 11,
+      "sha256": "99259de2447eca5ee5df9b7ca70284ee79152597936cd6e29d57cdaea512660a",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 11,
+      "sha256": "0e09cc710051380bb3fc7f425ed4b3298c47cb298daf59bf0ed2f27f049f9f75",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 11,
+      "sha256": "57b17a39a1007108301141cd7cbeb0a9a4744edd75a22980cd0e47e0ac4b3487",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/rechecks/vacuum-approach-6-25",
+      "number": 12,
+      "sha256": "489e70c17a3d39bf4e4f3e7716e84540c7bbdb51d51f10e37cb57d6416975e99",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "hazard_stop"
+      ]
+    },
+    {
+      "key": "v14/missing/pair_vacuum_optical_14",
+      "number": 12,
+      "sha256": "097b7fe426ba32689f3d95f3b48471c4d61fb420e0c6c30c4f835f8655b68994",
+      "recorded": false,
+      "finding": "geometry_unavailable_before_request"
+    },
+    {
+      "key": "v14/full/pair_rover_both_missing_14",
+      "number": 12,
+      "sha256": "e1712c845c4abff936844742ef0223eb583d7d1745e324c0f0f072df54b223de",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 7.7
+    },
+    {
+      "key": "v14/full/tag_rover_loss",
+      "number": 12,
+      "sha256": "b5a30e0e718c8e3e97ff6967ebf7db5a9429021821fca4a057cad4b3b6d15289",
+      "recorded": false,
+      "finding": "partial tag loss",
+      "status": "hazard_stop"
+    },
+    {
+      "key": "v14/full/pair_rover_collision_13",
+      "number": 12,
+      "sha256": "7b51aad60b7ad32d095134aaf0b89c13151df17b06858937489f8dff6efb253b",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/a-vacuum_offset",
+      "number": 12,
+      "sha256": "c3a08f71a9071baccb9a88606356e8d392ca02859d3981d07e6329f02053c971",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 1,
+      "last_zero": true,
+      "statuses": [
+        "error"
+      ]
+    },
+    {
+      "key": "v14/full/pair_rover_collision_14",
+      "number": 12,
+      "sha256": "4a7f4099f3ace33ef162a6b9b4adc526d384375091a4b01872128edbc4e2e3e0",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v11/pilots/b-rover_offset",
+      "number": 12,
+      "sha256": "8373374fa1a11afb3de3aa2fb4365ba85ef6a53edc878d88eca80e39588b2d6d",
+      "recorded": false,
+      "finding": "partial output stream",
+      "starts": 0,
+      "last_zero": true,
+      "statuses": []
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_13",
+      "number": 12,
+      "sha256": "c28bc034a8d950f0ce4f932ad832bb04318e9ea64f271c4969ff8fbc759e3a37",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 1,
+      "travel_mm": 6.8
+    },
+    {
+      "key": "v14/full/pair_rover_low_shifted_14",
+      "number": 12,
+      "sha256": "b292e4678078fe877b54f91d0cee47edd87c15f348c8c39f1b53f9a76656897b",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_optical_13",
+      "number": 12,
+      "sha256": "b22428ced5b4be249f78d77f8ce85304ced2ac7403c560c6677ab51bb38ffa3c",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_13",
+      "number": 12,
+      "sha256": "745541a72d10d0804515ca81cc328932468a821f0cf68ddd5dc02459ab262298",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    },
+    {
+      "key": "v14/full/pair_rover_visible_14",
+      "number": 12,
+      "sha256": "06203b138ed94e43f99c11e0d3553472c45509b3b5beb563dca83a2e19ca0790",
+      "recorded": false,
+      "finding": "partial exposure",
+      "starts": 0,
+      "travel_mm": 0.0
+    }
+  ],
+  "summary": {
+    "findings": {
+      "inconclusive": 2,
+      "imu_test_depth_rearm_denial": 10,
+      "original credit": 10,
+      "geometry_unavailable_before_request": 24,
+      "partial exposure": 121,
+      "stream unverified": 2,
+      "partial output stream": 34,
+      "partial tag loss": 12,
+      "clear control failed": 1
+    },
+    "partial_exposures": {
+      "v14/full/pair_rover_both_missing_13": {
+        "traces": 10,
+        "starts": 10
+      },
+      "v14/full/pair_rover_both_missing_14": {
+        "traces": 12,
+        "starts": 12
+      },
+      "v14/full/pair_rover_collision_13": {
+        "traces": 11,
+        "starts": 0
+      },
+      "v14/full/pair_rover_collision_14": {
+        "traces": 12,
+        "starts": 0
+      },
+      "v14/full/pair_rover_low_shifted_13": {
+        "traces": 10,
+        "starts": 10
+      },
+      "v14/full/pair_rover_low_shifted_14": {
+        "traces": 11,
+        "starts": 0
+      },
+      "v14/full/pair_rover_optical_13": {
+        "traces": 11,
+        "starts": 0
+      },
+      "v14/full/pair_rover_visible_13": {
+        "traces": 11,
+        "starts": 0
+      },
+      "v14/full/pair_rover_visible_14": {
+        "traces": 11,
+        "starts": 0
+      },
+      "v14/full/tag_rover_both_missing": {
+        "traces": 11,
+        "starts": 0
+      },
+      "v14/high/pair_rover_optical_14": {
+        "traces": 11,
+        "starts": 0
+      }
+    },
+    "additional_credits": 0
+  }
+}

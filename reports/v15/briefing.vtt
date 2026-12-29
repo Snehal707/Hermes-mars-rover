@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:02.880
+Would you let this Mars rover move?
+
+00:00:02.880 --> 00:00:04.680
+In our Gazebo simulation,
+
+00:00:04.680 --> 00:00:06.840
+the sensors report a clear path.
+
+00:00:08.620 --> 00:00:11.930
+The obstacle is just seventy-eight centimetres ahead.
+
+00:00:11.930 --> 00:00:14.220
+The safety boundary is one metre.
+
+00:00:14.220 --> 00:00:16.850
+Even a short drive must be refused.
+
+00:00:18.610 --> 00:00:21.380
+We hid the object from the cameras and lidar,
+
+00:00:21.380 --> 00:00:24.310
+then moved its collision shape behind a wall.
+
+00:00:24.310 --> 00:00:26.840
+Both the rover and the vacuum started.
+
+00:00:29.650 --> 00:00:33.410
+An additional simulated array checked thirty-three beams.
+
+00:00:33.410 --> 00:00:35.250
+With the box still in the model,
+
+00:00:35.250 --> 00:00:38.250
+it stopped all six requests before motion.
+
+00:00:41.450 --> 00:00:44.840
+But removing the box from that model defeated the array.
+
+00:00:44.840 --> 00:00:47.630
+Every one of those six requests started.
+
+00:00:50.250 --> 00:00:54.290
+For a controlled work area, we tested a separate access gate.
+
+00:00:54.290 --> 00:00:56.860
+An open contact blocked the rover.
+
+00:00:56.860 --> 00:01:00.310
+Two falsely closed contacts let the vacuum move.
+
+00:01:04.440 --> 00:01:06.990
+What if the safety monitor crashes?
+
+00:01:06.990 --> 00:01:10.730
+In eighteen runs we saw no late forward commands.
+
+00:01:10.730 --> 00:01:13.450
+Under load, the longest observed time to rest was
+
+00:01:13.450 --> 00:01:16.430
+four hundred and forty-five milliseconds.
+
+00:01:20.220 --> 00:01:23.470
+A stop command and a stopped vehicle are different.
+
+00:01:23.470 --> 00:01:27.310
+Replay the commands, wheel measurements, and failures yourself.
