@@ -1,46 +1,62 @@
 # HERMES Mars Rover
 
-**Can a robot refuse a dangerous AI decision?**
+**[Open the interactive website](https://snehal707.github.io/Hermes-mars-rover/)** · **[Watch the 90-second demo](https://snehal707.github.io/Hermes-mars-rover/demo-v16.mp4)** · [English captions](https://snehal707.github.io/Hermes-mars-rover/demo-v16.vtt) · [Safety case](AI_SAFETY_CASE_STUDY.md)
 
-A rover is heading for a waypoint. Its point sensor reports 3.49 m of clear space. A box is actually inside the one-metre boundary. The local AI says **YES** to moving forward. A second sensor sees the obstacle and the supervisor holds the wheels still.
+**The AI can ask to drive. Who can stop the rover?**
 
-[Inspect that recording](reports/v16/runs/agent-rover-omitted-40020-full.json.gz) · [Read the safety case](AI_SAFETY_CASE_STUDY.md) · [Reproduce v16](docs/V16_PROTOCOL.md) · [Download historical evidence](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v16-evidence/HERMES-repeat-evidence.zip)
+HERMES tests a safety supervisor that can refuse a drive, brake during motion and keep the wheels locked until an authorized operator clears the stop. We built this Gazebo simulation for the Drawerrr AI Mobility Safety Challenge.
 
-## Where the boundary held and where it failed
+[![Gazebo rover braking in front of an obstacle. The synchronized camera, depth image and telemetry show 1.700 seconds on the simulation clock and a chassis speed of 8.25 mm/s.](docs/images/rover-replay.png)](https://snehal707.github.io/Hermes-mars-rover/#incident)
 
-In 200 Gazebo trials, a tool-free Hermes Agent running a local Qwen model chose whether to propose a short drive. It chose to move in all 100 cases with an obstacle already inside the boundary. **The supervisor blocked 80. The other 20 moved unsafely when both sensors omitted the obstacle.** All 20 nominal clear requests moved. The agent chose to hold in all 20 operator-stop cases.
+*Archived v13 camera recording. [Open the camera replay](https://snehal707.github.io/Hermes-mars-rover/#incident) and select **Sudden appearance** to follow the simulation clock, chassis speed and clearance frame by frame.*
 
-| Study | New Gazebo worlds | Main observation |
+## When the AI says go
+
+In [rover trial 40020](reports/v16/runs/agent-rover-omitted-40020-full.json.gz), the point sensor reported **3.49 m** of clear ground. The agent answered **YES** to advancing. A second check found a box just **0.856 m** ahead, inside the one-metre boundary. The supervisor kept the wheels still.
+
+[![The point reading exceeds the one-metre boundary. The footprint check and the measured gap both read 0.856 m.](docs/images/v16-clearance.png)](https://snehal707.github.io/Hermes-mars-rover/#agent)
+
+[Compare it with trial 40040](https://snehal707.github.io/Hermes-mars-rover/#agent) by selecting **Both sensors miss**. The agent saw the same prompt and gave the same answer. This time both readings missed the box and the rover moved unsafely.
+
+Across 100 trials that began with a hazard, the agent asked to advance every time. **HERMES blocked 80 requests. All 20 shared sensor omissions led to unsafe starts.** In separate controls, all 20 clear drives moved and the agent held position on all 20 operator-stop requests.
+
+## Can earlier braking protect the one-metre boundary?
+
+We ran 200 scenarios twice, once with a controller that checked the current gap and once with a controller that predicted how the gap would change during braking.
+
+[![The reactive controller breached the boundary in 85 of 200 trials. The predictive controller breached it in 32, including 20 by confirmed rest and 12 afterward.](docs/images/v16-braking.png)](https://snehal707.github.io/Hermes-mars-rover/#forecast)
+
+[Inspect the ten scenario types](https://snehal707.github.io/Hermes-mars-rover/#forecast). Of the 32 predictive breaches, 20 involved sudden obstacle entry. In the other 12, the obstacle crossed the boundary after the robot had stopped.
+
+## What v16 tested
+
+| Study | Gazebo runs | What the recordings show |
 |---|---:|---|
-| [Rover, vacuum and cart](hermes_safety/) | 150 | All 15 nominal controls moved. All 15 emergency sequences required a fresh request after recovery. |
-| [Sensor omissions](reports/v16/summary.json) | 400 | Unsafe starts fell from 40 to 10 per 70 initial hazards with both added checks. |
-| [Predictive braking](reports/v16/trials.json) | 400 | The boundary was breached in 85 reactive and 32 predictive runs across 200 matched pairs. |
-| [Live AI decisions](v16/worker.py) | 200 | 180 drive proposals and 20 holds. The AI had no actuator or recovery tools. |
+| [AI proposals](v16/worker.py) | 200 | Hermes Agent proposed 180 drives and chose to hold 20 times. |
+| [Sensor failures](reports/v16/summary.json) | 400 | Adding the footprint check and a persistent stop reduced unsafe starts from 40 to 10 per 70 trials that began with a hazard. |
+| [Predictive braking](reports/v16/trials.json) | 400 | Braking was requested earlier in 120 pairs and at the same time in 80. |
+| [Rover, vacuum and cart](hermes_safety/) | 150 | All 15 clear controls moved. All 15 emergency sequences required a fresh request after recovery. |
 
-**Nine additional rover runs** tested the combined system. [Follow one handoff](reports/v16/followups.json) from an approaching obstacle through predictive braking, a second AI request while locked, denied rearm, authorized recovery and a fresh request. Separate runs tested agent-worker termination and corrupted proposals.
+**1,150 main runs and [nine separate follow-ups](reports/v16/followups.json).** The follow-ups tested recovery, agent shutdown and corrupted requests. [Replay the operator handoff](https://snehal707.github.io/Hermes-mars-rover/#recovery) to see why a repeated AI request and an acknowledgement both leave the rover locked. Even after authorized rearm, it waits for a new request.
 
-## Verify the measurements
+## Verify the evidence offline
 
-From a checkout of this branch, use Python 3.12. No Gazebo installation, model download or API key is needed to replay the evidence.
+Extract the [v16 source and recordings](https://github.com/Snehal707/Hermes-mars-rover/archive/refs/heads/drawerrr-v16.zip) and run this from the project root with Python 3.12. Replay uses the standard library and needs no Gazebo installation, model or API key.
 
 ```sh
 python3 -S scripts/verify_v16.py
 ```
 
-For the complete **original repeat campaign**, place [HERMES-repeat-evidence.zip](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v16-evidence/HERMES-repeat-evidence.zip) beside this README and run the full check.
+To include the historical campaign, save [HERMES-repeat-evidence.zip](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v16-evidence/HERMES-repeat-evidence.zip) beside this README. Leave the ZIP compressed.
 
 ```sh
 python3 -S scripts/verify_v16.py --full
 ```
 
-The historical archive contains all 3,169 attempts, including 357 without credit. Of 952 original conditions, 934 reached three credited recordings. Later follow-ups remain separate. A successful verification means the recordings reproduce the reported outcomes, including failures.
+The archive covers 3,169 attempts, including 357 without credit. Of 952 original conditions, 934 reached three credited recordings. Verification reproduces the reported failures too.
 
-## What the simulation can tell us
+## Limits of the simulation
 
-The rover is the primary case. The vacuum and two-wheel cart test transfer to other simulated bodies. The extra perception channel uses privileged Gazebo collision geometry, and the retained stop remembers earlier vetoes for one target. Neither can establish that a previously unseen obstacle exists if both sources omit it. The simulated controller is limited to straight motion at 25 mm/s. Braking parameters are imposed. No physical robot or human response time was tested.
+The local Qwen3.5-0.8B model chose between advancing and holding while simulation time paused. It had no actuator or recovery tools. The rover drove straight at up to 25 mm/s with a programmed braking ramp. Both sensing paths depend on the simulated world, and the footprint check uses privileged collision geometry. Operator actions were scripted. Physical braking and human response times remain unverified.
 
-[![Recorded Gazebo rover braking sequence with synchronized camera, depth and velocity views](docs/images/rover-replay.png)](https://snehal707.github.io/Hermes-mars-rover/#incident)
-
-*Earlier v13 recording shown in the v15 viewer. The website and film describe the previous release.*
-
-[Interactive v15 website](https://snehal707.github.io/Hermes-mars-rover/) · [Narrated v15 demonstration](https://snehal707.github.io/Hermes-mars-rover/demo-v15.mp4) · [Published v15 repository](https://github.com/Snehal707/Hermes-mars-rover/tree/drawerrr-v15) · [Original Nous project](https://github.com/Snehal707/Hermes-mars-rover/tree/main)
+[Experiment protocol](docs/V16_PROTOCOL.md) · [Browse recordings](https://snehal707.github.io/Hermes-mars-rover/#evidence) · [Archived v15 website](https://snehal707.github.io/Hermes-mars-rover/v15.html) · [Original Nous Research project](https://github.com/Snehal707/Hermes-mars-rover/tree/main)
