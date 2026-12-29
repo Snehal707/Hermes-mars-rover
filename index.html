@@ -5,22 +5,23 @@
 <title>HERMES Mars Rover · AI motion safety</title>
 <meta name="description" content="See how a simulated Mars rover can refuse an unsafe AI request, stop after monitor failure and keep motion locked until authorized recovery.">
 <link rel="stylesheet" href="review.css">
-<script defer src="data.js"></script><script defer src="study16.js"></script><link rel="stylesheet" href="study16.css"></head>
+<script defer src="records-v16.js"></script><script defer src="study16.js?rev=2"></script><link rel="stylesheet" href="study16.css?rev=2"></head>
 <body><a class="skip" href="#content">Skip navigation</a>
 <aside><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M13 11v18m14-18v18M3 24l34-8"/><circle stroke="none" fill="currentColor" cx="34" cy="9" r="4"/></svg> HERMES</div>
 <div class="kicker">Mobility safety</div><nav aria-label="Topics"></nav>
 <div class="scope"><strong>Gazebo simulation</strong><br>Recorded data only<br>No rover connection</div></aside>
 <div class="body"><header><button id="menu" aria-expanded="false" aria-label="Navigation">☰ Topics</button><span id="crumb">Safety review</span><button id="theme">Dark mode</button><a href="https://github.com/Snehal707/Hermes-mars-rover/tree/drawerrr-v16">GitHub ↗</a></header>
 <main id="content" tabindex="-1">
-<noscript>JavaScript is required for recorded interactions. The downloadable safety case and simulation logs work offline.</noscript>
+<p id="startup" role="status">Loading the interactive review… If it stalls, <a href="index.html">reload the page</a>, <a href="demo-v16.mp4">watch the film</a> or <a href="https://github.com/Snehal707/Hermes-mars-rover/blob/drawerrr-v16/AI_SAFETY_CASE_STUDY.md">read the case study</a> directly.</p>
 <article id="overview">
 <div class="split hero"><div>
 <div class="kicker">Mars rover &nbsp; / &nbsp; V16 simulation</div>
 <h1>When the AI says go, who can stop it?</h1>
 <p>The rover’s sensor reports 3.49 metres of clear ground. A box is actually 86 centimetres away. The AI asks to move. A second check keeps the wheels still.</p>
 <div class="buttons"><a class="primary" href="#agent">Inspect the decision →</a><a href="#reproduce">Verify the data</a></div></div>
-<figure><video id="video" poster="poster-v16.jpg" controls playsinline preload="metadata" src="demo-v16.mp4" aria-label="HERMES v16 narrated safety demonstration"><track kind="captions" srclang="en" label="English" src="demo-v16.vtt"></video>
-<figcaption class="pair"><a href="demo-v16.mp4">Watch the film ↗</a><span>90 seconds · Bella · English captions</span></figcaption>
+<figure><video id="video" poster="poster-v16.jpg" controls playsinline preload="none" src="demo-v16.mp4" aria-label="HERMES v16 narrated safety demonstration"><track kind="captions" srclang="en" label="English" src="demo-v16.vtt"></video>
+<figcaption class="pair"><a href="demo-v16.mp4">Watch the 90-second demo ↗</a><span>English captions</span></figcaption>
+<a href="#incident">Open the rover camera with clock and speed →</a>
 <details><summary>Read the transcript</summary><p>A Mars rover’s sensor says the path is clear. The AI says go. But there&#x27;s a box less than a metre away. Who can stop it?</p><p>In Hermes, the AI can request a drive. A separate safety supervisor decides whether the wheels can turn.</p><p>Watch this recorded simulation. The point sensor reports three and a half metres. A second check finds the box just eighty-six centimetres ahead. The wheels stay still.</p><p>In a hundred trials that began with a hazard, the agent asked to move every time. Hermes blocked eighty. When both sensors missed the obstacle, all twenty remaining requests got through.</p><p>What if the obstacle moves? We compared two controllers in two hundred matched pairs. Predicting where the obstacle was headed cut one-metre boundary breaches from eighty-five to thirty-two.</p><p>Now watch the handoff. The rover starts moving. The supervisor predicts danger and brakes. The agent asks again. Motion stays locked.</p><p>Acknowledging the warning doesn&#x27;t restart the rover. Once the path clears, an authorized operator can rearm it. Only a fresh request starts the wheels again.</p><p>We tested this in Gazebo. The second check depends on simulator geometry, and the operator was scripted. You can replay every decision, including the failures.</p></details></figure></div>
 <div class="v16results">
 <div><div class="kicker">Live AI decisions &nbsp; / &nbsp; 200 simulations</div>
@@ -101,9 +102,16 @@
 <ol class="pipeline" id="pipeline" aria-live="polite"></ol>
 <div class="panel"><div class="kicker">Expected response</div><p id="flowOutcome" aria-live="polite"></p><a id="flowEvidence" href="#perception">Inspect the sensor recordings →</a></div><p class="callout">This walkthrough explains the design. Measured timings come from the <a href="#intervention">monitor-loss recordings</a>. All test requests were scripted.</p></article>
 <article id="incident" hidden><div class="kicker">Synchronized replay · V13 archive</div><h1>From motion to rest</h1>
-<p>Select a recording and step through its exterior, onboard and depth frames at a quarter of simulation speed. Wheel feedback can continue after the last camera frame.</p><div class="filmgrid">
+<p>Select a recording and step through its exterior, onboard and depth frames at a quarter of simulation speed. Wheel feedback can continue after the last camera frame.</p>
+<div class="buttons"><label>Recorded scenario <select id="recording"></select></label>
+<span id="filmMessage" role="status"></span><button id="retryFilm" hidden>Retry recording</button></div>
+<div id="filmPanel" class="filmgrid" hidden>
 <div>
 <div class="deck">
+<div class="cameraStats">
+<div>Simulation clock<b id="timer"></b></div>
+<div>Chassis speed<b id="velocity"></b></div>
+</div>
 <div class="views">
 <figure><img id="external" alt="Gazebo view of the six-wheel rover and the test fixture"><figcaption>01 &nbsp; Exterior</figcaption></figure>
 <figure><img id="rgb" alt="Rover view in natural colour"><figcaption>02 &nbsp; Onboard RGB</figcaption></figure>
@@ -113,15 +121,15 @@
 <button id="play" class="primary">▶ Play</button>
 <button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button>
 <input id="seek" aria-label="Simulation frame" type="range" min="0" value="0">
-<span id="timer"></span>
+
 </div>
 </div>
 <div class="between" id="frameNotes"><small id="skew"></small><small>¼ speed · simulation time</small></div><p class="note" id="clockNote"></p>
 </div>
 <div class="card" id="feed">
-<label>Recorded scenario<select id="recording"></select></label>
+
 <div><div class="between"><h3 id="phase"></h3><span class="marker">Mars · 3.721 m/s²</span></div>
-<div class="readout"><span>Chassis speed</span><b id="velocity"></b></div>
+
 <div class="readout"><span>Forward gap</span><b id="distance"></b></div>
 <div class="readout"><span>Trial minimum</span><b id="minimum"></b></div>
 </div>

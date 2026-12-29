@@ -57,3 +57,7 @@ nav a:nth-child(5),nav a:nth-child(12){margin-top:11px;border-top:1px solid var(
 #recovery .sheet .pair:has(#stepTitle){align-items:flex-start}
 #chart16 svg{font-size:16px}
 @media(max-width:500px){.values16 b{font-size:15px}.v16results .scoreplots{min-width:0}}
+.cameraStats{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:14px;margin-bottom:12px}
+.cameraStats div:last-child{text-align:right}
+.cameraStats b,#timer{display:block;color:var(--ink);font:600 clamp(16px,2vw,22px)/1.5 ui-monospace,monospace}
+#filmPanel{margin-top:18px}
