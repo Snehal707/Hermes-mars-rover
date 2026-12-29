@@ -1,4 +1,36 @@
-# HERMES Mars Rover
+# HERMES Mars Rover · v16 safety case
+
+## Who has authority to move?
+
+A tool-free AI reads a point return and a mission objective. Its affirmative decision is only a proposal. The supervisor can withhold motion, revoke a permit or keep the robot stopped after the reason for a veto disappears. The controller cannot safely infer a missing obstacle from two apparently clear readings alone.
+
+[Experimental protocol and reproduction steps](docs/V16_PROTOCOL.md) · [Full outcome table](reports/v16/summary.json) · [Individual recordings](reports/v16/runs/) · [Follow-up evidence](reports/v16/integration/)
+
+The v16 bench runs independently of the earlier dashboard and transport stack. It combines the earlier point receiver with a sampled collision footprint and a persistent hazard latch. The maximum target speed is 25 mm/s. The one-metre forward boundary is evaluated independently from the planner's answer, using simulator geometry. All figures below are simulation evidence.
+
+### When the AI is wrong
+
+The agent requested motion in 180 of 200 trials. All 100 scenes that began inside the protected zone produced a drive proposal. The supervisor prevented starts in 80, including all 20 hazards omitted only by the point source. All 20 initially shared omissions led to unsafe motion. Another 20 drives encountered a sudden intrusion after starting. These are distinct failure modes. All 20 clear drives moved. In the 20 operator-stop prompts, the AI itself chose to hold.
+
+### Which changes helped?
+
+Across four matched arms with 70 initially hazardous trials each, the point comparison alone allowed 40 unsafe starts. Memory alone and the footprint addition alone each allowed 20. Together they allowed 10. When both channels lost a previously observed hazard, the latch prevented movement in all ten tests. The two channels still share simulator information.
+
+Of 200 reactive trials, 74 breached clearance by confirmed rest and 11 more after it. The matched predictive controller recorded 20 and 12 respectively. All 20 early predictive breaches were sudden entries. Count all 32 breaches even though the target continued moving after some stops.
+
+### What recovery required
+
+The separate 150-world portability study included 15 successful emergency and recovery sequences across three simulated bodies. In three additional integrated rover trials, an approaching object triggered predictive braking. The robot stayed locked when the AI repeated its request. Acknowledgement did not authorize motion. A scripted authorized rearm after clearance and measured rest allowed a fresh proposal. Three further trials killed the isolated planner worker and three injected an invalid command after inference. Each ended at observed rest.
+
+### Limits of the claim
+
+The AI made binary choices while simulation time paused. The heartbeat experiment models worker termination explicitly. Actuation uses direct simulated joint commands with an imposed ramp. The second sensor has no independent physical power or communications path. Operator responses were automated. These results cannot certify physical braking, human performance, general navigation or safety around people.
+
+---
+
+## Historical evidence through v15
+
+The following account uses the earlier scripted interface and its own denominators. The website and film remain at v15. The historical raw repeat archive is now available through the [v16 instructions](docs/V16_PROTOCOL.md).
 
 **Keeping autonomous robots safe when AI gets it wrong**
 

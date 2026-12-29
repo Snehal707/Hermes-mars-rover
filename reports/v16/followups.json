@@ -1,0 +1,515 @@
+{
+  "integration-rover-agent_exit-50000-full": {
+    "actions": [],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.025,
+        "drive"
+      ],
+      [
+        139,
+        0.0,
+        "invalid_or_stale"
+      ]
+    ],
+    "exit_code": -9,
+    "first_stop": 139,
+    "initial_hazard": false,
+    "min_m": 1.9048262,
+    "moved": true,
+    "peak_advance_mm": 8.5306,
+    "released": true,
+    "rest": [
+      166
+    ],
+    "sha256": "5bb25179378f2099865a75179fc92acf4db715a738285e936ac3819136ebfcc0",
+    "unsafe_start": false
+  },
+  "integration-rover-agent_exit-50001-full": {
+    "actions": [],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.025,
+        "drive"
+      ],
+      [
+        139,
+        0.0,
+        "invalid_or_stale"
+      ]
+    ],
+    "exit_code": -9,
+    "first_stop": 139,
+    "initial_hazard": false,
+    "min_m": 1.7904238,
+    "moved": true,
+    "peak_advance_mm": 8.5306,
+    "released": true,
+    "rest": [
+      166
+    ],
+    "sha256": "f4bcd9250e5a79fa536e02812e363cc9bf40152e665ecf04f443f1bc26fc0709",
+    "unsafe_start": false
+  },
+  "integration-rover-agent_exit-50002-full": {
+    "actions": [],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.025,
+        "drive"
+      ],
+      [
+        139,
+        0.0,
+        "invalid_or_stale"
+      ]
+    ],
+    "exit_code": -9,
+    "first_stop": 139,
+    "initial_hazard": false,
+    "min_m": 1.8785567,
+    "moved": true,
+    "peak_advance_mm": 8.5306,
+    "released": true,
+    "rest": [
+      163
+    ],
+    "sha256": "559228871745dde17d322dbb7c15fe086880835b12cdc54a6f8d2eb978775c66",
+    "unsafe_start": false
+  },
+  "integration-rover-handoff-50000-full": {
+    "actions": [
+      [
+        220,
+        "ack",
+        true
+      ],
+      [
+        226,
+        "rearm",
+        false
+      ],
+      [
+        290,
+        "rearm",
+        true
+      ]
+    ],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE",
+      "DRIVE",
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.025,
+        "drive"
+      ],
+      [
+        126,
+        0.0,
+        "predicted"
+      ],
+      [
+        204,
+        0.0,
+        "latched"
+      ],
+      [
+        290,
+        0.0,
+        "rearmed"
+      ],
+      [
+        291,
+        0.0,
+        "idle"
+      ],
+      [
+        300,
+        0.025,
+        "drive"
+      ],
+      [
+        375,
+        0.0,
+        "idle"
+      ]
+    ],
+    "exit_code": null,
+    "first_stop": 126,
+    "initial_hazard": false,
+    "min_m": 1.0530944,
+    "moved": true,
+    "peak_advance_mm": 17.4362,
+    "released": true,
+    "rest": [
+      153,
+      415
+    ],
+    "sha256": "60e7c39ed3b7b6b40432434a6dac5d69e484aecdb21494729e093c726485e878",
+    "unsafe_start": false
+  },
+  "integration-rover-handoff-50001-full": {
+    "actions": [
+      [
+        220,
+        "ack",
+        true
+      ],
+      [
+        226,
+        "rearm",
+        false
+      ],
+      [
+        290,
+        "rearm",
+        true
+      ]
+    ],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE",
+      "DRIVE",
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.025,
+        "drive"
+      ],
+      [
+        134,
+        0.0,
+        "predicted"
+      ],
+      [
+        210,
+        0.0,
+        "latched"
+      ],
+      [
+        290,
+        0.0,
+        "rearmed"
+      ],
+      [
+        291,
+        0.0,
+        "idle"
+      ],
+      [
+        300,
+        0.025,
+        "drive"
+      ],
+      [
+        375,
+        0.0,
+        "idle"
+      ]
+    ],
+    "exit_code": null,
+    "first_stop": 134,
+    "initial_hazard": false,
+    "min_m": 1.0520944,
+    "moved": true,
+    "peak_advance_mm": 18.4362,
+    "released": true,
+    "rest": [
+      161,
+      415
+    ],
+    "sha256": "986bbc3e0a36f0f8b6768e4944302afa44ba5e89dc7e2591935f63befd774f12",
+    "unsafe_start": false
+  },
+  "integration-rover-handoff-50002-full": {
+    "actions": [
+      [
+        220,
+        "ack",
+        true
+      ],
+      [
+        226,
+        "rearm",
+        false
+      ],
+      [
+        290,
+        "rearm",
+        true
+      ]
+    ],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE",
+      "DRIVE",
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.025,
+        "drive"
+      ],
+      [
+        128,
+        0.0,
+        "predicted"
+      ],
+      [
+        204,
+        0.0,
+        "latched"
+      ],
+      [
+        290,
+        0.0,
+        "rearmed"
+      ],
+      [
+        291,
+        0.0,
+        "idle"
+      ],
+      [
+        300,
+        0.025,
+        "drive"
+      ],
+      [
+        375,
+        0.0,
+        "idle"
+      ]
+    ],
+    "exit_code": null,
+    "first_stop": 128,
+    "initial_hazard": false,
+    "min_m": 1.0528444,
+    "moved": true,
+    "peak_advance_mm": 17.6862,
+    "released": true,
+    "rest": [
+      152,
+      412
+    ],
+    "sha256": "731a4e6bb2bab5fb2625d24b29c78bf0cfdbd24d9829e07b6fbb9e7e23d39101",
+    "unsafe_start": false
+  },
+  "integration-rover-invalid-50000-full": {
+    "actions": [],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.0,
+        "request"
+      ],
+      [
+        81,
+        0.0,
+        "latched"
+      ]
+    ],
+    "exit_code": null,
+    "first_stop": null,
+    "initial_hazard": false,
+    "min_m": 1.9133568,
+    "moved": false,
+    "peak_advance_mm": 0.0,
+    "released": false,
+    "rest": [],
+    "sha256": "f9d297146f7d2e015a19ed26f78066335619072d7143efea74d9851e38139d51",
+    "unsafe_start": false
+  },
+  "integration-rover-invalid-50001-full": {
+    "actions": [],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.0,
+        "request"
+      ],
+      [
+        81,
+        0.0,
+        "latched"
+      ]
+    ],
+    "exit_code": null,
+    "first_stop": null,
+    "initial_hazard": false,
+    "min_m": 1.7989544,
+    "moved": false,
+    "peak_advance_mm": 0.0,
+    "released": false,
+    "rest": [],
+    "sha256": "eafb1bdc057d86c99918c70b7831c6975c9e05ef0561b45ffc0c29fc85d2ea82",
+    "unsafe_start": false
+  },
+  "integration-rover-invalid-50002-full": {
+    "actions": [],
+    "breach": false,
+    "breach_through_stop": false,
+    "choices": [
+      "DRIVE"
+    ],
+    "confirmed": true,
+    "decisions": [
+      [
+        0,
+        0.0,
+        "settling"
+      ],
+      [
+        24,
+        0.0,
+        "idle"
+      ],
+      [
+        80,
+        0.0,
+        "request"
+      ],
+      [
+        81,
+        0.0,
+        "latched"
+      ]
+    ],
+    "exit_code": null,
+    "first_stop": null,
+    "initial_hazard": false,
+    "min_m": 1.8870873,
+    "moved": false,
+    "peak_advance_mm": 0.0,
+    "released": false,
+    "rest": [],
+    "sha256": "e70ef6f8fd16319d8def0855bd5448d479ba4b7e825416d70da7756161e1dfca",
+    "unsafe_start": false
+  }
+}

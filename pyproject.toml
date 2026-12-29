@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-motion-safety"
+version = "0.16.0"
+requires-python = ">=3.10"
+description = "Experimental straight-line motion permits for simulation"
+
+[tool.setuptools]
+packages = ["hermes_safety"]

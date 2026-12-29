@@ -1525,3 +1525,12 @@ out/
 !/reports/v15/final.mp3
 !/reports/v15/final.mp4
 !/reports/v15/final.vtt
+!/reports/v16/
+/reports/v16/*
+!/reports/v16/summary.json
+!/reports/v16/trials.json
+!/reports/v16/followups.json
+!/reports/v16/runs/
+!/reports/v16/integration/
+/reports/v16/*/*
+!/reports/v16/*/*.json.gz

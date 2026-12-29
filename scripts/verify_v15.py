@@ -48,7 +48,7 @@ def main():
         else:
             subprocess.run(cmd, check=True)
     print(
-        "Repeat summary checked from compact records. Full cross-version raw traces remain local."
+        "Repeat summary checked from compact records. For raw cross-version traces use the separate historical ZIP."
     )
     print(
         "Changed setups do not replace the original 18 shortfalls."
