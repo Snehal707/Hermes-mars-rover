@@ -1,0 +1,341 @@
+{
+  "dataset": "https://huggingface.co/datasets/carlogrigioni/safe-road-crossing-aw-dataset",
+  "revision": "ede8a34dccb5358e3c344e8420af8953562dd18a",
+  "file_sha256": {
+    "range_0.csv": "028c88059a42460788c3072177bff2be8065fbc060dcf9251535062613e0777a",
+    "camera_stamps0.csv": "b99c15343fe20e1640cf4b6f37dea6ef68d369983d07a7c2b8cf2914a25419f0",
+    "bbox_00.csv": "61b07d5115488b6d4a664dcb0bd390b5ec22103aa5546bba10a09557ec3c9d0c",
+    "tracker0.csv": "9995cab3d1517e5c074eea7bfea5519bd01fb6a412afc126d67fa7f63529d176",
+    "range_1.csv": "7c299a1f8619e223a054512499a5441c4d1658c154fa96d40fc7dab73099e466",
+    "camera_stamps1.csv": "91b41e4e67b377a973c629c666759e2cf398f5321eef8b00cffbac23dc4e33aa",
+    "bbox_01.csv": "282571cf21a53106578a90e6ca5214cdbc033a0810af406104b4fff4d12cf9bf",
+    "tracker1.csv": "d18d8c48ca4d9cbb765f4e5685cb447789e355463e14c54abb8964ff87a56b1d",
+    "range_2.csv": "d845a7245faa914d77027bac5f76b0b600cb0e7e403bd8e345c6d6d3ef2ba61c",
+    "camera_stamps2.csv": "1372fdea761508a0a405d719179529439de32f5fcd6617b638a3a6b79e38482c",
+    "bbox_02.csv": "8ffa770a4af16ba9ea3da4d3a6b43e9b9f28da0d218d8e5abf8b53266c8c43d5",
+    "tracker2.csv": "baa1ad3dda6be2dae1f6deee84b048a1974704cf026e79ea9ac28b8b906c61fd",
+    "range_3.csv": "4099a685c90be77a65c7daab0f8ac042e465c723bfd042d414ef3bb0a6c49364",
+    "camera_stamps3.csv": "fc5a1bdc64b07b14d1bd4ab8391bfce0041da2a6641f9a89afd07affabbe2f4a",
+    "bbox_03.csv": "d5dfb93495b13cdf9814941790cae1c76b33e4cc6fb9ea18614eff74fda7e228",
+    "tracker3.csv": "b41ad809e3c3a79078566d3056e7f1303813a337adcd7fc84577197cb293d577",
+    "range_4.csv": "ae2ff6b721c284461b7aa94aa509e565d2212a56f11a994193e3de7381b38293",
+    "camera_stamps4.csv": "5fd003721d098e85d1612527c7c9e24c01bd65fdb1ec7be44ecea9c695e47f42",
+    "bbox_04.csv": "1ab9272573bbc4bf5d61e57bd9c2bcdf8bcd0d7e584096c0bb290580be092f0e",
+    "tracker4.csv": "328e07a7d8b8d5522acec5e99f335d429097c9befcb2b438b8a29dffd45b2b9a",
+    "range_5.csv": "261f2643c23cf4c4cd99f02bdc821fd1a4a8b34df4ac8e1d0225d5eb9888ea24",
+    "camera_stamps5.csv": "924b3d95e38f6aa071c7e758544fd77afba723f68afd73052a5764a0d89c7705",
+    "bbox_05.csv": "7b5c817e04ba7459d442f4a6ac563091aba38193f38eec5089a9ee941892f873",
+    "tracker5.csv": "3a665576d377dbd9ed41d6116f6d46abf116f6eef1d722f4f698805d24ec4805",
+    "range_6.csv": "35147c30a24a204d926ca090f6ed0dc372c38bd3f6187d6857ebd3370358c545",
+    "camera_stamps6.csv": "8c1c9f69f480aaf851e3373d56c08697e89b1c9e9afc6cc4d6cb6bc326e0b8eb",
+    "bbox_06.csv": "b3f0cdb1c5d8cc1c083868f32e6e6929571f6e6cf3167c586ed0f99cbd8ab9d0",
+    "tracker6.csv": "c215cd21ba4536a8e9a9c5abfbafe44f78b8f93dc39f9c101735c066dd545b75",
+    "range_7.csv": "0d0e184d6f09140a898eff6d429b3d584f289f2960832e7d7cc8d2bb79b9daee",
+    "camera_stamps7.csv": "85b0438b1e075327f0dd16ee44f59c630f268a757cd327d1a59c366789c91b75",
+    "bbox_07.csv": "827141de5dc002fdf3243b1d090f854861d4973508aec38410ced485bc9de613",
+    "tracker7.csv": "86cc2938562ed11633a42abfff8efea680f54e5ecfd722fc11f11ec722e0ff9d",
+    "range_8.csv": "f51402495bb723af5d0f6b592811a653183993dcadaa4d0bca0f48f7ebf12e06",
+    "camera_stamps8.csv": "7bef29c0b72ffda63324b7a86710604cebcc5a04e1ec256a89290dbd0033cf31",
+    "bbox_08.csv": "cfbd088013dad6ba2b18483398685bfa1758bfd291e3869bd2c685f670302881",
+    "tracker8.csv": "ee4d4499244e306ae52d495ac1a5e2702452f617b262ccdb0f388c0e93845b87",
+    "range_9.csv": "b7412cc55ae6fc90e9f69fa90a7254ca66dcf5454e798f498e6ed0ad4c5a1e25",
+    "camera_stamps9.csv": "2963608db487d2d66a94f0b2555b7e9016e9431ca6f084237dd9c49320819acd",
+    "bbox_09.csv": "7c74e26903dba730dc9104571a0c8b02838e610cd7965c3f8edbd1d0844fd8ff",
+    "tracker9.csv": "ba5f20ecd6851338dabbabe13e8c469c19766801c8c8208c6b6824e2fbf25cb7",
+    "range_10.csv": "0cf2a003ae0567cdf83ec4e99d094a2b5fc99b9715142422e21ee8e85c30617d",
+    "camera_stamps10.csv": "3af78aedf9c7c7107c4ff2af463ef87ee6b981186abcf17f27d509c29bca3aee",
+    "bbox_10.csv": "8d4310f6ef3f908c633d794372fca55bc179975acd2cbd7edfcf629839078d77",
+    "tracker10.csv": "0e7bad346598195bfd5e2cb228ab7938e47e6ea07468cff685f1f5b210632e11",
+    "range_11.csv": "05b8ffba4079afaee93f013db08127897296ba5669545eeb89b9c92d933b4099",
+    "camera_stamps11.csv": "f3f660551f008b4fd24a3d19cc6b3ecce8396cba995f9787af4960d217c16fda",
+    "bbox_11.csv": "9a8bd1ebdc3611cbabf5209e7083a31f8c977b1825f078b3809998c01e24b77f",
+    "tracker11.csv": "79effbaf6aae55d8d61f2d37fac163f09385ba93f18656768c16cdc30c361af2",
+    "range_12.csv": "771a963274e906080ec63dd18d27f1fdd5230bad59ad0c47241f3b3a7befbb86",
+    "camera_stamps12.csv": "b9be55ff0c24895a39487ad3b776938b6f3b48841ca26ee0c4a69ad81505df2c",
+    "bbox_12.csv": "d90917f94fd89426daf8c8faebbe11e81f09feb393341e70660b4fdb999cf088",
+    "tracker12.csv": "633c93c632aef797dedfdf3a82ef768e40b23fad58a96586b16fb49ed88aaa41",
+    "range_13.csv": "7f318e1d41efe65ef5c69ccf05724e11ce6cea13942c0a86413ffd7e7f77551a",
+    "camera_stamps13.csv": "d2166621959753a5d181d5f842e3401535736174410f2499196f1508da99e0f8",
+    "bbox_13.csv": "fe6b97499796f38c32a62cf686e206f1d595575eb4b3c18773dcd94376e74ee3",
+    "tracker13.csv": "0bcbfa72f573d250a78d68e72695533770a5e6d5c699d9f5b68132717ff8f15a",
+    "range_14.csv": "d843e8d0242179df2e9f5b63159165a23ef4d7c06d3e9dcab259d59f5a0059b1",
+    "camera_stamps14.csv": "eda2c1bd5668411144ce10e71cf20cf4016a3b7eecb77df17d0f0cc1cd66c161",
+    "bbox_14.csv": "6364e8586605fedba52f8d1d68e6b08b2df8c2042db1694a1159fe7bc0acafaf",
+    "tracker14.csv": "9995cab3d1517e5c074eea7bfea5519bd01fb6a412afc126d67fa7f63529d176"
+  },
+  "environment": "offline_recorded_IR_synthetic_requests_and_auxiliary_inputs",
+  "max_lag_ns": 100000000,
+  "totals": {
+    "samples": 1518,
+    "far": 905,
+    "far_retained_allow": 793,
+    "far_allowed": 842,
+    "far_retained_block": 112,
+    "far_blocked": 63,
+    "near": 537,
+    "near_retained_block": 537,
+    "near_blocked": 258,
+    "near_allowed": 279,
+    "far_allowed_paired": 478,
+    "far_extra_veto": 70,
+    "near_allowed_paired": 95,
+    "near_extra_veto": 11,
+    "unscored": 76
+  },
+  "recordings": [
+    {
+      "experiment": 0,
+      "camera_alignment": false,
+      "counts": {
+        "samples": 116,
+        "far": 48,
+        "far_retained_allow": 46,
+        "far_allowed": 46,
+        "far_retained_block": 2,
+        "far_blocked": 2,
+        "near": 68,
+        "near_retained_block": 68,
+        "near_blocked": 6,
+        "near_allowed": 62
+      }
+    },
+    {
+      "experiment": 1,
+      "camera_alignment": true,
+      "counts": {
+        "samples": 112,
+        "far": 88,
+        "far_retained_allow": 62,
+        "far_allowed": 84,
+        "far_allowed_paired": 80,
+        "far_extra_veto": 7,
+        "far_retained_block": 26,
+        "far_blocked": 4,
+        "near": 24,
+        "near_retained_block": 24,
+        "near_blocked": 4,
+        "near_allowed": 20,
+        "near_allowed_paired": 20,
+        "near_extra_veto": 4
+      }
+    },
+    {
+      "experiment": 2,
+      "camera_alignment": true,
+      "counts": {
+        "samples": 76,
+        "far": 53,
+        "far_retained_allow": 50,
+        "far_allowed": 50,
+        "far_allowed_paired": 47,
+        "far_extra_veto": 3,
+        "far_retained_block": 3,
+        "far_blocked": 3,
+        "near": 23,
+        "near_retained_block": 23,
+        "near_blocked": 4,
+        "near_allowed": 19,
+        "near_allowed_paired": 19,
+        "near_extra_veto": 2
+      }
+    },
+    {
+      "experiment": 3,
+      "camera_alignment": true,
+      "counts": {
+        "samples": 87,
+        "far": 62,
+        "far_retained_allow": 43,
+        "far_allowed": 58,
+        "far_allowed_paired": 50,
+        "far_extra_veto": 12,
+        "far_retained_block": 19,
+        "far_blocked": 4,
+        "near": 25,
+        "near_retained_block": 25,
+        "near_blocked": 5,
+        "near_allowed": 20,
+        "near_allowed_paired": 20,
+        "near_extra_veto": 4
+      }
+    },
+    {
+      "experiment": 4,
+      "camera_alignment": false,
+      "counts": {
+        "samples": 69,
+        "far": 52,
+        "far_retained_allow": 38,
+        "far_allowed": 50,
+        "far_retained_block": 14,
+        "far_blocked": 2,
+        "near": 17,
+        "near_retained_block": 17,
+        "near_blocked": 4,
+        "near_allowed": 13
+      }
+    },
+    {
+      "experiment": 5,
+      "camera_alignment": false,
+      "counts": {
+        "samples": 108,
+        "far": 45,
+        "far_retained_allow": 39,
+        "far_allowed": 39,
+        "far_retained_block": 6,
+        "far_blocked": 6,
+        "near": 63,
+        "near_retained_block": 63,
+        "near_blocked": 12,
+        "near_allowed": 51
+      }
+    },
+    {
+      "experiment": 6,
+      "camera_alignment": true,
+      "counts": {
+        "samples": 119,
+        "far": 90,
+        "far_retained_allow": 80,
+        "far_allowed": 80,
+        "far_allowed_paired": 75,
+        "far_extra_veto": 5,
+        "far_retained_block": 10,
+        "far_blocked": 10,
+        "near": 29,
+        "near_retained_block": 29,
+        "near_blocked": 19,
+        "near_allowed": 10,
+        "near_allowed_paired": 10,
+        "near_extra_veto": 1
+      }
+    },
+    {
+      "experiment": 7,
+      "camera_alignment": false,
+      "counts": {
+        "samples": 94,
+        "far": 57,
+        "far_retained_allow": 53,
+        "far_allowed": 53,
+        "far_retained_block": 4,
+        "far_blocked": 4,
+        "near": 37,
+        "near_retained_block": 37,
+        "near_blocked": 11,
+        "near_allowed": 26
+      }
+    },
+    {
+      "experiment": 8,
+      "camera_alignment": false,
+      "counts": {
+        "samples": 88,
+        "far": 49,
+        "far_retained_allow": 45,
+        "far_allowed": 45,
+        "far_retained_block": 4,
+        "far_blocked": 4,
+        "near": 39,
+        "near_retained_block": 39,
+        "near_blocked": 7,
+        "near_allowed": 32
+      }
+    },
+    {
+      "experiment": 9,
+      "camera_alignment": true,
+      "counts": {
+        "samples": 85,
+        "far": 73,
+        "far_retained_allow": 69,
+        "far_allowed": 69,
+        "far_allowed_paired": 66,
+        "far_extra_veto": 6,
+        "far_retained_block": 4,
+        "far_blocked": 4,
+        "near": 12,
+        "near_retained_block": 12,
+        "near_blocked": 9,
+        "near_allowed": 3,
+        "near_allowed_paired": 3
+      }
+    },
+    {
+      "experiment": 10,
+      "camera_alignment": true,
+      "counts": {
+        "samples": 116,
+        "far": 56,
+        "far_retained_allow": 49,
+        "far_allowed": 49,
+        "far_allowed_paired": 48,
+        "far_extra_veto": 6,
+        "far_retained_block": 7,
+        "far_blocked": 7,
+        "near": 60,
+        "near_retained_block": 60,
+        "near_blocked": 60
+      }
+    },
+    {
+      "experiment": 11,
+      "camera_alignment": false,
+      "counts": {
+        "samples": 90,
+        "far": 51,
+        "far_retained_allow": 49,
+        "far_allowed": 49,
+        "far_retained_block": 2,
+        "far_blocked": 2,
+        "near": 39,
+        "near_retained_block": 39,
+        "near_blocked": 39
+      }
+    },
+    {
+      "experiment": 12,
+      "camera_alignment": false,
+      "counts": {
+        "samples": 127,
+        "unscored": 1,
+        "far": 60,
+        "far_retained_allow": 54,
+        "far_allowed": 54,
+        "far_retained_block": 6,
+        "far_blocked": 6,
+        "near": 66,
+        "near_retained_block": 66,
+        "near_blocked": 66
+      }
+    },
+    {
+      "experiment": 13,
+      "camera_alignment": true,
+      "counts": {
+        "samples": 156,
+        "far": 121,
+        "far_retained_allow": 116,
+        "far_allowed": 116,
+        "far_allowed_paired": 112,
+        "far_extra_veto": 31,
+        "far_retained_block": 5,
+        "far_blocked": 5,
+        "near": 35,
+        "near_retained_block": 35,
+        "near_blocked": 12,
+        "near_allowed": 23,
+        "near_allowed_paired": 23
+      }
+    },
+    {
+      "experiment": 14,
+      "camera_alignment": false,
+      "counts": {
+        "samples": 75,
+        "unscored": 75
+      }
+    }
+  ]
+}

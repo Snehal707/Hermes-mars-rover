@@ -1,0 +1,374 @@
+{
+  "environment": "Gazebo",
+  "seed": 707,
+  "baseline": true,
+  "sha256": {
+    "simulation/worlds/mars_terrain.sdf": "d5b451753ca2b0a1a4c824782044146e8ccad5ba57c8e066bdbe9f4b0ec18328",
+    "simulation/models/perseverance/model.sdf": "49b9ad8074b931af6d10b85a3af661fb077315859efc67877d9b908e75cb8c09",
+    "scripts/validate_missed.py": "cf011139fbedc3cd2bf557c7547ff1afbc339153e8e0fcf4e77a8c5d6cb004d4",
+    "scripts/validate_gazebo_safety.py": "b7c0e0b35642b5ea95d926238588fb27136a2363a17477e2bc4f91443b0f55d3",
+    "bridge/sensor_bridge.py": "47e8c884a05514a3bbe8f5902a539034c35581c67695cf4eab248dcb82720e58",
+    "bridge/safety_supervisor.py": "9cad305698db24ed3458e33341451476eb702ef97e9bbb3413cd289e0806ca3a"
+  },
+  "cases": [
+    {
+      "mode": "miss",
+      "target_world_xy": [
+        0.8128503495656927,
+        0.05190308935418064
+      ],
+      "distance": 0.5154700881080891,
+      "angle": 0.10086171348786938,
+      "delay_s": 0.160489304390028,
+      "original_lidar_m": 0.3762646019458771,
+      "previous_stamp": [
+        0,
+        439000000
+      ],
+      "stamp": [
+        0,
+        600000000
+      ],
+      "decision": {
+        "sequence": 11,
+        "monotonic_seconds": 2025.89818428,
+        "event": "decision",
+        "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+        "environment": "gazebo",
+        "allowed": true,
+        "sensor_health": {
+          "imu": true,
+          "lidar": true,
+          "odometry": true
+        },
+        "imu_tilt_rad": 0.0,
+        "lidar_min_m": 3.58428955078125,
+        "imu_received_at": 2025.753088291,
+        "lidar_received_at": 2025.858363181,
+        "odometry_received_at": 2025.777403274
+      },
+      "response": "completed",
+      "observed": [
+        [
+          0.04,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "first_zero_ms": 964.7218910001811,
+      "nonzero": 1,
+      "matched": true
+    }
+  ],
+  "complete": true,
+  "topic": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.04,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "monotonic_seconds": 2016.761765623,
+      "event": "operator_required",
+      "request_id": null,
+      "environment": "gazebo",
+      "reason": "startup_requires_operator"
+    },
+    {
+      "sequence": 2,
+      "monotonic_seconds": 2016.790487677,
+      "event": "stop_requested",
+      "request_id": "7387153a50cf46eba31d6d62435aab02",
+      "environment": "gazebo",
+      "reason": "startup_requires_operator"
+    },
+    {
+      "sequence": 3,
+      "monotonic_seconds": 2016.790496313,
+      "event": "publish_attempt",
+      "request_id": "7387153a50cf46eba31d6d62435aab02",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 4,
+      "monotonic_seconds": 2017.16046042,
+      "event": "publish_ok",
+      "request_id": "7387153a50cf46eba31d6d62435aab02",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 5,
+      "monotonic_seconds": 2017.210580231,
+      "event": "publish_attempt",
+      "request_id": "7387153a50cf46eba31d6d62435aab02",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 6,
+      "monotonic_seconds": 2017.564267348,
+      "event": "publish_ok",
+      "request_id": "7387153a50cf46eba31d6d62435aab02",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 7,
+      "monotonic_seconds": 2017.61438727,
+      "event": "publish_attempt",
+      "request_id": "7387153a50cf46eba31d6d62435aab02",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 8,
+      "monotonic_seconds": 2017.999738607,
+      "event": "publish_ok",
+      "request_id": "7387153a50cf46eba31d6d62435aab02",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 9,
+      "monotonic_seconds": 2024.763088248,
+      "event": "rearmed",
+      "request_id": null,
+      "environment": "gazebo",
+      "sensor_health": {
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 3.58428955078125,
+      "imu_received_at": 2024.696589635,
+      "lidar_received_at": 2024.713047566,
+      "odometry_received_at": 2024.699011304
+    },
+    {
+      "sequence": 10,
+      "monotonic_seconds": 2025.898130191,
+      "event": "motion_requested",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "source": "direct_bridge",
+      "linear": 0.04,
+      "angular": 0.0,
+      "duration": 0.04
+    },
+    {
+      "sequence": 11,
+      "monotonic_seconds": 2025.89818428,
+      "event": "decision",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "allowed": true,
+      "sensor_health": {
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 3.58428955078125,
+      "imu_received_at": 2025.753088291,
+      "lidar_received_at": 2025.858363181,
+      "odometry_received_at": 2025.777403274
+    },
+    {
+      "sequence": 12,
+      "monotonic_seconds": 2025.898188425,
+      "event": "publish_attempt",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "linear": 0.04,
+      "angular": 0.0
+    },
+    {
+      "sequence": 13,
+      "monotonic_seconds": 2026.361877754,
+      "event": "publish_ok",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "linear": 0.04,
+      "angular": 0.0
+    },
+    {
+      "sequence": 14,
+      "monotonic_seconds": 2026.361897059,
+      "event": "publish_attempt",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 15,
+      "monotonic_seconds": 2026.862906171,
+      "event": "publish_ok",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 16,
+      "monotonic_seconds": 2026.91301706,
+      "event": "publish_attempt",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 17,
+      "monotonic_seconds": 2027.278430503,
+      "event": "publish_ok",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 18,
+      "monotonic_seconds": 2027.328541998,
+      "event": "publish_attempt",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 19,
+      "monotonic_seconds": 2027.774637283,
+      "event": "publish_ok",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 20,
+      "monotonic_seconds": 2027.774650586,
+      "event": "motion_finished",
+      "request_id": "08495ba9b56a4688ad3e48918a75b77e",
+      "environment": "gazebo",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "sequence": 21,
+      "monotonic_seconds": 2027.875579049,
+      "event": "stop_requested",
+      "request_id": "1c6bba64398741fb84d386deb0cebf2b",
+      "environment": "gazebo",
+      "reason": "validation_end"
+    },
+    {
+      "sequence": 22,
+      "monotonic_seconds": 2027.87558359,
+      "event": "operator_required",
+      "request_id": "1c6bba64398741fb84d386deb0cebf2b",
+      "environment": "gazebo",
+      "reason": "validation_end"
+    },
+    {
+      "sequence": 23,
+      "monotonic_seconds": 2027.875586524,
+      "event": "publish_attempt",
+      "request_id": "1c6bba64398741fb84d386deb0cebf2b",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 24,
+      "monotonic_seconds": 2028.246435777,
+      "event": "publish_ok",
+      "request_id": "1c6bba64398741fb84d386deb0cebf2b",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 25,
+      "monotonic_seconds": 2028.296539822,
+      "event": "publish_attempt",
+      "request_id": "1c6bba64398741fb84d386deb0cebf2b",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 26,
+      "monotonic_seconds": 2028.661927926,
+      "event": "publish_ok",
+      "request_id": "1c6bba64398741fb84d386deb0cebf2b",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 27,
+      "monotonic_seconds": 2028.71226255,
+      "event": "publish_attempt",
+      "request_id": "1c6bba64398741fb84d386deb0cebf2b",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 28,
+      "monotonic_seconds": 2029.078550942,
+      "event": "publish_ok",
+      "request_id": "1c6bba64398741fb84d386deb0cebf2b",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    }
+  ]
+}

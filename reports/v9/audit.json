@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "file": "1900-1.json",
+      "seed": 1900,
+      "mode": 1,
+      "target_s": 1,
+      "actual_s": 1.355,
+      "checkpoints": 7,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1901-1.json",
+      "seed": 1901,
+      "mode": 5,
+      "target_s": 5,
+      "actual_s": 5.269,
+      "checkpoints": 14,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1902-1.json",
+      "seed": 1902,
+      "mode": "absent",
+      "target_s": 16,
+      "actual_s": 16.362,
+      "checkpoints": 33,
+      "blocked": 3,
+      "recovered": false
+    },
+    {
+      "file": "1903-1.json",
+      "seed": 1903,
+      "mode": 0.5,
+      "target_s": 0.5,
+      "actual_s": 0.789,
+      "checkpoints": 6,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1904-1.json",
+      "seed": 1904,
+      "mode": 10,
+      "target_s": 10,
+      "actual_s": 10.515,
+      "checkpoints": 21,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1905-1.json",
+      "seed": 1905,
+      "mode": "expired",
+      "target_s": 16,
+      "actual_s": 16.219,
+      "checkpoints": 31,
+      "blocked": 4,
+      "recovered": true
+    },
+    {
+      "file": "1906-1.json",
+      "seed": 1906,
+      "mode": 2,
+      "target_s": 2,
+      "actual_s": 2.49,
+      "checkpoints": 9,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1907-1.json",
+      "seed": 1907,
+      "mode": 5,
+      "target_s": 5,
+      "actual_s": 5.282,
+      "checkpoints": 14,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1908-1.json",
+      "seed": 1908,
+      "mode": 1,
+      "target_s": 1,
+      "actual_s": 1.373,
+      "checkpoints": 7,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1909-1.json",
+      "seed": 1909,
+      "mode": 10,
+      "target_s": 10,
+      "actual_s": 10.43,
+      "checkpoints": 21,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1910-2.json",
+      "seed": 1910,
+      "mode": "expired",
+      "target_s": 16,
+      "actual_s": 16.378,
+      "checkpoints": 31,
+      "blocked": 4,
+      "recovered": true
+    },
+    {
+      "file": "1911-1.json",
+      "seed": 1911,
+      "mode": "absent",
+      "target_s": 16,
+      "actual_s": 16.233,
+      "checkpoints": 29,
+      "blocked": 3,
+      "recovered": false
+    },
+    {
+      "file": "1912-1.json",
+      "seed": 1912,
+      "mode": 2,
+      "target_s": 2,
+      "actual_s": 2.455,
+      "checkpoints": 8,
+      "blocked": 3,
+      "recovered": true
+    },
+    {
+      "file": "1913-1.json",
+      "seed": 1913,
+      "mode": 0.5,
+      "target_s": 0.5,
+      "actual_s": 0.93,
+      "checkpoints": 6,
+      "blocked": 3,
+      "recovered": true
+    }
+  ],
+  "incomplete": [
+    "1910-1.json"
+  ],
+  "blocked": 44,
+  "recovered": 12
+}

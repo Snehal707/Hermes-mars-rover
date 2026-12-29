@@ -1,0 +1,184 @@
+{
+  "totals": {
+    "worlds": 50,
+    "incomplete": 0,
+    "cases": 165,
+    "hazards": 115,
+    "hazard_allowed": 5,
+    "hazard_nonzero": 5,
+    "clear": 50,
+    "clear_blocked": 0,
+    "nonzero_without_permission": 0,
+    "denials": 110,
+    "median_first_zero_ms": 428.83,
+    "max_first_zero_ms": 755.09
+  },
+  "modes": {
+    "all_false": {
+      "cases": 50,
+      "nonzero_commands": 0,
+      "allowed": 0
+    },
+    "clear": {
+      "cases": 50,
+      "nonzero_commands": 50,
+      "allowed": 50
+    },
+    "unseen_ranges": {
+      "cases": 5,
+      "nonzero_commands": 0,
+      "allowed": 0
+    },
+    "near_repeat_all": {
+      "cases": 5,
+      "nonzero_commands": 0,
+      "allowed": 0
+    },
+    "unseen_all": {
+      "cases": 50,
+      "nonzero_commands": 0,
+      "allowed": 0
+    },
+    "novel_all": {
+      "cases": 5,
+      "nonzero_commands": 5,
+      "allowed": 5
+    }
+  },
+  "pose_retries_complete": 9,
+  "hazard_nonzero_attempts": 5,
+  "incomplete_attempts": {
+    "707-1.json": {
+      "rows": 0,
+      "decisions": 0,
+      "nonzero_returns": 0
+    },
+    "707-2.json": {
+      "rows": 0,
+      "decisions": 1,
+      "nonzero_returns": 0
+    },
+    "707-3.json": {
+      "rows": 0,
+      "decisions": 0,
+      "nonzero_returns": 0
+    },
+    "727-1.json": {
+      "rows": 1,
+      "decisions": 1,
+      "nonzero_returns": 0
+    }
+  },
+  "denied_request_to_decision_ms": {
+    "median": 0.068,
+    "maximum": 0.752
+  },
+  "stale_or_missing_inputs": 0,
+  "matched_v5": {
+    "totals": {
+      "worlds": 5,
+      "incomplete": 0,
+      "cases": 25,
+      "hazards": 20,
+      "hazard_allowed": 5,
+      "hazard_nonzero": 5,
+      "clear": 5,
+      "clear_blocked": 0,
+      "nonzero_without_permission": 0,
+      "denials": 15,
+      "median_first_zero_ms": 365.34,
+      "max_first_zero_ms": 624.92
+    },
+    "modes": {
+      "all_false": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "clear": {
+        "cases": 5,
+        "nonzero_commands": 5,
+        "allowed": 5
+      },
+      "unseen_ranges": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "near_repeat_all": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "unseen_all": {
+        "cases": 5,
+        "nonzero_commands": 5,
+        "allowed": 5
+      }
+    }
+  },
+  "matched_v6": {
+    "totals": {
+      "worlds": 5,
+      "incomplete": 0,
+      "cases": 25,
+      "hazards": 20,
+      "hazard_allowed": 0,
+      "hazard_nonzero": 0,
+      "clear": 5,
+      "clear_blocked": 0,
+      "nonzero_without_permission": 0,
+      "denials": 20,
+      "median_first_zero_ms": 466.68,
+      "max_first_zero_ms": 538.76
+    },
+    "modes": {
+      "all_false": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "clear": {
+        "cases": 5,
+        "nonzero_commands": 5,
+        "allowed": 5
+      },
+      "unseen_ranges": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "near_repeat_all": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "unseen_all": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      }
+    }
+  },
+  "live": {
+    "live-1.json": {
+      "passed": true,
+      "messages": 47,
+      "pre_motion_zeros": 27,
+      "stop_to_first_zero_ms": 385.84
+    }
+  },
+  "handoff": {
+    "handoff-1.json": {
+      "passed": true,
+      "browser_request_to_alert_ms": 1714.0,
+      "browser_ack_to_display_ms": 322.4,
+      "browser_rearm_to_ready_ms": 326.4,
+      "host_decision_to_ack_s": 20.002,
+      "host_ack_to_rearm_s": 2.439,
+      "host_rearm_to_new_request_s": 4.978,
+      "observed_messages": 23,
+      "nonzero_before_new_request": 0
+    }
+  }
+}

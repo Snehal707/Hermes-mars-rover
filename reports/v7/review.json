@@ -1,0 +1,14 @@
+{
+  "environment": "offline_browser",
+  "widths": [
+    1440,
+    1280,
+    1024,
+    768,
+    390,
+    320
+  ],
+  "requests_checked": 136,
+  "external_requests": 0,
+  "passed": true
+}

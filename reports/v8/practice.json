@@ -1,0 +1,15 @@
+{
+  "environment": "automated mock",
+  "participants": 0,
+  "checks": [
+    {
+      "width": 320,
+      "stop": "during drive"
+    },
+    {
+      "width": 1280,
+      "stop": "before drive"
+    }
+  ],
+  "page_sha256": "1b76842e53f9f54fccbc3efd54ac51d4e02bbf5cd0f20cf423c8d795a1e5aa38"
+}

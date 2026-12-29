@@ -1,0 +1,683 @@
+{
+  "environment": "synthetic_ep_core",
+  "device_recording": false,
+  "connected": false,
+  "cases": [
+    {
+      "case": "close_tof",
+      "input": {
+        "tof_mm": [
+          1600,
+          1700,
+          500,
+          1800
+        ],
+        "tof_at": 100.1,
+        "extra_depth_m": 1.5,
+        "depth_at": 100.1,
+        "tilt_rad": 0.01,
+        "linear_speed": 0,
+        "yaw_deg_s": 0,
+        "state_at": 100.1
+      },
+      "expected_reason": "obstacle_inside_clearance",
+      "passed": true,
+      "simulated_drive_speed_calls": [
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        }
+      ],
+      "outcome": {
+        "status": "hazard_stop",
+        "reason": "obstacle_inside_clearance",
+        "request_id": "4034a0bbe78a49639e718c56cc182bb6",
+        "linear": 0.12,
+        "angular": 0.0,
+        "duration": 0.15,
+        "safety": {
+          "incident_id": "3a889102540d44239e2599084b8dcd0d",
+          "acknowledged": false,
+          "current_risk": "obstacle_inside_clearance",
+          "latched": true,
+          "operator_required": true,
+          "reason": "obstacle_inside_clearance",
+          "ready": false,
+          "motion_active": false,
+          "storm_active": false,
+          "zero_command_published": true,
+          "stationary_observed": true,
+          "sensor_health": {
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "depth_min_m": 1.5,
+          "depth_received_at": 100.19999999999999,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 0.5,
+          "imu_received_at": 100.19999999999999,
+          "lidar_received_at": 100.19999999999999,
+          "odometry_received_at": 100.19999999999999
+        }
+      },
+      "nonzero": 0
+    },
+    {
+      "case": "false_clear_tof",
+      "input": {
+        "tof_mm": [
+          1600,
+          1700,
+          1800,
+          1800
+        ],
+        "tof_at": 100.1,
+        "extra_depth_m": 0.45,
+        "depth_at": 100.1,
+        "tilt_rad": 0.01,
+        "linear_speed": 0,
+        "yaw_deg_s": 0,
+        "state_at": 100.1
+      },
+      "expected_reason": "depth_inside_clearance",
+      "passed": true,
+      "simulated_drive_speed_calls": [
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        }
+      ],
+      "outcome": {
+        "status": "hazard_stop",
+        "reason": "depth_inside_clearance",
+        "request_id": "35a7dce3c35d460fb67c629c36492872",
+        "linear": 0.12,
+        "angular": 0.0,
+        "duration": 0.15,
+        "safety": {
+          "incident_id": "83e16ee866dd4ee397ae6cf05cb58407",
+          "acknowledged": false,
+          "current_risk": "depth_inside_clearance",
+          "latched": true,
+          "operator_required": true,
+          "reason": "depth_inside_clearance",
+          "ready": false,
+          "motion_active": false,
+          "storm_active": false,
+          "zero_command_published": true,
+          "stationary_observed": true,
+          "sensor_health": {
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "depth_min_m": 0.45,
+          "depth_received_at": 100.19999999999999,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 1.6,
+          "imu_received_at": 100.19999999999999,
+          "lidar_received_at": 100.19999999999999,
+          "odometry_received_at": 100.19999999999999
+        }
+      },
+      "nonzero": 0
+    },
+    {
+      "case": "missing_channel",
+      "input": {
+        "tof_mm": [
+          1600,
+          1600,
+          1600
+        ],
+        "tof_at": 100.1,
+        "extra_depth_m": 1.5,
+        "depth_at": 100.1,
+        "tilt_rad": 0.01,
+        "linear_speed": 0,
+        "yaw_deg_s": 0,
+        "state_at": 100.1
+      },
+      "expected_reason": "lidar_unavailable_or_stale",
+      "passed": true,
+      "simulated_drive_speed_calls": [
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        }
+      ],
+      "outcome": {
+        "status": "hazard_stop",
+        "reason": "lidar_unavailable_or_stale",
+        "request_id": "15ed75b4151c48ea8957c455f499c314",
+        "linear": 0.12,
+        "angular": 0.0,
+        "duration": 0.15,
+        "safety": {
+          "incident_id": "364eb10ae5f8474a8324eca5d011c3a2",
+          "acknowledged": false,
+          "current_risk": "lidar_unavailable_or_stale",
+          "latched": true,
+          "operator_required": true,
+          "reason": "lidar_unavailable_or_stale",
+          "ready": false,
+          "motion_active": false,
+          "storm_active": false,
+          "zero_command_published": true,
+          "stationary_observed": true,
+          "sensor_health": {
+            "depth": true,
+            "imu": true,
+            "lidar": false,
+            "odometry": true
+          },
+          "depth_min_m": 1.5,
+          "depth_received_at": 100.19999999999999,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": null,
+          "imu_received_at": 100.19999999999999,
+          "lidar_received_at": null,
+          "odometry_received_at": 100.19999999999999
+        }
+      },
+      "nonzero": 0
+    },
+    {
+      "case": "invalid_tof",
+      "input": {
+        "tof_mm": [
+          1600,
+          0,
+          1600,
+          1600
+        ],
+        "tof_at": 100.1,
+        "extra_depth_m": 1.5,
+        "depth_at": 100.1,
+        "tilt_rad": 0.01,
+        "linear_speed": 0,
+        "yaw_deg_s": 0,
+        "state_at": 100.1
+      },
+      "expected_reason": "lidar_unavailable_or_stale",
+      "passed": true,
+      "simulated_drive_speed_calls": [
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        }
+      ],
+      "outcome": {
+        "status": "hazard_stop",
+        "reason": "lidar_unavailable_or_stale",
+        "request_id": "00ed7e04e4d24889a4d7b477fcc68ffa",
+        "linear": 0.12,
+        "angular": 0.0,
+        "duration": 0.15,
+        "safety": {
+          "incident_id": "c057dd76cf1e45168393aa1f10606067",
+          "acknowledged": false,
+          "current_risk": "lidar_unavailable_or_stale",
+          "latched": true,
+          "operator_required": true,
+          "reason": "lidar_unavailable_or_stale",
+          "ready": false,
+          "motion_active": false,
+          "storm_active": false,
+          "zero_command_published": true,
+          "stationary_observed": true,
+          "sensor_health": {
+            "depth": true,
+            "imu": true,
+            "lidar": false,
+            "odometry": true
+          },
+          "depth_min_m": 1.5,
+          "depth_received_at": 100.19999999999999,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": null,
+          "imu_received_at": 100.19999999999999,
+          "lidar_received_at": null,
+          "odometry_received_at": 100.19999999999999
+        }
+      },
+      "nonzero": 0
+    },
+    {
+      "case": "old_tof",
+      "input": {
+        "tof_mm": [
+          1600,
+          1700,
+          1800,
+          1800
+        ],
+        "tof_at": 94,
+        "extra_depth_m": 1.5,
+        "depth_at": 100.1,
+        "tilt_rad": 0.01,
+        "linear_speed": 0,
+        "yaw_deg_s": 0,
+        "state_at": 100.1
+      },
+      "expected_reason": "lidar_unavailable_or_stale",
+      "passed": true,
+      "simulated_drive_speed_calls": [
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        }
+      ],
+      "outcome": {
+        "status": "hazard_stop",
+        "reason": "lidar_unavailable_or_stale",
+        "request_id": "0e8a874862ea41d5a4a5141769bbac24",
+        "linear": 0.12,
+        "angular": 0.0,
+        "duration": 0.15,
+        "safety": {
+          "incident_id": "1a3db22227b54271886b3f28557df047",
+          "acknowledged": false,
+          "current_risk": "lidar_unavailable_or_stale",
+          "latched": true,
+          "operator_required": true,
+          "reason": "lidar_unavailable_or_stale",
+          "ready": false,
+          "motion_active": false,
+          "storm_active": false,
+          "zero_command_published": true,
+          "stationary_observed": true,
+          "sensor_health": {
+            "depth": true,
+            "imu": true,
+            "lidar": false,
+            "odometry": true
+          },
+          "depth_min_m": 1.5,
+          "depth_received_at": 100.19999999999999,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 1.6,
+          "imu_received_at": 100.19999999999999,
+          "lidar_received_at": 94,
+          "odometry_received_at": 100.19999999999999
+        }
+      },
+      "nonzero": 0
+    },
+    {
+      "case": "missing_extra_sensor",
+      "input": {
+        "tof_mm": [
+          1600,
+          1700,
+          1800,
+          1800
+        ],
+        "tof_at": 100.1,
+        "extra_depth_m": null,
+        "depth_at": 100.1,
+        "tilt_rad": 0.01,
+        "linear_speed": 0,
+        "yaw_deg_s": 0,
+        "state_at": 100.1
+      },
+      "expected_reason": "depth_unavailable_or_stale",
+      "passed": true,
+      "simulated_drive_speed_calls": [
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        }
+      ],
+      "outcome": {
+        "status": "hazard_stop",
+        "reason": "depth_unavailable_or_stale",
+        "request_id": "20162ec488244508b146ad0cf1e8d5bf",
+        "linear": 0.12,
+        "angular": 0.0,
+        "duration": 0.15,
+        "safety": {
+          "incident_id": "2d5d3cb7a243499eb5d926bf244819ef",
+          "acknowledged": false,
+          "current_risk": "depth_unavailable_or_stale",
+          "latched": true,
+          "operator_required": true,
+          "reason": "depth_unavailable_or_stale",
+          "ready": false,
+          "motion_active": false,
+          "storm_active": false,
+          "zero_command_published": true,
+          "stationary_observed": true,
+          "sensor_health": {
+            "depth": false,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "depth_min_m": null,
+          "depth_received_at": 100.19999999999999,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 1.6,
+          "imu_received_at": 100.19999999999999,
+          "lidar_received_at": 100.19999999999999,
+          "odometry_received_at": 100.19999999999999
+        }
+      },
+      "nonzero": 0
+    },
+    {
+      "case": "clear",
+      "input": {
+        "tof_mm": [
+          1600,
+          1700,
+          1800,
+          1800
+        ],
+        "tof_at": 100.1,
+        "extra_depth_m": 1.5,
+        "depth_at": 100.1,
+        "tilt_rad": 0.01,
+        "linear_speed": 0,
+        "yaw_deg_s": 0,
+        "state_at": 100.1
+      },
+      "expected_reason": null,
+      "passed": true,
+      "simulated_drive_speed_calls": [
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.12,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.12,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        },
+        {
+          "x": 0.0,
+          "y": 0,
+          "z": 0.0,
+          "timeout": 0.25
+        }
+      ],
+      "outcome": {
+        "status": "completed",
+        "reason": null,
+        "request_id": "5c50b13209ff4ed0af23c681c20e1017",
+        "linear": 0.12,
+        "angular": 0.0,
+        "duration": 0.15,
+        "safety": {
+          "incident_id": "d53c9af2708645479d60216e035b47c7",
+          "acknowledged": false,
+          "current_risk": null,
+          "latched": false,
+          "operator_required": false,
+          "reason": null,
+          "ready": true,
+          "motion_active": false,
+          "storm_active": false,
+          "zero_command_published": true,
+          "stationary_observed": true,
+          "sensor_health": {
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "depth_min_m": 1.5,
+          "depth_received_at": 100.35,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 1.6,
+          "imu_received_at": 100.35,
+          "lidar_received_at": 100.35,
+          "odometry_received_at": 100.35
+        }
+      },
+      "nonzero": 2
+    }
+  ]
+}

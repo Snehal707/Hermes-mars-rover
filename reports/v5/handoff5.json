@@ -1,0 +1,1548 @@
+{
+  "environment": "gazebo_browser_automation",
+  "passed": true,
+  "sha256": {
+    "simulation/models/perseverance/model.sdf": "e6872ce34d51d7451bcf20116e4eb22d29aea1055385c240bdcad997c090403e",
+    "simulation/worlds/mars_terrain.sdf": "d5b451753ca2b0a1a4c824782044146e8ccad5ba57c8e066bdbe9f4b0ec18328",
+    "bridge/sensor_bridge.py": "e556e385590aff5358802d9c46177d13773aa332fa4c28e13733dbb0ab30eecf",
+    "bridge/safety_supervisor.py": "ab854aba79edf66516d3f66715eddc620dd54b4e90d6ccc6e150abb6fbce1439",
+    "api/main.py": "6e934dc02e9e5d2524ee90a73ad3698973e66fc3176e2c49c65d7a76ee15608f",
+    "scripts/validate_handoff.py": "b4aa53ba4bcea0cc3eec2351e283b6b2ff57d1c7d8b7d2d7fffbdf91996422b4",
+    "scripts/demo_overlay.js": "5c8f859581f902fd09e86ddf981b2d54a4959be2e1e468e3ff9243740926467c",
+    "reports/v5/exterior.png": "f9b2e6576fb44b89886c2a5a69a3ab85a7aa155b6a9601563bb40cee5f7f700a",
+    "reports/v5/stopping1.json": "41886df65c19328098ccd31efaa0634923f27be16ea53d7e196fcdb471a698fe",
+    "scripts/validate_missed.py": "4558b91ef0498ad2a2c63b5a6650e39b2804b8e4609d26b7d2a1b5e719b06e82",
+    "scripts/validate_gazebo_safety.py": "3ba881ecf823d7f4a3228fa334fbef96fe77010640cc25a0ee94a05f2dacffee",
+    "dashboard/package.json": "89b57879869fe1f18298cdbb472436e57bf8608c965d428db8a271c621da37c3",
+    "dashboard/lib/websocket.ts": "929b2bb4ab4d069c60da4ac2918522e5725cb136b4b0ee68a1ce3922d4b7a50b",
+    "dashboard/package-lock.json": "49052171fd94149bf86735de85731e2baa43aab4e6cd3d3da7db32a26f2f8b20",
+    "dashboard/components/HazardAlert.tsx": "26b5b046fde20eb31a01e95b79f72c989e0a0bcfda7f8cd6f4198ace06e188f5",
+    "dashboard/app/page.tsx": "d1719a169500944ddcb958ee27463bbd400f0188ea52551fcd6fe81d311dc903",
+    "dashboard/lib/api.ts": "37d061fcb917977f20a9920a61f6703babf60847beafcac5a18d07e6ec651fd4",
+    "dashboard/lib/types.ts": "3ca9cc6f6f44e9ac22629d590e744fba04c3352548bbb9840878e9b5672b00d0"
+  },
+  "no_browser": {
+    "incident": "12046ba2d9924b27be20cc0c4e761365",
+    "stale": "wrong_incident",
+    "expired": "ack_required_or_expired",
+    "drive_after_ack": "hazard_stop"
+  },
+  "chromium": "161.0.8219.4",
+  "browser_performance_ms": {
+    "request": 10417.299999999814,
+    "alert_visible": 11784.700000000186,
+    "unattended_retry_done": 17407.200000000186,
+    "ack_click_start": 24178.799999999814,
+    "ack_visible": 24528.299999999814,
+    "rearm_click_start": 26660.299999999814,
+    "ready_visible": 27009.299999999814,
+    "new_request": 31430.799999999814,
+    "stationary": 34530.90000000037
+  },
+  "decision_input": {
+    "lidar_min_m": 5.352437284580671,
+    "depth_min_m": 2.806178569793701,
+    "lower_min_m": 4.474043387345325
+  },
+  "host_alert_confirmed_at": 7552.591634218,
+  "obscured_columns": 55,
+  "observer_end_sequence": 77,
+  "incident": "e842c14150e24502912e82c4657ed4e4",
+  "decision_request": "d0c19030b75f431eba67f599d88a1f4a",
+  "wrong_token": 403,
+  "odometry_delta_m": 0.03050450000000003,
+  "topic": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.35,
+      0.0
+    ],
+    [
+      0.35,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "handoff_passed": true,
+  "http_smoke": [
+    "[PASS] Step 1: Bridge health",
+    "[PASS] Step 2: Bridge state",
+    "[PASS] Step 3: Drive command",
+    "[PASS] Step 4: Sensor read",
+    "[PASS] Step 5: API health",
+    "[PASS] Step 6: API command",
+    "[PASS] Step 7: Memory DB",
+    "",
+    "7/7 tests passed"
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "monotonic_seconds": 7509.890558471,
+      "incident_id": "5cb3136de6b347d0a4fab3c487982447",
+      "event": "operator_required",
+      "request_id": null,
+      "environment": "gazebo",
+      "reason": "startup_requires_operator"
+    },
+    {
+      "sequence": 2,
+      "monotonic_seconds": 7511.377135095,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "operator_required",
+      "request_id": "c410ff5e1d7f4d9f89441250ea66b732",
+      "environment": "gazebo",
+      "reason": "startup_requires_operator"
+    },
+    {
+      "sequence": 3,
+      "monotonic_seconds": 7511.377138192,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "stop_requested",
+      "request_id": "c410ff5e1d7f4d9f89441250ea66b732",
+      "environment": "gazebo",
+      "reason": "startup_requires_operator"
+    },
+    {
+      "sequence": 4,
+      "monotonic_seconds": 7511.377142659,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "publish_attempt",
+      "request_id": "c410ff5e1d7f4d9f89441250ea66b732",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 5,
+      "monotonic_seconds": 7512.035909823,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "publish_ok",
+      "request_id": "c410ff5e1d7f4d9f89441250ea66b732",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 6,
+      "monotonic_seconds": 7512.086023189,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "publish_attempt",
+      "request_id": "c410ff5e1d7f4d9f89441250ea66b732",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 7,
+      "monotonic_seconds": 7512.419252854,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "publish_ok",
+      "request_id": "c410ff5e1d7f4d9f89441250ea66b732",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 8,
+      "monotonic_seconds": 7512.469377207,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "publish_attempt",
+      "request_id": "c410ff5e1d7f4d9f89441250ea66b732",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 9,
+      "monotonic_seconds": 7512.806516372,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "publish_ok",
+      "request_id": "c410ff5e1d7f4d9f89441250ea66b732",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 10,
+      "monotonic_seconds": 7519.492263136,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "acknowledged",
+      "request_id": null,
+      "environment": "gazebo",
+      "expires_at": 7534.492258424
+    },
+    {
+      "sequence": 11,
+      "monotonic_seconds": 7519.539730088,
+      "incident_id": "be6159b849e242799e5eca0cf166bd10",
+      "event": "rearmed",
+      "request_id": null,
+      "environment": "gazebo",
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        0,
+        67000000
+      ],
+      "navcam_received_at": 7519.295270524,
+      "low_scan_innovation": false,
+      "lower_min_m": 5.150156021118164,
+      "lower_received_at": 7519.305767171,
+      "lower_stamp": [
+        0,
+        100000000
+      ],
+      "depth_min_m": 3.4328577518463135,
+      "depth_received_at": 7519.26312902,
+      "depth_stamp": [
+        0,
+        100000000
+      ],
+      "lidar_stamp": [
+        0,
+        100000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 9.446147918701172,
+      "imu_received_at": 7519.138548026,
+      "lidar_received_at": 7519.335911355,
+      "odometry_received_at": 7519.138920667
+    },
+    {
+      "sequence": 12,
+      "monotonic_seconds": 7519.587835869,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "operator_required",
+      "request_id": "034147acc57547959fcc5fd58a1db69c",
+      "environment": "gazebo",
+      "reason": "operator_stop"
+    },
+    {
+      "sequence": 13,
+      "monotonic_seconds": 7519.587839423,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "stop_requested",
+      "request_id": "034147acc57547959fcc5fd58a1db69c",
+      "environment": "gazebo",
+      "reason": "operator_stop"
+    },
+    {
+      "sequence": 14,
+      "monotonic_seconds": 7519.587843608,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "034147acc57547959fcc5fd58a1db69c",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 15,
+      "monotonic_seconds": 7519.951743638,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "034147acc57547959fcc5fd58a1db69c",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 16,
+      "monotonic_seconds": 7520.001850762,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "034147acc57547959fcc5fd58a1db69c",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 17,
+      "monotonic_seconds": 7520.38603505,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "034147acc57547959fcc5fd58a1db69c",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 18,
+      "monotonic_seconds": 7520.436152207,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "034147acc57547959fcc5fd58a1db69c",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 19,
+      "monotonic_seconds": 7520.822834303,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "034147acc57547959fcc5fd58a1db69c",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 20,
+      "monotonic_seconds": 7520.948782829,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "motion_requested",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "source": "api",
+      "linear": 0.08,
+      "angular": 0.0,
+      "duration": 1.0
+    },
+    {
+      "sequence": 21,
+      "monotonic_seconds": 7520.948820082,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "decision",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "allowed": false,
+      "reason": "operator_stop",
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        0,
+        200000000
+      ],
+      "navcam_received_at": 7520.393322767,
+      "low_scan_innovation": false,
+      "lower_min_m": 5.11965274810791,
+      "lower_received_at": 7520.386823945,
+      "lower_stamp": [
+        0,
+        200000000
+      ],
+      "depth_min_m": 3.358377695083618,
+      "depth_received_at": 7520.365524787,
+      "depth_stamp": [
+        0,
+        200000000
+      ],
+      "lidar_stamp": [
+        0,
+        200000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 9.436934471130371,
+      "imu_received_at": 7520.454032236,
+      "lidar_received_at": 7520.425729274,
+      "odometry_received_at": 7520.524954653
+    },
+    {
+      "sequence": 22,
+      "monotonic_seconds": 7520.948827561,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 23,
+      "monotonic_seconds": 7521.320097025,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 24,
+      "monotonic_seconds": 7521.37019922,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 25,
+      "monotonic_seconds": 7521.750711091,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 26,
+      "monotonic_seconds": 7521.800858682,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 27,
+      "monotonic_seconds": 7522.266422767,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 28,
+      "monotonic_seconds": 7522.266433616,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "motion_finished",
+      "request_id": "e892b44fe4264f11acdc8cc8bf768064",
+      "environment": "gazebo",
+      "status": "hazard_stop",
+      "reason": "operator_stop"
+    },
+    {
+      "sequence": 29,
+      "monotonic_seconds": 7522.344485487,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "ack_denied",
+      "request_id": null,
+      "environment": "gazebo",
+      "reason": "wrong_incident"
+    },
+    {
+      "sequence": 30,
+      "monotonic_seconds": 7522.782290088,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "acknowledged",
+      "request_id": null,
+      "environment": "gazebo",
+      "expires_at": 7537.782285256
+    },
+    {
+      "sequence": 31,
+      "monotonic_seconds": 7522.840084571,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "motion_requested",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "source": "api",
+      "linear": 0.08,
+      "angular": 0.0,
+      "duration": 1.0
+    },
+    {
+      "sequence": 32,
+      "monotonic_seconds": 7522.840127089,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "decision",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "allowed": false,
+      "reason": "operator_stop",
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        0,
+        867000000
+      ],
+      "navcam_received_at": 7522.603406002,
+      "low_scan_innovation": false,
+      "lower_min_m": 4.472542762756348,
+      "lower_received_at": 7522.638919739,
+      "lower_stamp": [
+        0,
+        900000000
+      ],
+      "depth_min_m": 2.8059213161468506,
+      "depth_received_at": 7522.598813522,
+      "depth_stamp": [
+        0,
+        900000000
+      ],
+      "lidar_stamp": [
+        0,
+        900000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 1.4901161193847656e-08,
+      "lidar_min_m": 5.349550247192383,
+      "imu_received_at": 7522.474664005,
+      "lidar_received_at": 7522.669164036,
+      "odometry_received_at": 7522.568387237
+    },
+    {
+      "sequence": 33,
+      "monotonic_seconds": 7522.840134817,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 34,
+      "monotonic_seconds": 7523.268288229,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 35,
+      "monotonic_seconds": 7523.318869374,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 36,
+      "monotonic_seconds": 7523.744678816,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 37,
+      "monotonic_seconds": 7523.804113249,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_attempt",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 38,
+      "monotonic_seconds": 7524.200281163,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "publish_ok",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 39,
+      "monotonic_seconds": 7524.200289945,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "motion_finished",
+      "request_id": "36d39adb857b492d8b9e40d82ac685d6",
+      "environment": "gazebo",
+      "status": "hazard_stop",
+      "reason": "operator_stop"
+    },
+    {
+      "sequence": 40,
+      "monotonic_seconds": 7539.56063583,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "rearm_denied",
+      "request_id": null,
+      "environment": "gazebo",
+      "reason": "ack_required_or_expired"
+    },
+    {
+      "sequence": 41,
+      "monotonic_seconds": 7539.56559408,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "acknowledged",
+      "request_id": null,
+      "environment": "gazebo",
+      "expires_at": 7554.565591352
+    },
+    {
+      "sequence": 42,
+      "monotonic_seconds": 7539.623463194,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "rearmed",
+      "request_id": null,
+      "environment": "gazebo",
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        5,
+        667000000
+      ],
+      "navcam_received_at": 7538.762979129,
+      "low_scan_innovation": false,
+      "lower_min_m": 4.487257480621338,
+      "lower_received_at": 7538.803282263,
+      "lower_stamp": [
+        5,
+        700000000
+      ],
+      "depth_min_m": 2.806178569793701,
+      "depth_received_at": 7538.763217593,
+      "depth_stamp": [
+        5,
+        700000000
+      ],
+      "lidar_stamp": [
+        5,
+        600000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 5.339844226837158,
+      "imu_received_at": 7538.636535846,
+      "lidar_received_at": 7538.612429233,
+      "odometry_received_at": 7538.719646526
+    },
+    {
+      "sequence": 43,
+      "monotonic_seconds": 7551.225838766,
+      "incident_id": "12046ba2d9924b27be20cc0c4e761365",
+      "event": "motion_requested",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "source": "api",
+      "linear": 0.08,
+      "angular": 0.0,
+      "duration": 1.0
+    },
+    {
+      "sequence": 44,
+      "monotonic_seconds": 7551.225871629,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "operator_required",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "reason": "navcam_view_obscured"
+    },
+    {
+      "sequence": 45,
+      "monotonic_seconds": 7551.225889179,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "decision",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "allowed": false,
+      "reason": "navcam_view_obscured",
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 55,
+      "navcam_stamp": [
+        8,
+        467000000
+      ],
+      "navcam_received_at": 7550.130590643,
+      "low_scan_innovation": true,
+      "lower_min_m": 4.474043387345325,
+      "lower_received_at": 7550.161443736,
+      "lower_stamp": [
+        8,
+        500000000
+      ],
+      "depth_min_m": 2.806178569793701,
+      "depth_received_at": 7550.114046992,
+      "depth_stamp": [
+        8,
+        500000000
+      ],
+      "lidar_stamp": [
+        8,
+        400000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 5.352437284580671,
+      "imu_received_at": 7549.985366464,
+      "lidar_received_at": 7549.978537073,
+      "odometry_received_at": 7550.082709151
+    },
+    {
+      "sequence": 46,
+      "monotonic_seconds": 7551.225911908,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 47,
+      "monotonic_seconds": 7551.592374136,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 48,
+      "monotonic_seconds": 7551.646745602,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 49,
+      "monotonic_seconds": 7552.092402383,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 50,
+      "monotonic_seconds": 7552.142867492,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 51,
+      "monotonic_seconds": 7552.53261516,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 52,
+      "monotonic_seconds": 7552.532625878,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "motion_finished",
+      "request_id": "d0c19030b75f431eba67f599d88a1f4a",
+      "environment": "gazebo",
+      "status": "hazard_stop",
+      "reason": "navcam_view_obscured"
+    },
+    {
+      "sequence": 53,
+      "monotonic_seconds": 7556.756256595,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "motion_requested",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "source": "api",
+      "linear": 0.08,
+      "angular": 0.0,
+      "duration": 1.0
+    },
+    {
+      "sequence": 54,
+      "monotonic_seconds": 7556.756297406,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "decision",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "allowed": false,
+      "reason": "navcam_view_obscured",
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 55,
+      "navcam_stamp": [
+        9,
+        934000000
+      ],
+      "navcam_received_at": 7555.754068799,
+      "low_scan_innovation": true,
+      "lower_min_m": 4.473241156998204,
+      "lower_received_at": 7556.00544274,
+      "lower_stamp": [
+        10,
+        0
+      ],
+      "depth_min_m": 2.806178569793701,
+      "depth_received_at": 7555.958593618,
+      "depth_stamp": [
+        10,
+        0
+      ],
+      "lidar_stamp": [
+        10,
+        0
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 5.350018113841989,
+      "imu_received_at": 7555.608495893,
+      "lidar_received_at": 7556.02733837,
+      "odometry_received_at": 7555.634642898
+    },
+    {
+      "sequence": 55,
+      "monotonic_seconds": 7556.756305513,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 56,
+      "monotonic_seconds": 7557.152949896,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 57,
+      "monotonic_seconds": 7557.203056515,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 58,
+      "monotonic_seconds": 7557.595971604,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 59,
+      "monotonic_seconds": 7557.651658097,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 60,
+      "monotonic_seconds": 7558.163848514,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 61,
+      "monotonic_seconds": 7558.163857947,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "motion_finished",
+      "request_id": "8b3f75b6dab8439c976caa717b9b593f",
+      "environment": "gazebo",
+      "status": "hazard_stop",
+      "reason": "navcam_view_obscured"
+    },
+    {
+      "sequence": 62,
+      "monotonic_seconds": 7565.102526079,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "acknowledged",
+      "request_id": null,
+      "environment": "gazebo",
+      "expires_at": 7580.102521028
+    },
+    {
+      "sequence": 63,
+      "monotonic_seconds": 7567.541217153,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "rearmed",
+      "request_id": null,
+      "environment": "gazebo",
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        12,
+        734000000
+      ],
+      "navcam_received_at": 7566.696142604,
+      "low_scan_innovation": false,
+      "lower_min_m": 3.5846915245056152,
+      "lower_received_at": 7566.912108482,
+      "lower_stamp": [
+        12,
+        800000000
+      ],
+      "depth_min_m": 2.806178569793701,
+      "depth_received_at": 7566.901232975,
+      "depth_stamp": [
+        12,
+        800000000
+      ],
+      "lidar_stamp": [
+        12,
+        800000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 3.577270984649658,
+      "imu_received_at": 7566.534435647,
+      "lidar_received_at": 7566.937099564,
+      "odometry_received_at": 7566.564887324
+    },
+    {
+      "sequence": 64,
+      "monotonic_seconds": 7572.301535072,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "motion_requested",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "source": "api",
+      "linear": 0.35,
+      "angular": 0.0,
+      "duration": 1.0
+    },
+    {
+      "sequence": 65,
+      "monotonic_seconds": 7572.301604254,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "decision",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "allowed": true,
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        13,
+        934000000
+      ],
+      "navcam_received_at": 7571.220561388,
+      "low_scan_innovation": false,
+      "lower_min_m": 3.577333688735962,
+      "lower_received_at": 7571.416420708,
+      "lower_stamp": [
+        14,
+        0
+      ],
+      "depth_min_m": 2.806178569793701,
+      "depth_received_at": 7571.386340706,
+      "depth_stamp": [
+        14,
+        0
+      ],
+      "lidar_stamp": [
+        13,
+        900000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 3.5818004608154297,
+      "imu_received_at": 7571.051446408,
+      "lidar_received_at": 7571.052469184,
+      "odometry_received_at": 7571.092885881
+    },
+    {
+      "sequence": 66,
+      "monotonic_seconds": 7572.301610142,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.35,
+      "angular": 0.0
+    },
+    {
+      "sequence": 67,
+      "monotonic_seconds": 7572.768703438,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.35,
+      "angular": 0.0
+    },
+    {
+      "sequence": 68,
+      "monotonic_seconds": 7572.870676727,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "decision",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "allowed": true,
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        14,
+        267000000
+      ],
+      "navcam_received_at": 7572.572918093,
+      "low_scan_innovation": false,
+      "lower_min_m": 3.5917418003082275,
+      "lower_received_at": 7572.375398122,
+      "lower_stamp": [
+        14,
+        200000000
+      ],
+      "depth_min_m": 2.806178569793701,
+      "depth_received_at": 7572.558487665,
+      "depth_stamp": [
+        14,
+        300000000
+      ],
+      "lidar_stamp": [
+        14,
+        300000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 3.5775835514068604,
+      "imu_received_at": 7572.291079401,
+      "lidar_received_at": 7572.676077281,
+      "odometry_received_at": 7572.33147473
+    },
+    {
+      "sequence": 69,
+      "monotonic_seconds": 7572.870688184,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.35,
+      "angular": 0.0
+    },
+    {
+      "sequence": 70,
+      "monotonic_seconds": 7573.312714106,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.35,
+      "angular": 0.0
+    },
+    {
+      "sequence": 71,
+      "monotonic_seconds": 7573.312867755,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 72,
+      "monotonic_seconds": 7573.826753239,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 73,
+      "monotonic_seconds": 7573.876848804,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 74,
+      "monotonic_seconds": 7574.251674033,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 75,
+      "monotonic_seconds": 7574.301782354,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 76,
+      "monotonic_seconds": 7574.786972406,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 77,
+      "monotonic_seconds": 7574.786980948,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "motion_finished",
+      "request_id": "57a1d33a3b544e769116309a6d1a1e2a",
+      "environment": "gazebo",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "sequence": 78,
+      "monotonic_seconds": 7599.22997459,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "motion_requested",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "source": "direct_bridge",
+      "linear": 0.3,
+      "angular": 0.0,
+      "duration": 1.0
+    },
+    {
+      "sequence": 79,
+      "monotonic_seconds": 7599.230009302,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "decision",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "allowed": true,
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        19,
+        800000000
+      ],
+      "navcam_received_at": 7598.679019746,
+      "low_scan_innovation": false,
+      "lower_min_m": 3.603994131088257,
+      "lower_received_at": 7598.670676746,
+      "lower_stamp": [
+        19,
+        800000000
+      ],
+      "depth_min_m": 2.8061797618865967,
+      "depth_received_at": 7598.667117286,
+      "depth_stamp": [
+        19,
+        800000000
+      ],
+      "lidar_stamp": [
+        19,
+        800000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 3.574889898300171,
+      "imu_received_at": 7598.224053251,
+      "lidar_received_at": 7598.74606479,
+      "odometry_received_at": 7598.292265864
+    },
+    {
+      "sequence": 80,
+      "monotonic_seconds": 7599.230014146,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.3,
+      "angular": 0.0
+    },
+    {
+      "sequence": 81,
+      "monotonic_seconds": 7599.671369549,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.3,
+      "angular": 0.0
+    },
+    {
+      "sequence": 82,
+      "monotonic_seconds": 7599.774723275,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "decision",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "allowed": true,
+      "sensor_health": {
+        "navcam": true,
+        "lower": true,
+        "depth": true,
+        "imu": true,
+        "lidar": true,
+        "odometry": true
+      },
+      "obscured_columns": 0,
+      "navcam_stamp": [
+        19,
+        800000000
+      ],
+      "navcam_received_at": 7598.679019746,
+      "low_scan_innovation": false,
+      "lower_min_m": 3.603994131088257,
+      "lower_received_at": 7598.670676746,
+      "lower_stamp": [
+        19,
+        800000000
+      ],
+      "depth_min_m": 2.8061797618865967,
+      "depth_received_at": 7598.667117286,
+      "depth_stamp": [
+        19,
+        800000000
+      ],
+      "lidar_stamp": [
+        19,
+        800000000
+      ],
+      "scan_rejected": false,
+      "imu_tilt_rad": 0.0,
+      "lidar_min_m": 3.574889898300171,
+      "imu_received_at": 7598.224053251,
+      "lidar_received_at": 7598.74606479,
+      "odometry_received_at": 7598.292265864
+    },
+    {
+      "sequence": 83,
+      "monotonic_seconds": 7599.774732333,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.3,
+      "angular": 0.0
+    },
+    {
+      "sequence": 84,
+      "monotonic_seconds": 7600.161034922,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.3,
+      "angular": 0.0
+    },
+    {
+      "sequence": 85,
+      "monotonic_seconds": 7600.230066161,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 86,
+      "monotonic_seconds": 7600.682141789,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 87,
+      "monotonic_seconds": 7600.73225204,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 88,
+      "monotonic_seconds": 7601.121148409,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 89,
+      "monotonic_seconds": 7601.180497999,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_attempt",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 90,
+      "monotonic_seconds": 7601.572519459,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "publish_ok",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 91,
+      "monotonic_seconds": 7601.572527925,
+      "incident_id": "e842c14150e24502912e82c4657ed4e4",
+      "event": "motion_finished",
+      "request_id": "5c586943a45f4f61913b589059f3c3e5",
+      "environment": "gazebo",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "sequence": 92,
+      "monotonic_seconds": 7602.268043577,
+      "incident_id": "ad1df7e480bf423da2bd64189e23c4cc",
+      "event": "operator_required",
+      "request_id": "30e681d06d024e178d358f0b6584fecf",
+      "environment": "gazebo",
+      "reason": "bridge_shutdown"
+    },
+    {
+      "sequence": 93,
+      "monotonic_seconds": 7602.268048205,
+      "incident_id": "ad1df7e480bf423da2bd64189e23c4cc",
+      "event": "stop_requested",
+      "request_id": "30e681d06d024e178d358f0b6584fecf",
+      "environment": "gazebo",
+      "reason": "bridge_shutdown"
+    },
+    {
+      "sequence": 94,
+      "monotonic_seconds": 7602.268052406,
+      "incident_id": "ad1df7e480bf423da2bd64189e23c4cc",
+      "event": "publish_attempt",
+      "request_id": "30e681d06d024e178d358f0b6584fecf",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 95,
+      "monotonic_seconds": 7602.645241004,
+      "incident_id": "ad1df7e480bf423da2bd64189e23c4cc",
+      "event": "publish_ok",
+      "request_id": "30e681d06d024e178d358f0b6584fecf",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 96,
+      "monotonic_seconds": 7602.695640976,
+      "incident_id": "ad1df7e480bf423da2bd64189e23c4cc",
+      "event": "publish_attempt",
+      "request_id": "30e681d06d024e178d358f0b6584fecf",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 97,
+      "monotonic_seconds": 7603.067845271,
+      "incident_id": "ad1df7e480bf423da2bd64189e23c4cc",
+      "event": "publish_ok",
+      "request_id": "30e681d06d024e178d358f0b6584fecf",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 98,
+      "monotonic_seconds": 7603.118001803,
+      "incident_id": "ad1df7e480bf423da2bd64189e23c4cc",
+      "event": "publish_attempt",
+      "request_id": "30e681d06d024e178d358f0b6584fecf",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 99,
+      "monotonic_seconds": 7603.496553535,
+      "incident_id": "ad1df7e480bf423da2bd64189e23c4cc",
+      "event": "publish_ok",
+      "request_id": "30e681d06d024e178d358f0b6584fecf",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    }
+  ],
+  "video_sha256": "51ab2eaa2d6d19ce6c0d322fb59a06828eb845750b4e2435b99f52b8ce49e8e0"
+}

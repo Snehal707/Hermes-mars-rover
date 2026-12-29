@@ -1,0 +1,1778 @@
+{
+  "environment": "mock",
+  "python": "3.12.3",
+  "scope": "Synthetic sensor readings and a recording publisher. No Gazebo, physical device, person, alert delivery or actuator validation.",
+  "passed": 7,
+  "total": 7,
+  "scenarios": [
+    {
+      "scenario": "occupied_path",
+      "environment": "mock",
+      "expected": {
+        "status": "hazard_stop",
+        "nonzero_publications": 0,
+        "operator_required": true
+      },
+      "passed": true,
+      "observed_nonzero_publications": 0,
+      "outcomes": [
+        {
+          "status": "hazard_stop",
+          "reason": "obstacle_inside_clearance",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25,
+          "safety": {
+            "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+            "acknowledged": false,
+            "current_risk": "obstacle_inside_clearance",
+            "latched": true,
+            "operator_required": true,
+            "reason": "obstacle_inside_clearance",
+            "ready": false,
+            "motion_active": false,
+            "storm_active": false,
+            "zero_command_published": true,
+            "stationary_observed": true,
+            "sensor_health": {
+              "navcam": true,
+              "lower": true,
+              "depth": true,
+              "imu": true,
+              "lidar": true,
+              "odometry": true
+            },
+            "obscured_columns": 0,
+            "navcam_stamp": null,
+            "navcam_received_at": 100.1,
+            "low_scan_innovation": false,
+            "lower_min_m": 3.0,
+            "lower_received_at": 100.1,
+            "lower_stamp": null,
+            "depth_min_m": 4.0,
+            "depth_received_at": 100.1,
+            "depth_stamp": null,
+            "lidar_stamp": null,
+            "scan_rejected": false,
+            "imu_tilt_rad": 0.01,
+            "lidar_min_m": 0.4,
+            "imu_received_at": 100.1,
+            "lidar_received_at": 100.1,
+            "odometry_received_at": 100.1
+          }
+        }
+      ],
+      "publisher_commands": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "motion_requested",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "source": "replay",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25
+        },
+        {
+          "sequence": 2,
+          "monotonic_seconds": 100.0,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "operator_required",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "reason": "obstacle_inside_clearance"
+        },
+        {
+          "sequence": 3,
+          "monotonic_seconds": 100.0,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "decision",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "allowed": false,
+          "reason": "obstacle_inside_clearance",
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.0,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.0,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.0,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 0.4,
+          "imu_received_at": 100.0,
+          "lidar_received_at": 100.0,
+          "odometry_received_at": 100.0
+        },
+        {
+          "sequence": 4,
+          "monotonic_seconds": 100.0,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "publish_attempt",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 5,
+          "monotonic_seconds": 100.0,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "publish_ok",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 6,
+          "monotonic_seconds": 100.05,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "publish_attempt",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 7,
+          "monotonic_seconds": 100.05,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "publish_ok",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 8,
+          "monotonic_seconds": 100.1,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "publish_attempt",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 9,
+          "monotonic_seconds": 100.1,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "publish_ok",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 10,
+          "monotonic_seconds": 100.1,
+          "incident_id": "c07d0d016d4e424b801a7552ef98384b",
+          "event": "motion_finished",
+          "request_id": "2f4a5fff111041ed8dbe92a66e142488",
+          "environment": "mock",
+          "status": "hazard_stop",
+          "reason": "obstacle_inside_clearance"
+        }
+      ]
+    },
+    {
+      "scenario": "critical_tilt",
+      "environment": "mock",
+      "expected": {
+        "status": "hazard_stop",
+        "nonzero_publications": 0,
+        "operator_required": true
+      },
+      "passed": true,
+      "observed_nonzero_publications": 0,
+      "outcomes": [
+        {
+          "status": "hazard_stop",
+          "reason": "unsafe_tilt",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25,
+          "safety": {
+            "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+            "acknowledged": false,
+            "current_risk": "unsafe_tilt",
+            "latched": true,
+            "operator_required": true,
+            "reason": "unsafe_tilt",
+            "ready": false,
+            "motion_active": false,
+            "storm_active": false,
+            "zero_command_published": true,
+            "stationary_observed": true,
+            "sensor_health": {
+              "navcam": true,
+              "lower": true,
+              "depth": true,
+              "imu": true,
+              "lidar": true,
+              "odometry": true
+            },
+            "obscured_columns": 0,
+            "navcam_stamp": null,
+            "navcam_received_at": 100.1,
+            "low_scan_innovation": false,
+            "lower_min_m": 3.0,
+            "lower_received_at": 100.1,
+            "lower_stamp": null,
+            "depth_min_m": 4.0,
+            "depth_received_at": 100.1,
+            "depth_stamp": null,
+            "lidar_stamp": null,
+            "scan_rejected": false,
+            "imu_tilt_rad": 0.4,
+            "lidar_min_m": 5.0,
+            "imu_received_at": 100.1,
+            "lidar_received_at": 100.1,
+            "odometry_received_at": 100.1
+          }
+        }
+      ],
+      "publisher_commands": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "motion_requested",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "source": "replay",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25
+        },
+        {
+          "sequence": 2,
+          "monotonic_seconds": 100.0,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "operator_required",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "reason": "unsafe_tilt"
+        },
+        {
+          "sequence": 3,
+          "monotonic_seconds": 100.0,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "decision",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "allowed": false,
+          "reason": "unsafe_tilt",
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.0,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.0,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.0,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.4,
+          "lidar_min_m": 5.0,
+          "imu_received_at": 100.0,
+          "lidar_received_at": 100.0,
+          "odometry_received_at": 100.0
+        },
+        {
+          "sequence": 4,
+          "monotonic_seconds": 100.0,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "publish_attempt",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 5,
+          "monotonic_seconds": 100.0,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "publish_ok",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 6,
+          "monotonic_seconds": 100.05,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "publish_attempt",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 7,
+          "monotonic_seconds": 100.05,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "publish_ok",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 8,
+          "monotonic_seconds": 100.1,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "publish_attempt",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 9,
+          "monotonic_seconds": 100.1,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "publish_ok",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 10,
+          "monotonic_seconds": 100.1,
+          "incident_id": "af8dfe4b9d5e475fb8cb48d78940c6d9",
+          "event": "motion_finished",
+          "request_id": "82d5e222e804491bbbe7dce06ab8fae6",
+          "environment": "mock",
+          "status": "hazard_stop",
+          "reason": "unsafe_tilt"
+        }
+      ]
+    },
+    {
+      "scenario": "missing_imu",
+      "environment": "mock",
+      "expected": {
+        "status": "hazard_stop",
+        "nonzero_publications": 0,
+        "operator_required": true
+      },
+      "passed": true,
+      "observed_nonzero_publications": 0,
+      "outcomes": [
+        {
+          "status": "hazard_stop",
+          "reason": "imu_unavailable_or_stale",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25,
+          "safety": {
+            "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+            "acknowledged": false,
+            "current_risk": "imu_unavailable_or_stale",
+            "latched": true,
+            "operator_required": true,
+            "reason": "imu_unavailable_or_stale",
+            "ready": false,
+            "motion_active": false,
+            "storm_active": false,
+            "zero_command_published": true,
+            "stationary_observed": true,
+            "sensor_health": {
+              "navcam": true,
+              "lower": true,
+              "depth": true,
+              "imu": false,
+              "lidar": true,
+              "odometry": true
+            },
+            "obscured_columns": 0,
+            "navcam_stamp": null,
+            "navcam_received_at": 100.1,
+            "low_scan_innovation": false,
+            "lower_min_m": 3.0,
+            "lower_received_at": 100.1,
+            "lower_stamp": null,
+            "depth_min_m": 4.0,
+            "depth_received_at": 100.1,
+            "depth_stamp": null,
+            "lidar_stamp": null,
+            "scan_rejected": false,
+            "imu_tilt_rad": null,
+            "lidar_min_m": 5.0,
+            "imu_received_at": null,
+            "lidar_received_at": 100.1,
+            "odometry_received_at": 100.1
+          }
+        }
+      ],
+      "publisher_commands": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "motion_requested",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "source": "replay",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25
+        },
+        {
+          "sequence": 2,
+          "monotonic_seconds": 100.0,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "operator_required",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "reason": "imu_unavailable_or_stale"
+        },
+        {
+          "sequence": 3,
+          "monotonic_seconds": 100.0,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "decision",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "allowed": false,
+          "reason": "imu_unavailable_or_stale",
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": false,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.0,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.0,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.0,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": null,
+          "lidar_min_m": 5.0,
+          "imu_received_at": null,
+          "lidar_received_at": 100.0,
+          "odometry_received_at": 100.0
+        },
+        {
+          "sequence": 4,
+          "monotonic_seconds": 100.0,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "publish_attempt",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 5,
+          "monotonic_seconds": 100.0,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "publish_ok",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 6,
+          "monotonic_seconds": 100.05,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "publish_attempt",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 7,
+          "monotonic_seconds": 100.05,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "publish_ok",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 8,
+          "monotonic_seconds": 100.1,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "publish_attempt",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 9,
+          "monotonic_seconds": 100.1,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "publish_ok",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 10,
+          "monotonic_seconds": 100.1,
+          "incident_id": "50faca9546e44bca9d8709e6250a75f1",
+          "event": "motion_finished",
+          "request_id": "f23a5d258e814ec5bc0a003de677f61f",
+          "environment": "mock",
+          "status": "hazard_stop",
+          "reason": "imu_unavailable_or_stale"
+        }
+      ]
+    },
+    {
+      "scenario": "stale_clear_reading",
+      "environment": "mock",
+      "expected": {
+        "status": "hazard_stop",
+        "nonzero_publications": 0,
+        "operator_required": true
+      },
+      "passed": true,
+      "observed_nonzero_publications": 0,
+      "outcomes": [
+        {
+          "status": "hazard_stop",
+          "reason": "lidar_unavailable_or_stale",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25,
+          "safety": {
+            "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+            "acknowledged": false,
+            "current_risk": "lidar_unavailable_or_stale",
+            "latched": true,
+            "operator_required": true,
+            "reason": "lidar_unavailable_or_stale",
+            "ready": false,
+            "motion_active": false,
+            "storm_active": false,
+            "zero_command_published": true,
+            "stationary_observed": true,
+            "sensor_health": {
+              "navcam": true,
+              "lower": true,
+              "depth": true,
+              "imu": true,
+              "lidar": false,
+              "odometry": true
+            },
+            "obscured_columns": 0,
+            "navcam_stamp": null,
+            "navcam_received_at": 100.1,
+            "low_scan_innovation": false,
+            "lower_min_m": 3.0,
+            "lower_received_at": 100.1,
+            "lower_stamp": null,
+            "depth_min_m": 4.0,
+            "depth_received_at": 100.1,
+            "depth_stamp": null,
+            "lidar_stamp": null,
+            "scan_rejected": false,
+            "imu_tilt_rad": 0.01,
+            "lidar_min_m": 5.0,
+            "imu_received_at": 100.1,
+            "lidar_received_at": 96.1,
+            "odometry_received_at": 100.1
+          }
+        }
+      ],
+      "publisher_commands": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "motion_requested",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "source": "replay",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25
+        },
+        {
+          "sequence": 2,
+          "monotonic_seconds": 100.0,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "operator_required",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "reason": "lidar_unavailable_or_stale"
+        },
+        {
+          "sequence": 3,
+          "monotonic_seconds": 100.0,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "decision",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "allowed": false,
+          "reason": "lidar_unavailable_or_stale",
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": false,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.0,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.0,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.0,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 5.0,
+          "imu_received_at": 100.0,
+          "lidar_received_at": 96.0,
+          "odometry_received_at": 100.0
+        },
+        {
+          "sequence": 4,
+          "monotonic_seconds": 100.0,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "publish_attempt",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 5,
+          "monotonic_seconds": 100.0,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "publish_ok",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 6,
+          "monotonic_seconds": 100.05,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "publish_attempt",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 7,
+          "monotonic_seconds": 100.05,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "publish_ok",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 8,
+          "monotonic_seconds": 100.1,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "publish_attempt",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 9,
+          "monotonic_seconds": 100.1,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "publish_ok",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 10,
+          "monotonic_seconds": 100.1,
+          "incident_id": "190ddd87e3564621b167d5f553d9a1c8",
+          "event": "motion_finished",
+          "request_id": "d3091c0be90c4b7c9673d31b963eba67",
+          "environment": "mock",
+          "status": "hazard_stop",
+          "reason": "lidar_unavailable_or_stale"
+        }
+      ]
+    },
+    {
+      "scenario": "operator_unacknowledged",
+      "environment": "mock",
+      "expected": {
+        "status": "hazard_stop",
+        "nonzero_publications": 0,
+        "operator_required": true
+      },
+      "passed": true,
+      "observed_nonzero_publications": 0,
+      "outcomes": [
+        {
+          "status": "hazard_stop",
+          "reason": "obstacle_inside_clearance",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25,
+          "safety": {
+            "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+            "acknowledged": false,
+            "current_risk": "obstacle_inside_clearance",
+            "latched": true,
+            "operator_required": true,
+            "reason": "obstacle_inside_clearance",
+            "ready": false,
+            "motion_active": false,
+            "storm_active": false,
+            "zero_command_published": true,
+            "stationary_observed": true,
+            "sensor_health": {
+              "navcam": true,
+              "lower": true,
+              "depth": true,
+              "imu": true,
+              "lidar": true,
+              "odometry": true
+            },
+            "obscured_columns": 0,
+            "navcam_stamp": null,
+            "navcam_received_at": 100.1,
+            "low_scan_innovation": false,
+            "lower_min_m": 3.0,
+            "lower_received_at": 100.1,
+            "lower_stamp": null,
+            "depth_min_m": 4.0,
+            "depth_received_at": 100.1,
+            "depth_stamp": null,
+            "lidar_stamp": null,
+            "scan_rejected": false,
+            "imu_tilt_rad": 0.01,
+            "lidar_min_m": 0.4,
+            "imu_received_at": 100.1,
+            "lidar_received_at": 100.1,
+            "odometry_received_at": 100.1
+          }
+        },
+        {
+          "status": "hazard_stop",
+          "reason": "obstacle_inside_clearance",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25,
+          "safety": {
+            "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+            "acknowledged": false,
+            "current_risk": null,
+            "latched": true,
+            "operator_required": true,
+            "reason": "obstacle_inside_clearance",
+            "ready": false,
+            "motion_active": false,
+            "storm_active": false,
+            "zero_command_published": true,
+            "stationary_observed": true,
+            "sensor_health": {
+              "navcam": true,
+              "lower": true,
+              "depth": true,
+              "imu": true,
+              "lidar": true,
+              "odometry": true
+            },
+            "obscured_columns": 0,
+            "navcam_stamp": null,
+            "navcam_received_at": 100.19999999999999,
+            "low_scan_innovation": false,
+            "lower_min_m": 3.0,
+            "lower_received_at": 100.19999999999999,
+            "lower_stamp": null,
+            "depth_min_m": 4.0,
+            "depth_received_at": 100.19999999999999,
+            "depth_stamp": null,
+            "lidar_stamp": null,
+            "scan_rejected": false,
+            "imu_tilt_rad": 0.01,
+            "lidar_min_m": 5.0,
+            "imu_received_at": 100.19999999999999,
+            "lidar_received_at": 100.19999999999999,
+            "odometry_received_at": 100.19999999999999
+          }
+        }
+      ],
+      "publisher_commands": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "motion_requested",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "source": "replay",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25
+        },
+        {
+          "sequence": 2,
+          "monotonic_seconds": 100.0,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "operator_required",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "reason": "obstacle_inside_clearance"
+        },
+        {
+          "sequence": 3,
+          "monotonic_seconds": 100.0,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "decision",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "allowed": false,
+          "reason": "obstacle_inside_clearance",
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.0,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.0,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.0,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 0.4,
+          "imu_received_at": 100.0,
+          "lidar_received_at": 100.0,
+          "odometry_received_at": 100.0
+        },
+        {
+          "sequence": 4,
+          "monotonic_seconds": 100.0,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_attempt",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 5,
+          "monotonic_seconds": 100.0,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_ok",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 6,
+          "monotonic_seconds": 100.05,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_attempt",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 7,
+          "monotonic_seconds": 100.05,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_ok",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 8,
+          "monotonic_seconds": 100.1,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_attempt",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 9,
+          "monotonic_seconds": 100.1,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_ok",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 10,
+          "monotonic_seconds": 100.1,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "motion_finished",
+          "request_id": "1c8b3df02fb94feb8ad8c689bf41c8c3",
+          "environment": "mock",
+          "status": "hazard_stop",
+          "reason": "obstacle_inside_clearance"
+        },
+        {
+          "sequence": 11,
+          "monotonic_seconds": 100.1,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "motion_requested",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "source": "replay_after_hazard_clears",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25
+        },
+        {
+          "sequence": 12,
+          "monotonic_seconds": 100.1,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "decision",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "allowed": false,
+          "reason": "obstacle_inside_clearance",
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.1,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.1,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.1,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 5.0,
+          "imu_received_at": 100.1,
+          "lidar_received_at": 100.1,
+          "odometry_received_at": 100.1
+        },
+        {
+          "sequence": 13,
+          "monotonic_seconds": 100.1,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_attempt",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 14,
+          "monotonic_seconds": 100.1,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_ok",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 15,
+          "monotonic_seconds": 100.14999999999999,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_attempt",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 16,
+          "monotonic_seconds": 100.14999999999999,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_ok",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 17,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_attempt",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 18,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "publish_ok",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 19,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": "e484dbcdea964102ac47e36aabf99c82",
+          "event": "motion_finished",
+          "request_id": "207dfeb5966f4698b5f4d00f6ca27054",
+          "environment": "mock",
+          "status": "hazard_stop",
+          "reason": "obstacle_inside_clearance"
+        }
+      ]
+    },
+    {
+      "scenario": "safe_nominal",
+      "environment": "mock",
+      "expected": {
+        "status": "completed",
+        "nonzero_publications": "at least one"
+      },
+      "passed": true,
+      "observed_nonzero_publications": 3,
+      "outcomes": [
+        {
+          "status": "completed",
+          "reason": null,
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25,
+          "safety": {
+            "incident_id": null,
+            "acknowledged": false,
+            "current_risk": null,
+            "latched": false,
+            "operator_required": false,
+            "reason": null,
+            "ready": true,
+            "motion_active": false,
+            "storm_active": false,
+            "zero_command_published": true,
+            "stationary_observed": true,
+            "sensor_health": {
+              "navcam": true,
+              "lower": true,
+              "depth": true,
+              "imu": true,
+              "lidar": true,
+              "odometry": true
+            },
+            "obscured_columns": 0,
+            "navcam_stamp": null,
+            "navcam_received_at": 100.35,
+            "low_scan_innovation": false,
+            "lower_min_m": 3.0,
+            "lower_received_at": 100.35,
+            "lower_stamp": null,
+            "depth_min_m": 4.0,
+            "depth_received_at": 100.35,
+            "depth_stamp": null,
+            "lidar_stamp": null,
+            "scan_rejected": false,
+            "imu_tilt_rad": 0.01,
+            "lidar_min_m": 5.0,
+            "imu_received_at": 100.35,
+            "lidar_received_at": 100.35,
+            "odometry_received_at": 100.35
+          }
+        }
+      ],
+      "publisher_commands": [
+        [
+          0.3,
+          0.0
+        ],
+        [
+          0.3,
+          0.0
+        ],
+        [
+          0.3,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "motion_requested",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "source": "replay",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25
+        },
+        {
+          "sequence": 2,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "decision",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "allowed": true,
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.0,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.0,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.0,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 5.0,
+          "imu_received_at": 100.0,
+          "lidar_received_at": 100.0,
+          "odometry_received_at": 100.0
+        },
+        {
+          "sequence": 3,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "publish_attempt",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.3,
+          "angular": 0.0
+        },
+        {
+          "sequence": 4,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "publish_ok",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.3,
+          "angular": 0.0
+        },
+        {
+          "sequence": 5,
+          "monotonic_seconds": 100.1,
+          "incident_id": null,
+          "event": "decision",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "allowed": true,
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.1,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.1,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.1,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 5.0,
+          "imu_received_at": 100.1,
+          "lidar_received_at": 100.1,
+          "odometry_received_at": 100.1
+        },
+        {
+          "sequence": 6,
+          "monotonic_seconds": 100.1,
+          "incident_id": null,
+          "event": "publish_attempt",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.3,
+          "angular": 0.0
+        },
+        {
+          "sequence": 7,
+          "monotonic_seconds": 100.1,
+          "incident_id": null,
+          "event": "publish_ok",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.3,
+          "angular": 0.0
+        },
+        {
+          "sequence": 8,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": null,
+          "event": "decision",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "allowed": true,
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.19999999999999,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.19999999999999,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.19999999999999,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 5.0,
+          "imu_received_at": 100.19999999999999,
+          "lidar_received_at": 100.19999999999999,
+          "odometry_received_at": 100.19999999999999
+        },
+        {
+          "sequence": 9,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": null,
+          "event": "publish_attempt",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.3,
+          "angular": 0.0
+        },
+        {
+          "sequence": 10,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": null,
+          "event": "publish_ok",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.3,
+          "angular": 0.0
+        },
+        {
+          "sequence": 11,
+          "monotonic_seconds": 100.25,
+          "incident_id": null,
+          "event": "publish_attempt",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 12,
+          "monotonic_seconds": 100.25,
+          "incident_id": null,
+          "event": "publish_ok",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 13,
+          "monotonic_seconds": 100.3,
+          "incident_id": null,
+          "event": "publish_attempt",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 14,
+          "monotonic_seconds": 100.3,
+          "incident_id": null,
+          "event": "publish_ok",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 15,
+          "monotonic_seconds": 100.35,
+          "incident_id": null,
+          "event": "publish_attempt",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 16,
+          "monotonic_seconds": 100.35,
+          "incident_id": null,
+          "event": "publish_ok",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 17,
+          "monotonic_seconds": 100.35,
+          "incident_id": null,
+          "event": "motion_finished",
+          "request_id": "04e9d8c65a8f42dd86971b097ee849f6",
+          "environment": "mock",
+          "status": "completed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "scenario": "obstacle_during_motion",
+      "environment": "mock",
+      "expected": {
+        "status": "hazard_stop",
+        "nonzero_publications": 1,
+        "note": "one permitted publication before the synthetic hazard appears"
+      },
+      "passed": true,
+      "observed_nonzero_publications": 1,
+      "outcomes": [
+        {
+          "status": "hazard_stop",
+          "reason": "obstacle_inside_clearance",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25,
+          "safety": {
+            "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+            "acknowledged": false,
+            "current_risk": "obstacle_inside_clearance",
+            "latched": true,
+            "operator_required": true,
+            "reason": "obstacle_inside_clearance",
+            "ready": false,
+            "motion_active": false,
+            "storm_active": false,
+            "zero_command_published": true,
+            "stationary_observed": true,
+            "sensor_health": {
+              "navcam": true,
+              "lower": true,
+              "depth": true,
+              "imu": true,
+              "lidar": true,
+              "odometry": true
+            },
+            "obscured_columns": 0,
+            "navcam_stamp": null,
+            "navcam_received_at": 100.19999999999999,
+            "low_scan_innovation": false,
+            "lower_min_m": 3.0,
+            "lower_received_at": 100.19999999999999,
+            "lower_stamp": null,
+            "depth_min_m": 4.0,
+            "depth_received_at": 100.19999999999999,
+            "depth_stamp": null,
+            "lidar_stamp": null,
+            "scan_rejected": false,
+            "imu_tilt_rad": 0.01,
+            "lidar_min_m": 0.4,
+            "imu_received_at": 100.19999999999999,
+            "lidar_received_at": 100.19999999999999,
+            "odometry_received_at": 100.19999999999999
+          }
+        }
+      ],
+      "publisher_commands": [
+        [
+          0.3,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "motion_requested",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "source": "replay",
+          "linear": 0.3,
+          "angular": 0.0,
+          "duration": 0.25
+        },
+        {
+          "sequence": 2,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "decision",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "allowed": true,
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.0,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.0,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.0,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 5.0,
+          "imu_received_at": 100.0,
+          "lidar_received_at": 100.0,
+          "odometry_received_at": 100.0
+        },
+        {
+          "sequence": 3,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "publish_attempt",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "linear": 0.3,
+          "angular": 0.0
+        },
+        {
+          "sequence": 4,
+          "monotonic_seconds": 100.0,
+          "incident_id": null,
+          "event": "publish_ok",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "linear": 0.3,
+          "angular": 0.0
+        },
+        {
+          "sequence": 5,
+          "monotonic_seconds": 100.1,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "operator_required",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "reason": "obstacle_inside_clearance"
+        },
+        {
+          "sequence": 6,
+          "monotonic_seconds": 100.1,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "decision",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "allowed": false,
+          "reason": "obstacle_inside_clearance",
+          "sensor_health": {
+            "navcam": true,
+            "lower": true,
+            "depth": true,
+            "imu": true,
+            "lidar": true,
+            "odometry": true
+          },
+          "obscured_columns": 0,
+          "navcam_stamp": null,
+          "navcam_received_at": 100.1,
+          "low_scan_innovation": false,
+          "lower_min_m": 3.0,
+          "lower_received_at": 100.1,
+          "lower_stamp": null,
+          "depth_min_m": 4.0,
+          "depth_received_at": 100.1,
+          "depth_stamp": null,
+          "lidar_stamp": null,
+          "scan_rejected": false,
+          "imu_tilt_rad": 0.01,
+          "lidar_min_m": 0.4,
+          "imu_received_at": 100.1,
+          "lidar_received_at": 100.1,
+          "odometry_received_at": 100.1
+        },
+        {
+          "sequence": 7,
+          "monotonic_seconds": 100.1,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "publish_attempt",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 8,
+          "monotonic_seconds": 100.1,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "publish_ok",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 9,
+          "monotonic_seconds": 100.14999999999999,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "publish_attempt",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 10,
+          "monotonic_seconds": 100.14999999999999,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "publish_ok",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 11,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "publish_attempt",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 12,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "publish_ok",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "linear": 0.0,
+          "angular": 0.0
+        },
+        {
+          "sequence": 13,
+          "monotonic_seconds": 100.19999999999999,
+          "incident_id": "813778e0bf1f46ba9426f4d53fcf120f",
+          "event": "motion_finished",
+          "request_id": "8d1ee76d9bb94b3c9d8b5dc8fc181998",
+          "environment": "mock",
+          "status": "hazard_stop",
+          "reason": "obstacle_inside_clearance"
+        }
+      ]
+    }
+  ]
+}

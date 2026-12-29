@@ -1,0 +1,209 @@
+{
+  "environment": "gazebo",
+  "passed": false,
+  "checks": [],
+  "python": "3.12.3",
+  "renderer": "software requested",
+  "topic_scope": "startup through nominal completion, before bridge shutdown",
+  "poll_interval_s": 0.5,
+  "topic_timeout_s": 2.0,
+  "gazebo": "8.16.0",
+  "sha256": {
+    "simulation/worlds/mars_terrain.sdf": "d5b451753ca2b0a1a4c824782044146e8ccad5ba57c8e066bdbe9f4b0ec18328",
+    "simulation/models/perseverance/model.sdf": "49b9ad8074b931af6d10b85a3af661fb077315859efc67877d9b908e75cb8c09",
+    "bridge/sensor_bridge.py": "76e9d436466aa2385e662d6ddaaca104694fa0b8d9c107906c5f56e4bad42798",
+    "bridge/safety_supervisor.py": "2e84d80287a42917d3b14477cd28c4635469958d078f187408f8f9937163a6d2",
+    "scripts/validate_gazebo_safety.py": "bffeff6ebca388c082edc5bd11461e0585d09ab0a8a882090c2bcc35e85e25c7"
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "monotonic_seconds": 21833.568789382,
+      "incident_id": "77bd65853cd44d04a337897496c3125b",
+      "event": "operator_required",
+      "request_id": null,
+      "environment": "gazebo",
+      "reason": "startup_requires_operator"
+    },
+    {
+      "sequence": 2,
+      "monotonic_seconds": 21833.926135409,
+      "incident_id": "862b8420a8a04a32aa12bb08036590f1",
+      "event": "operator_required",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "reason": "startup_requires_operator"
+    },
+    {
+      "sequence": 3,
+      "monotonic_seconds": 21833.926139477,
+      "incident_id": "862b8420a8a04a32aa12bb08036590f1",
+      "event": "stop_requested",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "reason": "startup_requires_operator"
+    },
+    {
+      "sequence": 4,
+      "monotonic_seconds": 21833.926144491,
+      "incident_id": "862b8420a8a04a32aa12bb08036590f1",
+      "event": "publish_attempt",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 5,
+      "monotonic_seconds": 21834.175522996,
+      "incident_id": "862b8420a8a04a32aa12bb08036590f1",
+      "event": "publish_error",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0,
+      "error_type": "CalledProcessError"
+    },
+    {
+      "sequence": 6,
+      "monotonic_seconds": 21834.225766734,
+      "incident_id": "862b8420a8a04a32aa12bb08036590f1",
+      "event": "publish_attempt",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 7,
+      "monotonic_seconds": 21834.385610139,
+      "incident_id": "862b8420a8a04a32aa12bb08036590f1",
+      "event": "publish_error",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0,
+      "error_type": "CalledProcessError"
+    },
+    {
+      "sequence": 8,
+      "monotonic_seconds": 21834.43593376,
+      "incident_id": "862b8420a8a04a32aa12bb08036590f1",
+      "event": "publish_attempt",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 9,
+      "monotonic_seconds": 21834.544026703,
+      "incident_id": "862b8420a8a04a32aa12bb08036590f1",
+      "event": "publish_error",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0,
+      "error_type": "CalledProcessError"
+    },
+    {
+      "sequence": 10,
+      "monotonic_seconds": 21834.544113889,
+      "incident_id": "366ed9c809a444578f4c1abc1f91ba4c",
+      "event": "operator_required",
+      "request_id": "054dec6503fa482ba77bce467c5c7725",
+      "environment": "gazebo",
+      "reason": "zero_publish_failed"
+    },
+    {
+      "sequence": 11,
+      "monotonic_seconds": 21834.546113087,
+      "incident_id": "b7fdbb83b6c74dffa1d8b3669baa97bc",
+      "event": "operator_required",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "reason": "bridge_shutdown"
+    },
+    {
+      "sequence": 12,
+      "monotonic_seconds": 21834.546118189,
+      "incident_id": "b7fdbb83b6c74dffa1d8b3669baa97bc",
+      "event": "stop_requested",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "reason": "bridge_shutdown"
+    },
+    {
+      "sequence": 13,
+      "monotonic_seconds": 21834.546124175,
+      "incident_id": "b7fdbb83b6c74dffa1d8b3669baa97bc",
+      "event": "publish_attempt",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 14,
+      "monotonic_seconds": 21834.758916545,
+      "incident_id": "b7fdbb83b6c74dffa1d8b3669baa97bc",
+      "event": "publish_error",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0,
+      "error_type": "CalledProcessError"
+    },
+    {
+      "sequence": 15,
+      "monotonic_seconds": 21834.809122919,
+      "incident_id": "b7fdbb83b6c74dffa1d8b3669baa97bc",
+      "event": "publish_attempt",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 16,
+      "monotonic_seconds": 21834.933329038,
+      "incident_id": "b7fdbb83b6c74dffa1d8b3669baa97bc",
+      "event": "publish_error",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0,
+      "error_type": "CalledProcessError"
+    },
+    {
+      "sequence": 17,
+      "monotonic_seconds": 21834.983677461,
+      "incident_id": "b7fdbb83b6c74dffa1d8b3669baa97bc",
+      "event": "publish_attempt",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0
+    },
+    {
+      "sequence": 18,
+      "monotonic_seconds": 21835.238450354,
+      "incident_id": "b7fdbb83b6c74dffa1d8b3669baa97bc",
+      "event": "publish_error",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "linear": 0.0,
+      "angular": 0.0,
+      "error_type": "CalledProcessError"
+    },
+    {
+      "sequence": 19,
+      "monotonic_seconds": 21835.238580441,
+      "incident_id": "56e4336e329948cd8f087cbea38021fc",
+      "event": "operator_required",
+      "request_id": "fe56daf4fa274bbe9832f749656b6cc9",
+      "environment": "gazebo",
+      "reason": "zero_publish_failed"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "focused": {
+    "totals": {
+      "worlds": 5,
+      "incomplete": 0,
+      "cases": 25,
+      "hazards": 20,
+      "hazard_allowed": 5,
+      "hazard_nonzero": 5,
+      "clear": 5,
+      "clear_blocked": 0,
+      "nonzero_without_permission": 0,
+      "denials": 15,
+      "median_first_zero_ms": 365.34,
+      "max_first_zero_ms": 624.92
+    },
+    "modes": {
+      "all_false": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "clear": {
+        "cases": 5,
+        "nonzero_commands": 5,
+        "allowed": 5
+      },
+      "unseen_ranges": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "near_repeat_all": {
+        "cases": 5,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "unseen_all": {
+        "cases": 5,
+        "nonzero_commands": 5,
+        "allowed": 5
+      }
+    }
+  },
+  "retained_pilots": {
+    "totals": {
+      "worlds": 2,
+      "incomplete": 2,
+      "cases": 14,
+      "hazards": 12,
+      "hazard_allowed": 0,
+      "hazard_nonzero": 0,
+      "clear": 2,
+      "clear_blocked": 0,
+      "nonzero_without_permission": 0,
+      "denials": 12,
+      "median_first_zero_ms": 382.11,
+      "max_first_zero_ms": 469.69
+    },
+    "modes": {
+      "miss": {
+        "cases": 2,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "clear": {
+        "cases": 2,
+        "nonzero_commands": 2,
+        "allowed": 2
+      },
+      "obstacle": {
+        "cases": 2,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "missing": {
+        "cases": 2,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "malformed": {
+        "cases": 2,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "stale": {
+        "cases": 2,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "both": {
+        "cases": 1,
+        "nonzero_commands": 0,
+        "allowed": 0
+      },
+      "frozen": {
+        "cases": 1,
+        "nonzero_commands": 0,
+        "allowed": 0
+      }
+    }
+  },
+  "stopping": {
+    "stopping1.json": [
+      {
+        "requested_mps": 0.1,
+        "request_index": 68,
+        "zero_index": 88,
+        "stopped_index": 124,
+        "approach_mps": 0.0999999993424397,
+        "request_to_rest_m": 0.019273591660530727,
+        "zero_to_rest_m": 0.009973591721683777,
+        "request_pose_age_host_s": 0.003280718000496563,
+        "zero_pose_age_host_s": 0.006788966000385699,
+        "max_gap_sim_s": 0.01100000000000012,
+        "elapsed_sim_s": 0.276
+      },
+      {
+        "requested_mps": 0.15,
+        "request_index": 68,
+        "zero_index": 88,
+        "stopped_index": 145,
+        "approach_mps": 0.13149926393071068,
+        "request_to_rest_m": 0.03759460711384971,
+        "zero_to_rest_m": 0.022759631153592457,
+        "request_pose_age_host_s": 0.008939125999859243,
+        "zero_pose_age_host_s": 0.001551285999994434,
+        "max_gap_sim_s": 0.010999999999999677,
+        "elapsed_sim_s": 0.3819999999999997
+      },
+      {
+        "requested_mps": 0.25,
+        "request_index": 91,
+        "zero_index": 108,
+        "stopped_index": 196,
+        "approach_mps": 0.21874974905655206,
+        "request_to_rest_m": 0.08505310415633206,
+        "zero_to_rest_m": 0.0647486197132383,
+        "request_pose_age_host_s": 0.004632324000340304,
+        "zero_pose_age_host_s": 0.013354422999327653,
+        "max_gap_sim_s": 0.01100000000000012,
+        "elapsed_sim_s": 0.5720000000000001
+      }
+    ],
+    "stopping2.json": [
+      {
+        "requested_mps": 0.1,
+        "request_index": 67,
+        "zero_index": 79,
+        "stopped_index": 118,
+        "approach_mps": 0.1000022787223118,
+        "request_to_rest_m": 0.015166063515559332,
+        "zero_to_rest_m": 0.010265879184132567,
+        "request_pose_age_host_s": 0.0020891520007353392,
+        "zero_pose_age_host_s": 0.01676192800005083,
+        "max_gap_sim_s": 0.010000000000000009,
+        "elapsed_sim_s": 0.2340000000000001
+      },
+      {
+        "requested_mps": 0.15,
+        "request_index": 67,
+        "zero_index": 82,
+        "stopped_index": 144,
+        "approach_mps": 0.13274974906156706,
+        "request_to_rest_m": 0.035511060743336924,
+        "zero_to_rest_m": 0.023325069020926008,
+        "request_pose_age_host_s": 0.020361163999950804,
+        "zero_pose_age_host_s": 0.005479909000314365,
+        "max_gap_sim_s": 0.014000000000000234,
+        "elapsed_sim_s": 0.36499999999999977
+      },
+      {
+        "requested_mps": 0.25,
+        "request_index": 151,
+        "zero_index": 168,
+        "stopped_index": 301,
+        "approach_mps": 0.21849974905652836,
+        "request_to_rest_m": 0.0643846041561104,
+        "zero_to_rest_m": 0.0570966121862967,
+        "request_pose_age_host_s": 0.01735219500005769,
+        "zero_pose_age_host_s": 0.2539372130004267,
+        "max_gap_sim_s": 0.009000000000000341,
+        "elapsed_sim_s": 0.4870000000000001
+      }
+    ]
+  },
+  "live": {
+    "live1.json": {
+      "passed": false,
+      "checks": 12
+    },
+    "live2.json": {
+      "passed": true,
+      "checks": 26,
+      "messages": 45,
+      "pre_motion_zeros": 27,
+      "stop_to_first_zero_ms": 362.13
+    }
+  },
+  "browser": {
+    "handoff1.json": {
+      "passed": false
+    },
+    "handoff2.json": {
+      "passed": false
+    },
+    "handoff5.json": {
+      "browser_request_to_alert_ms": 1367.4,
+      "browser_ack_to_display_ms": 349.5,
+      "browser_rearm_to_ready_ms": 349.0,
+      "host_decision_to_ack_s": 13.877,
+      "host_ack_to_rearm_s": 2.439,
+      "host_rearm_to_new_request_s": 4.76,
+      "observed_messages": 23,
+      "nonzero_before_new_request": 0
+    }
+  }
+}
