@@ -201,7 +201,7 @@ function navigate(){
   if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");
  }
  $("crumb").textContent="HERMES   /   "+pages[id];
- document.title=pages[id]+" · HERMES";
+ document.title=pages[id]+" · HERMES Mars Rover";
  const next=ids[(ids.indexOf(id)+1)%ids.length];
  $("forward").href="#"+next;$("forward").textContent=pages[next]+" →";
  requestAnimationFrame(()=>window.scrollTo(0,0));$("content").focus({preventScroll:true});
@@ -217,6 +217,17 @@ function routeFlow(){
  const actions=["Request 25 mm/s","Check clearance and fresh inputs","Verify a current ticket","Watch the monitor and stop latch","Confirm movement, then sustained rest"];
  const faults=["","Refuse before approval","Hold output at zero","Command zero on monitor loss","Stop and latch the drive"];
  const gate=[9,1,2,3,3][active];
+ const [explanation,topic,link]=[
+  ["With fresh inputs and valid permission, the drive can move. Feedback must confirm both motion and rest.","incident","Replay recorded motion"],
+  ["If a check sees the box at 0.78 m, the request fails before forward output. A false clear reading can defeat this protection.","perception","Explore false clearance"],
+  ["Even after approval, the drive refuses a missing or invalid ticket. It sends no forward command.","architecture","Review the safety checks"],
+  ["The interlock requests zero. The rover can keep moving while it brakes, so wheel feedback matters.","intervention","Compare command and rest times"],
+  ["The stop stays locked. Acknowledgement alone cannot restart motion. Authorized rearm and a new request are required.","handoff","Practice operator recovery"]
+ ][active];
+ text("flowOutcome",explanation);
+ $("flowEvidence").href="#"+topic;
+ $("flowEvidence").textContent=link+" →";
+ $("flowEvidence").hidden=topic==="architecture";
  $("pipeline").innerHTML=actions.map((a,i)=>'<li><b>'+["Proposal","Supervisor","Drive interlock","During motion","Feedback"][i]+'</b>'+ (i===gate?result(false,faults[active]):i>gate?(gate===3?"Check every wheel for rest":"No motion requested downstream"):a)+'</li>').join("");
 }
 listen("flow",routeFlow);routeFlow();
@@ -358,6 +369,11 @@ $("timeline").onclick=e=>{if(e.target.dataset.study){$("version").value=e.target
 $("archiveLinks").innerHTML=[8,9,10,12,13,14].map(v=>'<a href="v'+v+'.html">V'+v+'</a>').join("");
 if(repeat.length){
  $("headline").hidden=$("gaps").hidden=false;
+ const example=evidence.probes.reference.find(r=>r.name==="rover_receiver" && r.recovery==="completed");
+ if(example){
+  $("recoveryStudy").hidden=false;
+  $("recoveryLog").href="reports/v15/reference/"+encodeURIComponent(example.file);
+ }
  const groups=evidence.coverage.groups;
  const titles=["Cross-version repeats","Changed setups","Point sensor and CPU tests"];
  const base="reports/v15/";

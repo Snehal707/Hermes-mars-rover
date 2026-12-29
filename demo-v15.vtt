@@ -1,64 +1,64 @@
 WEBVTT
 
-00:00:00.420 --> 00:00:02.840
-Would you let this Mars rover move?
+00:00:00.420 --> 00:00:04.700
+When an AI asks a Mars rover to move, who can say no?
 
-00:00:02.840 --> 00:00:06.200
-Watch its speed as the wheels slow down in Gazebo.
+00:00:04.700 --> 00:00:07.310
+In HERMES, the safety supervisor can.
 
-00:00:08.700 --> 00:00:11.510
-Now put a box seventy-eight centimetres ahead.
-
-00:00:11.510 --> 00:00:14.300
+00:00:09.640 --> 00:00:12.410
 The rover must keep one metre clear.
 
-00:00:14.300 --> 00:00:16.440
-Even a short drive is unsafe.
+00:00:12.410 --> 00:00:15.830
+A box sits just seventy-eight centimetres ahead.
 
-00:00:19.220 --> 00:00:22.790
-We hid the box from the cameras and moved its collision shape.
+00:00:15.830 --> 00:00:18.710
+The drive must refuse before the wheels turn.
 
-00:00:22.790 --> 00:00:25.840
-A separate check still found its simulated body.
+00:00:21.710 --> 00:00:26.130
+We scripted requests in Gazebo for the rover and an indoor vacuum.
 
-00:00:28.700 --> 00:00:31.840
+00:00:26.130 --> 00:00:28.760
+All thirty-four clear drives completed.
+
+00:00:32.210 --> 00:00:35.370
 Then we made the receiver lose nearby objects.
 
-00:00:31.840 --> 00:00:33.620
-Both vehicles moved.
+00:00:35.370 --> 00:00:37.910
+When it also lost a known test signal,
 
-00:00:33.620 --> 00:00:36.000
-Could the receiver spot its own failure?
+00:00:37.910 --> 00:00:40.860
+all six requests were blocked before motion.
 
-00:00:38.740 --> 00:00:42.100
-We added a test signal at seventy-five centimetres.
+00:00:44.210 --> 00:00:49.220
+But remove the object before that signal enters, and the test still passes.
 
-00:00:42.100 --> 00:00:46.580
-When that disappeared too, all six requests stopped before motion.
+00:00:49.220 --> 00:00:51.750
+All six unsafe drives started.
 
-00:00:50.180 --> 00:00:54.870
-But remove the object before that test, and the signal still passes.
+00:00:54.700 --> 00:00:57.390
+What if the monitor crashes during motion?
 
-00:00:54.870 --> 00:00:56.940
-All six drives started.
+00:00:57.390 --> 00:01:01.590
+A separate drive interlock stopped the rover in eighteen trials.
 
-00:00:56.940 --> 00:00:58.850
-That's the remaining blind spot.
+00:01:01.590 --> 00:01:03.800
+We checked the wheels to confirm rest.
 
-00:01:02.170 --> 00:01:06.040
-On clear paths, all thirty-four controls completed.
+00:01:06.680 --> 00:01:08.170
+Who can restart it?
 
-00:01:06.040 --> 00:01:08.120
-In a separate monitor crash study,
+00:01:08.170 --> 00:01:11.220
+Acknowledging a stop leaves the drive locked.
 
-00:01:08.120 --> 00:01:12.740
-the longest observed stop took about four hundred and forty-five milliseconds.
+00:01:11.220 --> 00:01:13.790
+After clearance and authorized rearming,
 
-00:01:16.680 --> 00:01:21.880
-Three studies produced two thousand nine hundred and sixteen verified recordings.
+00:01:13.790 --> 00:01:16.400
+all twenty recovery drives completed.
 
-00:01:21.880 --> 00:01:23.700
-That includes failures.
+00:01:19.710 --> 00:01:21.970
+These are simulation results.
 
-00:01:23.700 --> 00:01:25.410
-Replay the evidence yourself.
+00:01:21.970 --> 00:01:25.610
+Replay the commands, the stops, and the failures yourself.
