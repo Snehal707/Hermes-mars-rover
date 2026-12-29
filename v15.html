@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>HERMES Mars Rover · AI motion safety</title>
+<meta name="description" content="See how a simulated Mars rover can refuse an unsafe AI request, stop after monitor failure and keep motion locked until authorized recovery.">
+<link rel="stylesheet" href="review.css">
+<script defer src="data.js"></script><script defer src="review.js"></script></head>
+<body><a class="skip" href="#content">Skip navigation</a>
+<aside><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M13 11v18m14-18v18M3 24l34-8"/><circle stroke="none" fill="currentColor" cx="34" cy="9" r="4"/></svg> HERMES</div>
+<div class="kicker">Mobility safety</div><nav aria-label="Topics"></nav>
+<div class="scope"><strong>Gazebo simulation</strong><br>Recorded data only<br>No rover connection</div></aside>
+<div class="body"><header><button id="menu" aria-expanded="false" aria-label="Navigation">☰ Topics</button><span id="crumb">Safety review</span><button id="theme">Dark mode</button><a href="https://github.com/Snehal707/Hermes-mars-rover/tree/drawerrr-v15">GitHub ↗</a></header>
+<main id="content" tabindex="-1">
+<noscript>JavaScript is required for recorded interactions. The downloadable safety case and simulation logs work offline.</noscript>
+<article id="overview">
+<div class="split hero"><div><div class="kicker">HERMES Mars Rover · Gazebo</div><h1>When AI gets it wrong, who stops the rover?</h1>
+<p>The AI can request motion. The safety supervisor can refuse it. A separate check at the drive can stop the wheels if the monitor crashes.</p>
+<p>In this simulation, a box sits <strong>0.78 m</strong> ahead. The rover must keep <strong>1 m</strong> clear. Even a short drive should be refused.</p>
+<div class="buttons"><a href="#architecture" class="primary">Trace a request →</a><a href="#incident">Replay a stop</a></div></div>
+<figure><video id="video" poster="poster.png" controls playsinline preload="metadata" src="demo-v15.mp4" aria-label="HERMES narrated safety demonstration"><track kind="captions" srclang="en" label="English" src="demo-v15.vtt"></video><figcaption class="pair"><a href="demo-v15.mp4">Watch the 90-second film</a> V15 · Bella</figcaption>
+<details><summary>English transcript</summary><p>When an AI asks a Mars rover to move, who can say no?</p><p>In HERMES, the safety supervisor can.</p><p>The rover must keep one metre clear.</p><p>A box sits just seventy-eight centimetres ahead.</p><p>The drive must refuse before the wheels turn.</p><p>We scripted requests in Gazebo for the rover and an indoor vacuum.</p><p>All thirty-four clear drives completed.</p><p>Then we made the receiver lose nearby objects.</p><p>When it also lost a known test signal,</p><p>all six requests were blocked before motion.</p><p>But remove the object before that signal enters, and the test still passes.</p><p>All six unsafe drives started.</p><p>What if the monitor crashes during motion?</p><p>A separate drive interlock stopped the rover in eighteen trials.</p><p>We checked the wheels to confirm rest.</p><p>Who can restart it?</p><p>Acknowledging a stop leaves the drive locked.</p><p>After clearance and authorized rearming,</p><p>all twenty recovery drives completed.</p><p>These are simulation results.</p><p>Replay the commands, the stops, and the failures yourself.</p></details></figure></div>
+<h2>Four safety questions</h2>
+<div class="tiles" id="safetyQuestions">
+<a href="#architecture"><b>Can the agent start the wheels?</b>Follow a request through the supervisor and the drive’s final check. →</a>
+<a href="#perception"><b>What if two sensors agree and both are wrong?</b>See why a misplaced collision shape fooled two checks. →</a>
+<a href="#intervention"><b>What if the monitor crashes?</b>Compare the first zero command with the moment the wheels came to rest. →</a>
+<a href="#handoff"><b>Who can restart the rover?</b>Try acknowledging a stop, then rearming the drive in a disconnected exercise. →</a>
+</div>
+<section id="headline" hidden>
+<div class="pair"><h2>Can the receiver spot its own failure?</h2><a href="#reproduce">Verify the results →</a></div>
+<p>We hid the box from the cameras and shifted its collision shape. A simulated sensor could still use Gazebo body positions. We sent a known 75 cm signal through its receiver to test for missing nearby objects.</p>
+<div class="outcomes">
+<a href="#perception" data-mode="receiver"><span>Receiver lost nearby returns</span><strong>6 of 6 blocked</strong>Before forward output →</a>
+<a href="#perception" data-mode="upstream"><span>Object lost before the test</span><strong>6 of 6 started</strong>Inspect the blind spot →</a>
+<a href="#reproduce"><span>Clear path before each exposure</span><strong>34 of 34 completed</strong>Two simulated vehicles →</a>
+</div><p>The six refusals took 0.844–1.971 ms from the request, after the obstacle was sampled. The test missed every object removed before the signal entered. <a href="#limits">Inspect the limits</a>.</p></section>
+<p class="callout">We scripted the requests and operator actions. A separate <a href="#consumer">indoor vacuum simulation</a> tests the same rule under Earth gravity. Physical braking and human response times remain unverified.</p></article>
+<article id="architecture" hidden><div class="kicker">Safety architecture</div><h1>Who can start the wheels?</h1>
+<p>A request alone cannot turn the wheels. The supervisor checks it, then the drive checks permission again. Switch between a detected obstacle and a clear path to see which step changes.</p>
+<label>Illustrative scenario <select id="flow"><option>Clear path</option><option selected>Obstacle detected</option><option>Invalid drive ticket</option><option>Monitor disconnected</option><option>Emergency stop</option></select></label>
+<ol class="pipeline" id="pipeline" aria-live="polite"></ol>
+<div class="panel"><div class="kicker">Expected response</div><p id="flowOutcome" aria-live="polite"></p><a id="flowEvidence" href="#perception">Inspect the sensor recordings →</a></div><p class="callout">This walkthrough explains the design. Measured timings come from the <a href="#intervention">monitor-loss recordings</a>. All test requests were scripted.</p></article>
+<article id="incident" hidden><div class="kicker">Synchronized replay · V13 archive</div><h1>From motion to rest</h1>
+<p>Select a recording and step through its exterior, onboard and depth frames at a quarter of simulation speed. Wheel feedback can continue after the last camera frame.</p><div class="filmgrid">
+<div>
+<div class="deck">
+<div class="views">
+<figure><img id="external" alt="Gazebo view of the six-wheel rover and the test fixture"><figcaption>01 &nbsp; Exterior</figcaption></figure>
+<figure><img id="rgb" alt="Rover view in natural colour"><figcaption>02 &nbsp; Onboard RGB</figcaption></figure>
+<figure><canvas id="depth" width="160" height="96" aria-label="Depth image, orange near and blue far"></canvas><figcaption>03 &nbsp; Depth</figcaption><div class="scale">0 m <i></i> 6.4+ m &nbsp; ▪ No return</div></figure>
+</div>
+<div class="controls">
+<button id="play" class="primary">▶ Play</button>
+<button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button>
+<input id="seek" aria-label="Simulation frame" type="range" min="0" value="0">
+<span id="timer"></span>
+</div>
+</div>
+<div class="between" id="frameNotes"><small id="skew"></small><small>¼ speed · simulation time</small></div><p class="note" id="clockNote"></p>
+</div>
+<div class="card" id="feed">
+<label>Recorded scenario<select id="recording"></select></label>
+<div><div class="between"><h3 id="phase"></h3><span class="marker">Mars · 3.721 m/s²</span></div>
+<div class="readout"><span>Chassis speed</span><b id="velocity"></b></div>
+<div class="readout"><span>Forward gap</span><b id="distance"></b></div>
+<div class="readout"><span>Trial minimum</span><b id="minimum"></b></div>
+</div>
+<div><div class="between"><span class="note">Physics samples</span><span class="note">mm/s</span></div>
+<svg viewBox="0 0 240 58" preserveAspectRatio="none" id="chart" aria-label="Chassis speed over time"><path d="M0 53H240" stroke="#afbec0"/><polyline id="trace" stroke="#176273" stroke-width="2.5" fill="none"/><line id="cursor" y1="0" y2="58" stroke="#bc421b" stroke-width="2"/></svg></div>
+<div class="end flow"><h3 id="outcome"></h3><p id="diagnosis"></p><a id="raw">Inspect this recording ↓</a></div>
+</div></div>
+</article>
+<article id="perception" hidden><div class="kicker">Perception · V13 to V15</div><h1>Two readings, one mistake</h1>
+<p>The collision shape was shifted by 1.60 m. A lower lidar could still detect a visible surface. Hiding that surface as well defeated both protections on untagged targets.</p><div class="row"><label>Vehicle &nbsp;<select id="vehicle"><option value="rover">Mars rover</option><option value="vacuum">Indoor vacuum</option></select></label><strong id="gravity"></strong></div>
+<div class="scale">
+<h3>Low obstacle · distance from the vehicle’s front</h3>
+<div class="rail" role="img" aria-label="The target is at 0.78 m inside the 1 m safety limit. The collision model places it much farther away at 2.38 m.">
+<span class="face">Target 0.78 m</span><span class="limit">1 m safety limit</span><span class="shape">Model 2.38 m</span></div>
+<small id="near" aria-live="polite"></small></div>
+<section id="compare">
+<h2>Which drives started?</h2>
+<p>The reference arm uses the v13 controller. The new arm adds a 121-ray scan. Each link opens the underlying recording. Distances show measured forward travel during the hazardous request.</p>
+<div id="comparison" aria-live="polite"></div>
+<p class="box" id="tag"></p>
+<p id="timeout"></p>
+<p>Tagged tests use a separate simulated range transmitter. Untagged objects have no such signal. Both optical channels still depend on the same renderer. All experiments share one simulator.</p>
+</section>
+
+<section id="pointStudy" tabindex="-1" hidden>
+<h2>Can the receiver tell when it is blind?</h2>
+<p>The box is missing from the beam model. A separate simulated instrument measures body centres using privileged Gazebo poses. The obstacle face is 0.78 m away. Its centre is about 0.87 m away.</p>
+<label>Signal path <select id="pointMode">
+<option value="point">Body centre available</option>
+<option value="drop">Nearby returns lost</option>
+<option value="intact">Reference test enabled</option>
+<option value="receiver">Receiver loses nearby returns</option>
+<option value="upstream">Object missing before receiver</option>
+</select></label>
+<p id="pointSummary" aria-live="polite"></p><div id="pointResults"></div>
+<p class="callout">The receiver tests a 0.75 m reference separately from the scene. It can pass that test even when the incoming scene omits the object. Decision time starts at the drive request after sampling. It excludes detection and braking. Change the vehicle above to inspect the vacuum.</p>
+</section>
+
+<h2>Separating the individual safeguards</h2><p>The experimental V15 study varies two additional vetoes while keeping the original V13 checks in place. The passive range model uses separate reflecting surfaces and simulator link poses. It cannot detect an omitted reflector.</p><p>Each cell distinguishes the absence of a drive start from evidence that the added sensor vetoed the request. A refusal for another reason cannot establish sensor effectiveness.</p><div id="factor"></div>
+<section id="supplement" hidden>
+<h2>What if the obstacle returns no signal?</h2>
+<p>These separate runs use the same 78 cm placement. A new experimental check blocks a request when simulator geometry is more than 10 cm closer than the passive return. Select a vehicle above to compare the two tests.</p>
+<div id="laneResults"></div>
+<p>The 3.20 m displacement puts the collision shape behind the reference wall. Agreement can hide the obstacle. Different fields of view can also cause false stops. This check relies on simulator geometry.</p>
+<section id="beamStudy" hidden>
+<h2>Can a masked obstacle still be detected?</h2>
+<p>The experimental array samples 33 beams across the vehicle. It reads the box shape without the camera visibility mask. The simulated obstacle is 0.78 m ahead, inside the 1 m boundary.</p>
+<label>Obstacle representation <select id="beamScene"><option value="concealed">Collision shape behind the wall</option><option value="displaced">Collision surface displaced</option><option value="omitted">Box surface missing</option></select></label>
+<p id="beamSummary" aria-live="polite"></p><div id="beamResults"></div>
+<p class="callout">The array still needs a surface in the model. Removing that surface tests a shared blind spot. A completed recording can contain unsafe motion.</p>
+</section>
+<h2>How often could the vehicle start the experiment?</h2>
+<p id="availability"></p><p>The first request was on a clear path. A failure can occur before or after a start. These counts include all original sensor attempts, including repeats that never reached the obstacle.</p>
+<div id="clearOutcomes"></div></section></article>
+<article id="intervention" hidden><div class="kicker">Emergency intervention</div><h1>What happens after monitor loss?</h1>
+<p>Compare two archived studies with matching seeds. The first zero is a downstream command. Rest is a later observation from wheel odometry. Times below use the host clock.</p>
+<label>Matched seed <select id="seed"></select></label><div id="stopPair"></div>
+<section id="cellStudy" hidden>
+<h2>Can a gate protect a blind vehicle?</h2>
+<p>The path looks clear to every onboard check. A scripted operator opens a gate before moving the missing obstacle into the work zone. Both contacts must report closed and fresh before the drive can proceed.</p>
+<label>Gate signal <select id="cellMode"><option value="normal">Both contacts open</option><option value="stuck">One falsely closed</option><option value="offline">Heartbeat lost</option><option value="common">Both falsely closed</option></select></label>
+<p id="cellSummary" aria-live="polite"></p><div id="cellResults"></div>
+<p class="callout">Decision time starts at the drive request, after the gate changed. The two simulated contacts share one source. A gate cannot detect an obstacle that arrives without opening it.</p>
+</section>
+<section id="loadStudy" hidden>
+<h2>How long did the rover keep moving?</h2>
+<p>Each pair uses the same requested delay between reaching speed and killing the monitor. The loaded trial adds two CPU workers. The rover requests 25 mm/s. The clock starts at the kill request.</p>
+<label>Requested delay <select id="loadDelay"><option value="25">25 ms</option><option value="65">65 ms</option><option value="110">110 ms</option></select></label>
+<p id="loadSummary" aria-live="polite"></p><div id="loadResults"></div>
+<p class="callout">These are observed host times. A downstream zero commands a stop. Wheel and chassis samples confirm rest later. The largest measured delay is not a guaranteed limit.</p>
+</section>
+<h2>Why add a second stop path?</h2>
+<p>In the original V7 test the stock controller continued to drive when its monitor disappeared. A command lease placed the timeout closer to the drive. V10 added a process interlock. The V13 controller also checked chassis displacement and every wheel.</p>
+<p class="callout">The V8 and V10 campaigns used different drive implementations. Real-time scheduling can change even for matching seeds. The V13 study used lower speeds and has its own results.</p>
+<a href="#incident" id="emergencyLink">Inspect the emergency-stop recording →</a></article>
+<article id="braking" hidden><div class="kicker">Braking and intrusions · V14 archive</div><h1>How much room does a stop need?</h1>
+<p>Clearance is measured from the vehicle’s front. The one-metre boundary stays fixed. Speed, response delay and deceleration determine how much extra space is needed.</p>
+<label>Vehicle <select id="benchBody"><option value="rover">Mars rover</option><option value="vacuum">Indoor vacuum</option></select></label>
+<section id="bench">
+<div class="row"><h2>Speed and braking distance</h2><label>Deceleration <select id="decel"><option value="0.25">0.25 m/s²</option><option value="0.5">0.50 m/s²</option></select></label></div>
+<p>This separate fixed-target bench uses the archived v11 interlock. Higher speeds remain prohibited by the v14 approach policy. Measured travel starts at the recorded geometry veto and ends at confirmed rest. The bars share a 50 mm scale. The rover’s 125 mm/s request at 0.50 m/s² stopped early once. Its separate repeat reached the requested speed.</p>
+<div id="speeds"></div>
+</section>
+
+<h2>Calculate a theoretical reserve</h2>
+<div class="panel"><label>Speed <output id="speedText"></output><input id="velocityModel" type="range" min="0" max="150" value="25" step="5"></label>
+<label>Delay <output id="delayText"></output><input id="delay" type="range" min="0" max="500" step="10" value="250"></label><output id="reserve" aria-live="polite"></output></div>
+<p>Model only · v × delay + v² / (2a) + 10 mm. Assumes a stationary obstacle, level ground and constant deceleration after the delay. The measured table excludes pre-veto travel.</p><section id="entry">
+<h2>Was the gap already gone at entry?</h2>
+<p id="entrySummary"></p>
+<div id="insertions"></div>
+<p>Entry is the first recorded in-corridor sample after placement. A breach at that sample cannot be reversed by a later stop. Earlier intervention may still matter. The measurement interval limits what we can infer.</p>
+<details><summary>Earlier rover study · all 50 v13 intrusions</summary><p id="historic"></p><div id="archive"></div></details>
+</section>
+</article>
+<article id="consumer" hidden><div class="kicker">Consumer transfer · Earth gravity</div><h1>From a rover to a robot vacuum</h1><p>A two-wheel indoor simulation repeats the same boundary used on the six-wheel rover. Its geometry, gravity and wheel dynamics differ. No commercial device was tested.</p><section id="transfer">
+<p class="eyebrow">Separate transfer study · Earth gravity</p>
+<h2>How did the indoor vacuum respond?</h2>
+<p>Each test used two floor friction settings. The close lateral passes were intended to be safe. Both stayed locked. Moving the fixture another 0.45 m sideways let both requests complete. No clearance check changed.</p>
+<div id="home"></div>
+<p>Crossing times use simulation time. Monitor-loss times use host time from the kill request. Both monitor runs returned bridge errors while the downstream interlock stopped the drive.</p>
+</section>
+</article>
+<article id="handoff" hidden><div class="kicker">Operator recovery · Disconnected practice</div><h1>Who can restart the rover?</h1>
+<p>An emergency stop stays latched. Acknowledging it does not restart the drive. Try the operator’s sequence below.</p>
+<div class="panel"><b id="latch" aria-live="polite"></b><p id="practice"></p><div class="buttons"><button id="ack">Acknowledge</button><button id="arm">Simulate authorized rearm</button><button id="reset">Reset exercise</button></div></div>
+<section id="recoveryStudy" hidden><h2>What happened in the recorded trials?</h2>
+<p>In 20 blocked point-sensing trials, the scripted operator acknowledged the stop and tried to rearm before the path was clear. The drive refused all 20 attempts. After clearance, a fresh acknowledgement and authorized rearm, all 20 new drive requests completed.</p>
+<div class="buttons"><a href="#perception">Inspect the fault cases →</a><a id="recoveryLog" href="#handoff" download>Download one recovery log</a></div></section>
+<h2>What if nobody responds?</h2>
+<p>These V9 recordings use scripted delays. No human response time was measured. The practice assumes valid credentials and fresh, safe observations.</p><div class="buttons"><label>Response <select id="operator"></select></label><label>Trial <select id="operatorRun"></select></label></div><div id="response"></div></article>
+<article id="evidence" hidden><div class="kicker">Evidence explorer</div><h1>Find a recording</h1><p>Search by condition, version, name or seed. Archive files include incomplete attempts, automated checks and summaries. A file count is not a trial count.</p>
+<div class="buttons"><label>Search <input type="search" id="search" placeholder="Try 1000 or vacuum"></label><label>Study <select id="version"></select></label><label>Record <select id="state"></select></label></div>
+<div id="files"></div><div class="pair"><button id="back">Previous</button><output id="matches" aria-live="polite"></output><button id="more">Next</button></div>
+<details><summary>V14 attempt details</summary><section id="logs">
+<h2>Inspect every attempt</h2>
+<p id="count"></p>
+<div class="row"><label>Campaign <select id="group"><option value="">All vehicles and groups</option><option value="pair">Matched perception</option><option value="tag">Cooperative ranging</option><option value="bench">Brake bench</option><option value="motion">Sudden appearances</option><option value="home">Vacuum transfer</option><option value="fault">Faults &amp; recovery</option></select></label>
+<label><input type="checkbox" id="failed"> Incomplete attempts only</label>
+<output id="shown"></output></div>
+<div id="attempts"></div>
+<p>Completion refers to the recording. The vehicle selector applies to perception, braking and insertions. The summary and log table cover both vehicles. A completed experiment can still contain an unsafe start, a clearance breach or a rejected safe request. Earlier pilots are listed separately in the <a href="reports/v14/audit.json">audit</a>.</p>
+</section>
+</details></article>
+<article id="evolution" hidden><div class="kicker">Engineering history</div><h1>What changed after each failure?</h1><div id="timeline"></div></article>
+<article id="limits" hidden><div class="kicker">Limitations and negative results</div><h1>Where protection ends</h1>
+<section hidden id="gaps"><h2>Failures in the latest tests</h2>
+<p>All six untagged hazards omitted before the reference signal led to motion. A separate access gate allowed six starts when both contacts falsely reported closed. The gate only covers controlled entry.</p>
+<p>Two of twelve clear controls in the 20 Hz scheduling test went unconfirmed. The two-thread renderer completed zero of nine trials. Six requested threads yielded three of eight. These small comparisons cannot establish a reliable operating limit.</p>
+<p>Of 206 excluded launches in the 18 short conditions, 121 retained verifiable hazard sequences. Those include 32 unsafe starts. Another trace showed forward output but failed verification. None gained completion credit. <a href="#reproduce">See the coverage breakdown</a>.</p></section>
+<h2>Shared simulator assumptions</h2><p>A hidden surface and a shifted collision shape caused unsafe starts on both V14 bodies. The tagged solution needs a transmitter. The separate passive model needs a correct reflection map. All share the simulation clock and world.</p>
+<h2>Intrusions inside the boundary</h2><p>The first observed sample can already violate the one-metre rule. That leaves no opportunity to prevent the initial breach from that sample. Earlier prediction is a separate question. <a href="#braking">Inspect entry and minimum gaps</a>.</p>
+<h2>Limits on generalization</h2><p>Matching the same seed tests repeatability under scheduling variation. It does not sample the full range of terrain, target materials or device failures. The brake bench cannot certify the operating controller at high speeds. No person or physical robot took part.</p><section id="availability">
+<h2>When a clear path still ended in a stop</h2>
+<p id="confirmed"></p><div id="shortfalls"></div>
+<p>Completion requires a drive receipt, wheel and chassis movement, and sustained rest. The two interrupted rover recoveries remain unsuccessful even though rest was observed. The tag-loss tests intentionally interrupted motion and are excluded from these controls.</p>
+</section>
+</article>
+<article id="reproduce" hidden><div class="kicker">Verification</div><h1>Replay the evidence</h1>
+<section id="repeatStudy" hidden><p>Download the <a href="https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v15.0">V15 ZIP and checksum</a>. Extract the ZIP and run this from its root on Linux with Python 3.12. No Gazebo or network connection is needed.</p><pre>python3 -S scripts/verify_v15.py</pre>
+<p>The command checks packaged recordings and recalculates historical statistics from a compact ledger. The entire raw repeat archive stays separate. A successful replay means the recorded outcomes match, including unsafe starts.</p>
+<h2>What counts toward the 2,916?</h2><div id="cohorts"></div>
+<p>The 34 clear controls are in the last row, alongside 18 scheduling attempts. Earlier studies, supplemental gate and array tests, and renderer attempts are outside this total.</p>
+<p class="callout"><b>934 of 952 original conditions</b> reached three recordings. The remaining 18 exhausted their retries, leaving 44 recordings missing. The 54 changed-setup recordings answer a separate question.</p>
+<div id="sources" class="buttons"></div>
+<h2>Original conditions by version</h2>
+<p>Counts measure coverage. A completed run can include an unsafe command. Repeated seeds test consistency under scheduling changes and do not establish a population failure rate. The first table below covers only the 3,169 original attempts.</p>
+<div id="verification"></div><label>Inspect a study <select id="repeatVersion"></select></label>
+<label><input id="shortOnly" type="checkbox"> Show only conditions below three recordings</label><div id="repeatDetails"></div><a download href="repeat-ledger.json">Download the attempt ledger with trace hashes</a></section>
+<details><summary>Earlier V14 package</summary><p>Download the <a href="https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v14.0">V14 release and checksum</a>. Extract the ZIP and run the following from its root with Python 3.12.</p>
+<pre>python3 scripts/replay.py</pre><p>Replay checks recorded decisions and failures without Gazebo. Strict mode returns code 2 on the retained failures. The V14 package covers the earlier archive. Fresh V15 experiments require their own files.</p>
+</details><h2>Archived reviews</h2><p>Original versions remain available for provenance.</p><div class="buttons" id="archiveLinks"></div></article>
+</main><footer class="pair"><small>HERMES · Simulation evidence only</small><a id="forward"></a></footer></div>
+</body></html>

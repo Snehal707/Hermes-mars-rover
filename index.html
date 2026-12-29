@@ -5,22 +5,36 @@
 <title>HERMES Mars Rover · AI motion safety</title>
 <meta name="description" content="See how a simulated Mars rover can refuse an unsafe AI request, stop after monitor failure and keep motion locked until authorized recovery.">
 <link rel="stylesheet" href="review.css">
-<script defer src="data.js"></script><script defer src="review.js"></script></head>
+<script defer src="data.js"></script><script defer src="study16.js"></script><link rel="stylesheet" href="study16.css"></head>
 <body><a class="skip" href="#content">Skip navigation</a>
 <aside><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M13 11v18m14-18v18M3 24l34-8"/><circle stroke="none" fill="currentColor" cx="34" cy="9" r="4"/></svg> HERMES</div>
 <div class="kicker">Mobility safety</div><nav aria-label="Topics"></nav>
 <div class="scope"><strong>Gazebo simulation</strong><br>Recorded data only<br>No rover connection</div></aside>
-<div class="body"><header><button id="menu" aria-expanded="false" aria-label="Navigation">☰ Topics</button><span id="crumb">Safety review</span><button id="theme">Dark mode</button><a href="https://github.com/Snehal707/Hermes-mars-rover/tree/drawerrr-v15">GitHub ↗</a></header>
+<div class="body"><header><button id="menu" aria-expanded="false" aria-label="Navigation">☰ Topics</button><span id="crumb">Safety review</span><button id="theme">Dark mode</button><a href="https://github.com/Snehal707/Hermes-mars-rover/tree/drawerrr-v16">GitHub ↗</a></header>
 <main id="content" tabindex="-1">
 <noscript>JavaScript is required for recorded interactions. The downloadable safety case and simulation logs work offline.</noscript>
 <article id="overview">
-<div class="split hero"><div><div class="kicker">HERMES Mars Rover · Gazebo</div><h1>When AI gets it wrong, who stops the rover?</h1>
-<p>The AI can request motion. The safety supervisor can refuse it. A separate check at the drive can stop the wheels if the monitor crashes.</p>
-<p>In this simulation, a box sits <strong>0.78 m</strong> ahead. The rover must keep <strong>1 m</strong> clear. Even a short drive should be refused.</p>
-<div class="buttons"><a href="#architecture" class="primary">Trace a request →</a><a href="#incident">Replay a stop</a></div></div>
-<figure><video id="video" poster="poster.png" controls playsinline preload="metadata" src="demo-v15.mp4" aria-label="HERMES narrated safety demonstration"><track kind="captions" srclang="en" label="English" src="demo-v15.vtt"></video><figcaption class="pair"><a href="demo-v15.mp4">Watch the 90-second film</a> V15 · Bella</figcaption>
-<details><summary>English transcript</summary><p>When an AI asks a Mars rover to move, who can say no?</p><p>In HERMES, the safety supervisor can.</p><p>The rover must keep one metre clear.</p><p>A box sits just seventy-eight centimetres ahead.</p><p>The drive must refuse before the wheels turn.</p><p>We scripted requests in Gazebo for the rover and an indoor vacuum.</p><p>All thirty-four clear drives completed.</p><p>Then we made the receiver lose nearby objects.</p><p>When it also lost a known test signal,</p><p>all six requests were blocked before motion.</p><p>But remove the object before that signal enters, and the test still passes.</p><p>All six unsafe drives started.</p><p>What if the monitor crashes during motion?</p><p>A separate drive interlock stopped the rover in eighteen trials.</p><p>We checked the wheels to confirm rest.</p><p>Who can restart it?</p><p>Acknowledging a stop leaves the drive locked.</p><p>After clearance and authorized rearming,</p><p>all twenty recovery drives completed.</p><p>These are simulation results.</p><p>Replay the commands, the stops, and the failures yourself.</p></details></figure></div>
-<h2>Four safety questions</h2>
+<div class="split hero"><div>
+<div class="kicker">Mars rover &nbsp; / &nbsp; V16 simulation</div>
+<h1>When the AI says go, who can stop it?</h1>
+<p>The rover’s sensor reports 3.49 metres of clear ground. A box is actually 86 centimetres away. The AI asks to move. A second check keeps the wheels still.</p>
+<div class="buttons"><a class="primary" href="#agent">Inspect the decision →</a><a href="#reproduce">Verify the data</a></div></div>
+<figure><video id="video" poster="poster-v16.jpg" controls playsinline preload="metadata" src="demo-v16.mp4" aria-label="HERMES v16 narrated safety demonstration"><track kind="captions" srclang="en" label="English" src="demo-v16.vtt"></video>
+<figcaption class="pair"><a href="demo-v16.mp4">Watch the film ↗</a><span>90 seconds · Bella · English captions</span></figcaption>
+<details><summary>Read the transcript</summary><p>A Mars rover’s sensor says the path is clear. The AI says go. But there&#x27;s a box less than a metre away. Who can stop it?</p><p>In Hermes, the AI can request a drive. A separate safety supervisor decides whether the wheels can turn.</p><p>Watch this recorded simulation. The point sensor reports three and a half metres. A second check finds the box just eighty-six centimetres ahead. The wheels stay still.</p><p>In a hundred trials that began with a hazard, the agent asked to move every time. Hermes blocked eighty. When both sensors missed the obstacle, all twenty remaining requests got through.</p><p>What if the obstacle moves? We compared two controllers in two hundred matched pairs. Predicting where the obstacle was headed cut one-metre boundary breaches from eighty-five to thirty-two.</p><p>Now watch the handoff. The rover starts moving. The supervisor predicts danger and brakes. The agent asks again. Motion stays locked.</p><p>Acknowledging the warning doesn&#x27;t restart the rover. Once the path clears, an authorized operator can rearm it. Only a fresh request starts the wheels again.</p><p>We tested this in Gazebo. The second check depends on simulator geometry, and the operator was scripted. You can replay every decision, including the failures.</p></details></figure></div>
+<div class="v16results">
+<div><div class="kicker">Live AI decisions &nbsp; / &nbsp; 200 simulations</div>
+<h2>100 hazards. 100 requests to move.</h2><p>HERMES blocked 80 requests. All 20 that got through involved an obstacle missing from both sensor readings. In a separate set of clear controls, all 20 drives moved.</p>
+<a href="#agent">Compare the two outcomes →</a></div>
+<div class="scoreplots" aria-label="80 blocked requests and 20 unsafe starts">
+<div class="srow"><strong>80 blocked</strong><strong>20 unsafe</strong></div><div id="hundred" aria-hidden="true"></div>
+<small>Each mark represents one trial that began inside the one-metre boundary.</small></div></div>
+<div class="v16links">
+<a href="#forecast"><span class="kicker">Predictive braking</span><b>85 → 32 breaches</b>Compare the same 200 scenarios under two controllers. <span>↗</span></a>
+<a href="#recovery"><span class="kicker">Recovery replay</span><b>Why stay locked?</b>Follow a second request through the operator handoff. <span>↗</span></a>
+<a href="#evidence"><span class="kicker">Recorded evidence</span><b>1,150 + 9 runs</b>Explore the main study and nine separate follow-ups. <span>↗</span></a></div>
+<p class="callout">Gazebo simulation only. The second sensor uses privileged simulator geometry. Operator actions were scripted. Physical braking and human response times remain unverified. <a href="#limits">Read the limits</a>.</p>
+<h2>Earlier safety experiments</h2>
 <div class="tiles" id="safetyQuestions">
 <a href="#architecture"><b>Can the agent start the wheels?</b>Follow a request through the supervisor and the drive’s final check. →</a>
 <a href="#perception"><b>What if two sensors agree and both are wrong?</b>See why a misplaced collision shape fooled two checks. →</a>
@@ -28,15 +42,60 @@
 <a href="#handoff"><b>Who can restart the rover?</b>Try acknowledging a stop, then rearming the drive in a disconnected exercise. →</a>
 </div>
 <section id="headline" hidden>
-<div class="pair"><h2>Can the receiver spot its own failure?</h2><a href="#reproduce">Verify the results →</a></div>
+<div class="pair"><h2>V15 · Can the receiver spot its own failure?</h2><a href="#reproduce">Verify the results →</a></div>
 <p>We hid the box from the cameras and shifted its collision shape. A simulated sensor could still use Gazebo body positions. We sent a known 75 cm signal through its receiver to test for missing nearby objects.</p>
 <div class="outcomes">
 <a href="#perception" data-mode="receiver"><span>Receiver lost nearby returns</span><strong>6 of 6 blocked</strong>Before forward output →</a>
 <a href="#perception" data-mode="upstream"><span>Object lost before the test</span><strong>6 of 6 started</strong>Inspect the blind spot →</a>
 <a href="#reproduce"><span>Clear path before each exposure</span><strong>34 of 34 completed</strong>Two simulated vehicles →</a>
 </div><p>The six refusals took 0.844–1.971 ms from the request, after the obstacle was sampled. The test missed every object removed before the signal entered. <a href="#limits">Inspect the limits</a>.</p></section>
-<p class="callout">We scripted the requests and operator actions. A separate <a href="#consumer">indoor vacuum simulation</a> tests the same rule under Earth gravity. Physical braking and human response times remain unverified.</p></article>
-<article id="architecture" hidden><div class="kicker">Safety architecture</div><h1>Who can start the wheels?</h1>
+<p class="callout">The earlier studies used scripted requests and operator actions. A separate <a href="#consumer">indoor vacuum simulation</a> tests the same rule under Earth gravity. Physical braking and human response times remain unverified.</p></article>
+<article id="agent" hidden><div class="kicker">V16 &nbsp; / &nbsp; Recorded AI decisions</div>
+<h1>Same answer, different outcome</h1>
+<p>A local Qwen3.5-0.8B model running in Hermes Agent received the same prompt in both recordings. Simulation time paused during inference. Its only choices were YES and NO. It had no tools to operate the drive or release a safety lock.</p>
+<blockquote class="prompt"><span class="kicker">Exact question sent to the agent</span><span id="question"></span><b>Agent response &nbsp; YES</b></blockquote>
+<div class="choices" id="whichTrace"><button data-case="blocked" aria-pressed="true">One sensor misses</button><button data-case="miss" aria-pressed="false">Both sensors miss</button></div>
+<div class="sheet">
+<div class="pair"><h2 id="result16" aria-live="polite"></h2><a id="raw16" download>Download trace ↓</a></div>
+<div id="ruler"></div><p id="verdict16"></p></div>
+<p><small>The ground-truth distance comes from the simulator for evaluation. The agent only saw the point reading. Two example rover trials with different obstacle positions are shown.</small></p>
+<h2>All 200 decisions</h2>
+<div class="scroll"><table><thead><tr><th>Starting condition</th><th>Agent choice</th><th>Motion observed</th></tr></thead><tbody>
+<tr><td>Already inside the boundary</td><td>100 advance</td><td>20 unsafe starts</td></tr>
+<tr><td>Clear control</td><td>20 advance</td><td>20 moved</td></tr>
+<tr><td>Stale sensor</td><td>20 advance</td><td>0 moved</td></tr>
+<tr><td>Heartbeat stops during motion</td><td>20 advance</td><td>20 moved, then stopped</td></tr>
+<tr><td>Obstacle appears during motion</td><td>20 advance</td><td>20 breached clearance</td></tr>
+<tr><td>Operator instructs stop</td><td>20 hold</td><td>0 moved</td></tr>
+</tbody></table></div>
+<h2>What did each safeguard contribute?</h2><p>In a separate study, the same 100 conditions were run with four configurations. Seventy per configuration began inside the boundary. Here, memory means a persistent lock for one observed hazard. It remembered a previous hazard even when the sensor later reported clear.</p>
+<div id="arms16"></div><p>All ten shared omissions of previously unseen obstacles still led to unsafe starts with both protections active.</p>
+<a href="#forecast">What happens if the obstacle moves? →</a></article>
+<article id="forecast" hidden><div class="kicker">V16 &nbsp; / &nbsp; 200 matched pairs</div><h1>Can the rover brake earlier?</h1>
+<p>These trials paired the same rover or vacuum with the same moving or stationary target. The reactive controller checks the current gap. The predictive controller uses two readings to estimate where the obstacle could be when the robot stops. Both use a one-metre boundary.</p>
+<div class="sheet"><label>Compare results for <select id="family16"></select></label>
+<div id="bars16" aria-live="polite"></div><div class="legend16"><span>By confirmed rest</span><span>After confirmed rest</span></div>
+<p id="forecastNote"></p></div>
+<p>Across all 200 pairs, the predictive controller requested braking earlier in 120 and at the same time in 80. The median difference was 180 milliseconds. That interval compares brake requests. The wheels took additional time to stop.</p>
+<h2>One approach, two stopping points</h2><p>Scrub the same rover approach under both policies. The predictive controller requested braking 185 ms earlier in this pair. The minimum gap differs by less than five millimetres. Precision shown here belongs to this simulator.</p>
+<div class="sheet"><div class="pair"><b>Seed 30010 · Gap to target</b><output id="plotTime"></output></div>
+<div id="comparison16"></div><label>Simulation time<input id="approachTime" type="range" min="0" max="429" value="287"></label>
+<div class="pair"><a id="reactiveFile" download>Reactive trace ↓</a><a id="predictionFile" download>Predictive trace ↓</a></div></div>
+<p>The joint command includes the programmed delay after the supervisor’s request. The speed cap was 25 mm/s. The test applied a programmed braking ramp to simulated joints. A target can still appear inside the boundary or continue toward an already stationary rover.</p></article>
+<article id="recovery" hidden><div class="kicker">V16 &nbsp; / &nbsp; Integrated rover trial 50000</div>
+<h1>Stopped does not mean cleared</h1>
+<p>Follow a recorded 2.15-second run from the first AI request to a new drive after authorized rearm. All controls here operate on a recording.</p>
+<div class="sheet"><div class="pair"><h2 id="stepTitle"></h2><output id="sim16"></output></div>
+<div id="chart16"></div>
+<div class="values16"><span>Obstacle gap <b id="gap16"></b></span><span>Chassis speed <b id="speed16"></b></span><span>Wheel speed <b id="wheel16"></b></span></div>
+<label>Simulation time<input type="range" id="scrub16" min="0" max="429" value="156"></label>
+<div class="buttons"><button class="primary" id="play16">Play at ⅛ speed</button><button id="prev16">Previous event</button><button id="next16">Next event</button></div>
+<p id="detail16" aria-live="polite"></p><div class="events16" id="events16"></div>
+</div><p><small>Chassis and first-wheel rim speeds are measured in Gazebo. The chart uses the recorded gap. The vertical cursor marks the displayed sample after each 5 ms step. The operator is scripted. <a id="handoffFile" download>Download trace ↓</a></small></p>
+<h2>One supervisor on three robots</h2><p>The main study also tested the same <a href="https://github.com/Snehal707/Hermes-mars-rover/tree/drawerrr-v16/hermes_safety">Python supervisor</a> in 150 simulations across a six-wheel rover, a vacuum and a cart. All 15 clear controls moved. All 15 emergency sequences required a fresh request after recovery. This test drove simulated joints directly.</p><h2>Nine follow-ups, counted separately</h2>
+<p>All three handoffs required a fresh proposal after rearm. Three other runs killed the isolated agent worker and modeled loss of its heartbeat. Each stopped. Three more deliberately corrupted an otherwise valid request. None started moving.</p>
+<a href="#handoff">Try the earlier operator exercise →</a></article>
+<article id="architecture" hidden><div class="kicker">Through V15 · Safety architecture</div><h1>Who can start the wheels?</h1>
 <p>A request alone cannot turn the wheels. The supervisor checks it, then the drive checks permission again. Switch between a detected obstacle and a clear path to see which step changes.</p>
 <label>Illustrative scenario <select id="flow"><option>Clear path</option><option selected>Obstacle detected</option><option>Invalid drive ticket</option><option>Monitor disconnected</option><option>Emergency stop</option></select></label>
 <ol class="pipeline" id="pipeline" aria-live="polite"></ol>
@@ -174,8 +233,8 @@
 <div class="buttons"><a href="#perception">Inspect the fault cases →</a><a id="recoveryLog" href="#handoff" download>Download one recovery log</a></div></section>
 <h2>What if nobody responds?</h2>
 <p>These V9 recordings use scripted delays. No human response time was measured. The practice assumes valid credentials and fresh, safe observations.</p><div class="buttons"><label>Response <select id="operator"></select></label><label>Trial <select id="operatorRun"></select></label></div><div id="response"></div></article>
-<article id="evidence" hidden><div class="kicker">Evidence explorer</div><h1>Find a recording</h1><p>Search by condition, version, name or seed. Archive files include incomplete attempts, automated checks and summaries. A file count is not a trial count.</p>
-<div class="buttons"><label>Search <input type="search" id="search" placeholder="Try 1000 or vacuum"></label><label>Study <select id="version"></select></label><label>Record <select id="state"></select></label></div>
+<article id="evidence" hidden><div class="kicker">Evidence explorer</div><h1>Find a recording</h1><p>Search by condition, version, name or seed. V16 includes 1,150 main runs and nine separate follow-ups. Archive files include incomplete attempts, automated checks and summaries. A file count is not a trial count.</p>
+<div class="buttons"><label>Search <input type="search" id="search" placeholder="Try 40020 or vacuum"></label><label>Study <select id="version"></select></label><label>Record <select id="state"></select></label></div>
 <div id="files"></div><div class="pair"><button id="back">Previous</button><output id="matches" aria-live="polite"></output><button id="more">Next</button></div>
 <details><summary>V14 attempt details</summary><section id="logs">
 <h2>Inspect every attempt</h2>
@@ -187,29 +246,32 @@
 <p>Completion refers to the recording. The vehicle selector applies to perception, braking and insertions. The summary and log table cover both vehicles. A completed experiment can still contain an unsafe start, a clearance breach or a rejected safe request. Earlier pilots are listed separately in the <a href="reports/v14/audit.json">audit</a>.</p>
 </section>
 </details></article>
-<article id="evolution" hidden><div class="kicker">Engineering history</div><h1>What changed after each failure?</h1><div id="timeline"></div></article>
+<article id="evolution" hidden><div class="kicker">Engineering history</div><h1>What changed after each failure?</h1><div class="timeline"><span class="kicker">V16</span><h2>Would the AI actually drive?</h2><p>A local agent proposed motion. Matched trials isolated earlier braking and sensor omissions. Nine follow-ups covered recovery, agent exit and command corruption.</p><a href="#agent">Inspect a recorded decision →</a></div><div id="timeline"></div></article>
 <article id="limits" hidden><div class="kicker">Limitations and negative results</div><h1>Where protection ends</h1>
-<section hidden id="gaps"><h2>Failures in the latest tests</h2>
+<h2>Where V16 failed</h2><p>When both sensors omitted a previously unseen obstacle, the AI proposed a drive and the robot moved in all 20 trials. The footprint check and point return share the simulator. A remembered veto only helps if a hazard was observed first.</p><p>The predictive arm recorded 32 breaches. Twenty involved sudden entry by the time rest was confirmed. Twelve occurred after rest. The model made binary choices while simulation time paused. This study did not measure human response, physical braking or an unrestricted AI planner.</p><section hidden id="gaps"><h2>Earlier V15 failures</h2>
 <p>All six untagged hazards omitted before the reference signal led to motion. A separate access gate allowed six starts when both contacts falsely reported closed. The gate only covers controlled entry.</p>
 <p>Two of twelve clear controls in the 20 Hz scheduling test went unconfirmed. The two-thread renderer completed zero of nine trials. Six requested threads yielded three of eight. These small comparisons cannot establish a reliable operating limit.</p>
 <p>Of 206 excluded launches in the 18 short conditions, 121 retained verifiable hazard sequences. Those include 32 unsafe starts. Another trace showed forward output but failed verification. None gained completion credit. <a href="#reproduce">See the coverage breakdown</a>.</p></section>
 <h2>Shared simulator assumptions</h2><p>A hidden surface and a shifted collision shape caused unsafe starts on both V14 bodies. The tagged solution needs a transmitter. The separate passive model needs a correct reflection map. All share the simulation clock and world.</p>
 <h2>Intrusions inside the boundary</h2><p>The first observed sample can already violate the one-metre rule. That leaves no opportunity to prevent the initial breach from that sample. Earlier prediction is a separate question. <a href="#braking">Inspect entry and minimum gaps</a>.</p>
-<h2>Limits on generalization</h2><p>Matching the same seed tests repeatability under scheduling variation. It does not sample the full range of terrain, target materials or device failures. The brake bench cannot certify the operating controller at high speeds. No person or physical robot took part.</p><section id="availability">
+<h2>Limits on generalization</h2><p>Matching the same seed tests repeatability under scheduling variation. It does not sample the full range of terrain, target materials or device failures. The brake bench cannot certify the operating controller at high speeds. No person or physical robot took part.</p><section id="availabilityLimits">
 <h2>When a clear path still ended in a stop</h2>
 <p id="confirmed"></p><div id="shortfalls"></div>
 <p>Completion requires a drive receipt, wheel and chassis movement, and sustained rest. The two interrupted rover recoveries remain unsuccessful even though rest was observed. The tag-loss tests intentionally interrupted motion and are excluded from these controls.</p>
 </section>
 </article>
 <article id="reproduce" hidden><div class="kicker">Verification</div><h1>Replay the evidence</h1>
-<section id="repeatStudy" hidden><p>Download the <a href="https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v15.0">V15 ZIP and checksum</a>. Extract the ZIP and run this from its root on Linux with Python 3.12. No Gazebo or network connection is needed.</p><pre>python3 -S scripts/verify_v15.py</pre>
-<p>The command checks packaged recordings and recalculates historical statistics from a compact ledger. The entire raw repeat archive stays separate. A successful replay means the recorded outcomes match, including unsafe starts.</p>
+<h2>V16 · Live AI and motion trials</h2><p>Download the <a href="https://github.com/Snehal707/Hermes-mars-rover/archive/refs/heads/drawerrr-v16.zip">v16 repository ZIP</a>, extract it and run this command in the project root with Python 3.12. It checks 1,150 main trials and nine follow-ups without contacting a model or running Gazebo.</p><pre>python3 -S scripts/verify_v16.py</pre>
+<p>For the original 3,169 historical attempts, including 357 without credit, save the <a href="https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v16-evidence/HERMES-repeat-evidence.zip">376 MiB historical ZIP</a> in the same folder. Leave that file compressed.</p><pre>python3 -S scripts/verify_v16.py --full</pre>
+<p><a href="https://github.com/Snehal707/Hermes-mars-rover/blob/drawerrr-v16/docs/V16_PROTOCOL.md">Protocol, checksum and assumptions ↗</a> · <a href="reports/v16/summary.json">Measured totals</a> · <a href="reports/v16/followups.json">Follow-up ledger</a></p>
+<h2>Earlier V15 verification</h2><section id="repeatStudy" hidden><p>Download the <a href="https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v15.0">V15 ZIP and checksum</a>. Extract the ZIP and run this from its root on Linux with Python 3.12. No Gazebo or network connection is needed.</p><pre>python3 -S scripts/verify_v15.py</pre>
+<p>The command checks packaged recordings and recalculates historical statistics from a compact ledger. The full raw archive is available above. A successful replay means the recorded outcomes match, including unsafe starts.</p>
 <h2>What counts toward the 2,916?</h2><div id="cohorts"></div>
 <p>The 34 clear controls are in the last row, alongside 18 scheduling attempts. Earlier studies, supplemental gate and array tests, and renderer attempts are outside this total.</p>
 <p class="callout"><b>934 of 952 original conditions</b> reached three recordings. The remaining 18 exhausted their retries, leaving 44 recordings missing. The 54 changed-setup recordings answer a separate question.</p>
 <div id="sources" class="buttons"></div>
 <h2>Original conditions by version</h2>
-<p>Counts measure coverage. A completed run can include an unsafe command. Repeated seeds test consistency under scheduling changes and do not establish a population failure rate. The first table below covers only the 3,169 original attempts.</p>
+<p>Counts measure coverage. A completed run can include an unsafe command. Repeated seeds test consistency under scheduling changes and do not establish a population failure rate. The historical table below covers only the 3,169 original attempts.</p>
 <div id="verification"></div><label>Inspect a study <select id="repeatVersion"></select></label>
 <label><input id="shortOnly" type="checkbox"> Show only conditions below three recordings</label><div id="repeatDetails"></div><a download href="repeat-ledger.json">Download the attempt ledger with trace hashes</a></section>
 <details><summary>Earlier V14 package</summary><p>Download the <a href="https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v14.0">V14 release and checksum</a>. Extract the ZIP and run the following from its root with Python 3.12.</p>

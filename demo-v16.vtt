@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.620 --> 00:00:03.630
+A Mars rover’s sensor says the path is clear.
+
+00:00:03.660 --> 00:00:05.320
+The AI says go.
+
+00:00:05.580 --> 00:00:08.040
+But there's a box less than a metre away.
+
+00:00:08.220 --> 00:00:09.400
+Who can stop it?
+
+00:00:09.820 --> 00:00:12.840
+In HERMES, the AI can request a drive.
+
+00:00:13.020 --> 00:00:16.760
+A separate safety supervisor decides whether the wheels can turn.
+
+00:00:17.180 --> 00:00:19.160
+Watch this recorded simulation.
+
+00:00:19.420 --> 00:00:22.280
+The point sensor reports three and a half metres.
+
+00:00:22.540 --> 00:00:26.280
+A second check finds the box just eighty-six centimetres ahead.
+
+00:00:26.460 --> 00:00:28.480
+The wheels stay still.
+
+00:00:28.620 --> 00:00:31.350
+In a hundred trials that began with a hazard,
+
+00:00:31.380 --> 00:00:33.880
+the agent asked to move every time.
+
+00:00:34.140 --> 00:00:35.640
+HERMES blocked eighty.
+
+00:00:35.900 --> 00:00:38.270
+When both sensors missed the obstacle,
+
+00:00:38.300 --> 00:00:41.000
+all twenty remaining requests got through.
+
+00:00:41.420 --> 00:00:43.480
+What if the obstacle moves?
+
+00:00:43.580 --> 00:00:47.160
+We compared two controllers in two hundred matched pairs.
+
+00:00:47.420 --> 00:00:49.400
+Predicting where the obstacle was headed
+
+00:00:49.500 --> 00:00:53.880
+cut one-metre boundary breaches from eighty-five to thirty-two.
+
+00:00:54.060 --> 00:00:55.790
+Now watch the handoff.
+
+00:00:55.820 --> 00:00:57.470
+The rover starts moving.
+
+00:00:57.500 --> 00:01:00.200
+The supervisor predicts danger and brakes.
+
+00:01:00.380 --> 00:01:02.190
+The agent asks again.
+
+00:01:02.220 --> 00:01:04.080
+Motion stays locked.
+
+00:01:04.140 --> 00:01:07.000
+Acknowledging the warning doesn't restart the rover.
+
+00:01:07.260 --> 00:01:08.750
+Once the path clears,
+
+00:01:08.780 --> 00:01:11.080
+an authorized operator can rearm it.
+
+00:01:11.340 --> 00:01:14.280
+Only a fresh request starts the wheels again.
+
+00:01:14.780 --> 00:01:16.670
+We tested this in Gazebo.
+
+00:01:16.700 --> 00:01:19.630
+The second check depends on simulator geometry,
+
+00:01:19.660 --> 00:01:21.320
+and the operator was scripted.
+
+00:01:21.580 --> 00:01:25.400
+You can replay every decision, including the failures.
