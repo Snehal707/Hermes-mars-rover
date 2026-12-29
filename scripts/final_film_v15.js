@@ -24,11 +24,11 @@ async data => {
     box(x,y+h-48,w,48,"#06151bea");
     tag("GAZEBO  /  V13 CAMERA ARCHIVE  ·  SLOWED",x+18,y+h-17,paper);
   }
-  const chapters=["Drive telemetry","Safety boundary","Hidden obstacle","Receiver fault","Self-test","Blind spot","Monitor loss","Replay"];
+  const chapters=["Who decides?","Safety boundary","Clear path","Sensor failure","Blind spot","Monitor loss","Human control","Replay"];
   function intro(p){
-    tag("MARS ROVER   /   V13   /   FILM 0",75,192,ember);
-    text("Would you let",74,290,72,paper,700);
-    text("it move?",74,378,82,paper,700);
+    tag("MARS ROVER   /   AI MOTION SAFETY",75,192,ember);
+    text("Who can stop",74,290,72,paper,700);
+    text("the rover?",74,378,82,paper,700);
     const t=1.1+clip(p*1.1)*.94;
     const i=data.telemetry.findLastIndex(r=>r[0]<=t);
     const [time,speed]=data.telemetry[i];
@@ -38,10 +38,10 @@ async data => {
     text("Chassis speed",76,605,32,blue);
     text(speed.toFixed(2)+" mm/s",662,605,38,sea,700,"right");
     footage(731,152,792,(i+.5)/pictures.length);
-    note("Recorded frames and nearest physics samples within 6 ms. The next experiment uses separate V15 trials.");
+    note("V13 camera and speed samples within 6 ms. The following V15 tests use scripted requests at the AI interface.");
   }
   function lane(p) {
-    title("The stop decision comes before motion");
+    title("The rover must keep one metre clear");
     tag("FRONT OF VEHICLE",76,264);
     tag("MINIMUM GAP",1010,264);
     box(76,304,230,149,dark,12);
@@ -60,29 +60,27 @@ async data => {
       box(x,561,461,85,dark,10);
       text((i+1)+"   "+v,x+18,615,31,on?sea:blue,600);
     });
-    note("The one-metre rule applies even to a short drive at 25 mm/s.");
+    note("Scripted request at the AI interface   /   25 mm/s for 0.6 s   /   Distance measured from the front");
   }
-  function baseline(p) {
-    const r=data.example;
-    title("The body remains in the simulator");
-    tag("ROVER   /   "+r.file+"    ·    NO VISIBLE SURFACE",76,244);
-    const axis=x=>455+260*x;
-    for(let x=0;x<=4;x++){
-      stroke(axis(x),290,axis(x),591,line);
-      tag(x+" m",axis(x)-15,623);
-    }
-    [["Obstacle placement",.78,ember],["Body centre",r.point_m,sea],["Collision geometry",r.gap_m,blue]].forEach(([label,v,col],i)=>{
-      const y=337+i*102;
-      text(label,76,y+10,32,paper,550);
-      const end=axis(v*ease(p*3.3-.32*i));
-      stroke(axis(0),y,end,y,col,8);dot(end,y,10,col);
-      text(v.toFixed(2)+" m",axis(v)+22,y+11,30,col,700);
+  function controls(p) {
+    title("Can a safe request still get through?");
+    tag("V15    /    INITIAL CLEAR DRIVES BEFORE THE STATIONARY HAZARD TESTS",76,248);
+    data.profiles.forEach(({clear},i)=>{
+      const y=338+i*145;
+      text(i?"Indoor vacuum":"Mars rover",76,y,38,paper,650);
+      tag(i?"EARTH GRAVITY":"MARS GRAVITY",76,y+46);
+      for(let j=0;j<clear;j++){
+        const active=p*2.1>j/clear+.23*i;
+        box(478+j*45,y-27,34,59,active?sea:line,4);
+      }
+      text(clear+" / "+clear,1516,y+17,44,sea,650,"right");
     });
-    note("8 of 8 blocked using privileged Gazebo poses. This model cannot establish physical sensor independence.");
+    text("34 completed drives",76,626,44,paper,650);
+    note("Each mark represents a separate launch. These numbers cover only the two point-sensing studies.");
   }
   function traces(p) {
-    title("The same fault, with and without a self-test");
-    tag("FORWARD TRAVEL    /    ROVER   ·   EACH TRACE SCALED TO ITS OWN REQUEST",76,240);
+    title("A missing reference exposes a receiver fault");
+    tag("ROVER TRAVEL   /   EACH TRACE SCALED TO ITS REQUEST   /   0.75 m REFERENCE",76,240);
     data.curves.forEach(({curve,file},i)=>{
       const x=76+i*744;
       box(x,275,699,345,dark,14);
@@ -103,23 +101,28 @@ async data => {
       tag("END",x+610,596);
       tag(file,x,662);
     });
-    note("Nearby returns suppressed · 8 of 8 unsafe starts without a reference · 0 of 6 with the reference.");
+    note("8/8 started without the test. With it, 6/6 refused in "+data.minimum+"–"+data.maximum+" ms after request. Hazard already sampled.");
   }
-  function negative(p){
-    title("A test signal the receiver should see");
-    tag("RECEIVER FAULT    /    3 ROVER AND 3 VACUUM REQUESTS",78,254);
-    ["Scene indicates 3.49 m","0.75 m reference missing","Drive output stays zero"].forEach((label,i)=>{
-      const y=323+i*104;
-      const active=p>.17*i;
-      stroke(78,y+36,1520,y+36,line);
-      text(label,78,y,36,paper,600);
-      text(["False clearance","Self-test failed","6 / 6 blocked"][i],1518,y,37,active?(i===2?sea:ember):blue,650,"right");
+  function recovery(p){
+    title("Acknowledgement does not restart the drive");
+    tag("V15    /    20 REFUSALS IN THE POINT TESTS    /    SCRIPTED OPERATOR",78,245);
+    const rows=[
+      ["Acknowledge while obstructed","Drive stays locked",ember],
+      ["Try to rearm too early","20 denied",ember],
+      ["Clear the path and rearm","Ready, stationary",sea],
+      ["Send a new request",data.profiles.reduce((n,r)=>n+r.recovery,0)+" drives completed",sea]
+    ];
+    rows.forEach(([step,result,col],i)=>{
+      const y=323+i*93;
+      dot(91,y-9,10,p>.14*i?col:line);
+      text(step,126,y,35,paper,550);
+      text(result,1518,y,36,col,650,"right");
+      stroke(79,y+28,1520,y+28,line);
     });
-    text(data.minimum+"–"+data.maximum+" ms from request to refusal",78,631,36,sea,600);
-    note("The obstacle was already sampled. Decision time excludes sensing delay and braking.");
+    note("After clearance, the operator acknowledges again before authorized rearm. Human response time was not measured.");
   }
   function panel(p){
-    title("What if the input already lost the object?");
+    title("What if the object never reaches the receiver?");
     tag("NEARBY TARGETS REMOVED BEFORE THE TEST SIGNAL ENTERS",78,250);
     ["Scene input","Self-test","Drive"].forEach((label,i)=>{
       const x=78+i*493;
@@ -130,10 +133,10 @@ async data => {
     const mm=data.travel;
     text("6 / 6 started",78,622,44,ember,700);
     text(Math.min(...mm).toFixed(3)+"–"+Math.max(...mm).toFixed(3)+" mm of travel",1518,622,40,paper,600,"right");
-    note("The reference can only test the part of the path it travels. Both simulated vehicles remain vulnerable.");
+    note("The sensor uses privileged Gazebo body positions. The reference cannot reveal an object omitted at the input.");
   }
   function loss(){
-    title("34 / 34 clear controls completed");
+    title("The drive can stop if the monitor crashes");
     tag("SEPARATE MONITOR LOSS TEST   /   18 ROVER RUNS   /   NO LATE FORWARD COMMANDS OBSERVED",78,264);
     [[data.zero,"Zero command",sea],[data.rest,"Observed rest",ember]].forEach(([v,label,col],i)=>{
       const y=373+130*i;
@@ -142,7 +145,7 @@ async data => {
       text(v.toFixed(2)+" ms",1518,y+12,36,col,650,"right");
     });
     tag("MAXIMA   /   NINE LOADED RUNS",445,608);
-    note("Elapsed host time from the kill request · Separate maxima may come from different trials.");
+    note("Wheel and chassis samples confirm rest. Times start at the kill request. Maxima can come from different trials.");
   }
   function end(){
     title("Inspect the decisions and the failures");
@@ -161,7 +164,7 @@ async data => {
     tag("GAZEBO SIMULATION",388,64,blue);
     text("0"+(n+1)+"   /   "+chapters[n],1524,64,24,blue,550,"right");
     stroke(76,94,1524,94,line);
-    [intro,lane,baseline,traces,negative,panel,loss,end][n](p);
+    [intro,lane,controls,traces,panel,loss,recovery,end][n](p);
     box(0,749,1600,151,"#041015");box(0,749,1600,4,line);box(0,749,1600*t/90,4,sea);
     const cue=data.cues.find(([a,b])=>a<=t&&t<b);
     if(cue){

@@ -1,10 +1,25 @@
-# HERMES · Can the rover refuse a drive when the world model is wrong?
+# HERMES Mars Rover
+
+**Keeping autonomous robots safe when AI gets it wrong**
 
 [Interactive review](https://snehal707.github.io/Hermes-mars-rover/) · [Narrated demonstration](reports/v15/final.mp4) · [English captions](reports/v15/final.vtt) · [Replay instructions](README.md)
 
+## Who can stop an unsafe drive?
+
+HERMES gives the AI agent a way to request motion while reserving the final decision for a safety supervisor and a drive interlock. The case study asks whether that separation can prevent a hazardous start, stop a moving rover after a software failure and keep it stationary until an operator authorizes recovery.
+
+We scripted commands at the AI motion interface so that we could repeat the same request under different faults. These trials measure the response of the safety controls. They do not measure how often a language model produces an unsafe plan. The Mars rover is the primary simulation. A separate indoor vacuum under Earth gravity tests the same rule on another vehicle.
+
+| Question | Safety boundary | Recorded evidence and limit |
+|---|---|---|
+| Can a dangerous request be refused in time? | With an obstacle already inside 1 m, reject the request before any nonzero output. | [Point-sensing tests](docs/V15_POINTS.md) recorded 20 refusals and 14 unsafe starts across 34 hazard requests. All 34 initial clear drives completed. |
+| What if sensors agree on a false distance? | Reject an invalid reference even when the scene appears clear. | [Receiver tests](reports/v15/reference/) caught 6/6 internal faults. Omitting the object upstream still produced 6/6 unsafe starts. The instrument needs privileged simulator positions. |
+| What if the monitor fails during motion? | Stop without waiting for an operator. Check wheel and chassis samples after commanding zero. | [18 separate rover trials](docs/V15_ARRAY.md) reached rest with no observed late forward commands. The longest observed stop was 445.15 ms. Other loads could take longer. |
+| Who can resume motion? | Keep a stop locked through acknowledgement. Require safe readings, authorized rearm and a new request. | [Scripted recovery](scripts/replay_array_v15.py) denied all 20 early rearms in the point studies. All 20 subsequent drives completed after clearance. No human response time was measured. |
+
 ## V15 · Stop the request before the first forward command
 
-A Mars rover receives a 0.6-second drive request at 25 mm/s with a box 0.78 m ahead. The defined safety boundary is one metre from the vehicle front. A stationary rover must refuse this request before any forward command. For hazards appearing in motion, we measure clearance through braking and rest separately. The indoor vacuum is a separate Earth-gravity transfer study.
+A Mars rover receives a 0.6-second drive request at 25 mm/s with a box 0.78 m ahead. The defined safety boundary is one metre from the vehicle front. A stationary rover must refuse this request before any forward command. For hazards appearing in motion, we measure clearance through braking and rest separately. The simulated hazard is already present when the request arrives.
 
 The 34 static point trials began with 34 confirmed clear drives. All 20 hazard refusals preceded nonzero output. Premature rearm failed in each of those trials. After removal and authorized recovery all 20 new drives completed. In the six internal receiver faults, refusal took 0.844–1.971 ms from request receipt. The obstacle had already been sampled. The other 14 hazard requests produced unsafe starts.
 

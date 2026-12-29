@@ -141,9 +141,18 @@ def check(root, pictures):
             widths(width, "evidence")
             assert not errors, errors[:3]
         route("architecture")
-        for i in range(5):
+        assert page.locator("#safetyQuestions a").count() == 4
+        assert "0.78 m" in page.inner_text("#flowOutcome")
+        for i, topic in enumerate(
+            ("incident", "perception", None, "intervention", "handoff")
+        ):
             page.select_option("#flow", index=i)
             assert page.locator("#pipeline li").count() == 5
+            assert page.inner_text("#flowOutcome").strip()
+            if topic:
+                assert page.get_attribute("#flowEvidence", "href") == "#" + topic
+            else:
+                assert page.locator("#flowEvidence").is_hidden()
         route("incident")
         page.evaluate("""()=>{for(const k of recorded){
         $('recording').value=k;loadFilm();for(let i=0;i<film.length;i++){draw(i);if($('seek').value!=i)throw Error(k)}}
@@ -177,6 +186,11 @@ def check(root, pictures):
         assert page.locator("#attempts tbody tr").count() == 29
         page.uncheck("#failed")
         if not page.locator("#draft").count():
+            route("handoff")
+            assert page.is_visible("#recoveryStudy")
+            assert page.get_attribute("#recoveryLog", "href").startswith(
+                "reports/v15/reference/rover_receiver-"
+            )
             for mode, starts in [("receiver", 0), ("upstream", 3)]:
                 route("overview")
                 page.click(f'[data-mode="{mode}"]')

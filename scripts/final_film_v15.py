@@ -64,13 +64,24 @@ def scenes():
     verify(len(monitor) == 18 and not any(r["late"] for r in monitor), "monitor")
     loaded = [r for r in monitor if r["name"].endswith("_2")]
     verify(len(loaded) == 9 and max(r["rest_ms"] for r in monitor) == 445.15, "rest")
+    profiles = []
+    for profile in ("rover", "vacuum"):
+        rows = [
+            r
+            for cohort in groups.values()
+            for r in cohort
+            if r["name"].startswith(profile + "_")
+        ]
+        # report() checks each initial drive, incident order and renewed motion.
+        recoveries = sum(r["recovery"] == "completed" for r in rows)
+        verify(len(rows) == 17 and recoveries == 10, "unexpected control counts")
+        profiles.append(dict(clear=len(rows), recovery=recoveries))
     timings = [r["decision_ms"] for r in groups["receiver"]]
     return dict(
         photos=[f["external"] for f in frames],
         telemetry=[[f["time"], abs(f["speed"])] for f in frames],
         curves=curves,
-        example=rover("point"),
-        drop=rover("drop"),
+        profiles=profiles,
         travel=[r["travel_mm"] for r in groups["upstream"]],
         minimum=min(timings),
         maximum=max(timings),

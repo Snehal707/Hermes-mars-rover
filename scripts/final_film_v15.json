@@ -1,126 +1,126 @@
 {
-  "hash": "b59c8aada1dd0781290085dd1f09c644d6e8b59d7e20fd410ab0c1bec9b7b98b",
+  "hash": "cd474386310494d1103cb924909e79c23c348ebc294bfd5365516f272e3f4456",
   "start": [
     0,
-    8,
-    18.5,
-    28,
-    38,
-    49.5,
-    61.5,
-    76,
+    9,
+    21,
+    31.5,
+    43.5,
+    54,
+    66,
+    79,
     90
   ],
   "cut": [
     0,
-    5.78,
-    13.8,
-    20.72,
-    28.3,
-    36.46,
-    45.39,
-    56.21,
-    65.2
+    6.89,
+    16.18,
+    23.52,
+    32.46,
+    40.29,
+    49.67,
+    59.65,
+    65.84
   ],
   "lines": [
     [
       [
         0,
-        "Would you let this Mars rover move?"
+        "When an AI asks a Mars rover to move, who can say no?"
       ],
       [
-        2.42,
-        "Watch its speed as the wheels slow down in Gazebo."
+        4.28,
+        "In HERMES, the safety supervisor can."
       ]
     ],
     [
       [
-        6.06,
-        "Now put a box seventy-eight centimetres ahead."
-      ],
-      [
-        8.87,
+        7.11,
         "The rover must keep one metre clear."
       ],
       [
-        11.66,
-        "Even a short drive is unsafe."
-      ]
-    ],
-    [
-      [
-        14.1,
-        "We hid the box from the cameras and moved its collision shape."
+        9.88,
+        "A box sits just seventy-eight centimetres ahead."
       ],
       [
-        17.67,
-        "A separate check still found its simulated body."
+        13.3,
+        "The drive must refuse before the wheels turn."
       ]
     ],
     [
       [
-        21,
+        16.47,
+        "We scripted requests in Gazebo for the rover and an indoor vacuum."
+      ],
+      [
+        20.89,
+        "All thirty-four clear drives completed."
+      ]
+    ],
+    [
+      [
+        23.81,
         "Then we made the receiver lose nearby objects."
       ],
       [
-        24.14,
-        "Both vehicles moved."
+        26.97,
+        "When it also lost a known test signal,"
       ],
       [
-        25.92,
-        "Could the receiver spot its own failure?"
+        29.51,
+        "all six requests were blocked before motion."
       ]
     ],
     [
       [
-        28.62,
-        "We added a test signal at seventy-five centimetres."
+        32.75,
+        "But remove the object before that signal enters, and the test still passes."
       ],
       [
-        31.98,
-        "When that disappeared too, all six requests stopped before motion."
+        37.76,
+        "All six unsafe drives started."
       ]
     ],
     [
       [
-        36.72,
-        "But remove the object before that test, and the signal still passes."
+        40.57,
+        "What if the monitor crashes during motion?"
       ],
       [
-        41.41,
-        "All six drives started."
+        43.26,
+        "A separate drive interlock stopped the rover in eighteen trials."
       ],
       [
-        43.48,
-        "That's the remaining blind spot."
+        47.46,
+        "We checked the wheels to confirm rest."
       ]
     ],
     [
       [
-        45.64,
-        "On clear paths, all thirty-four controls completed."
+        49.93,
+        "Who can restart it?"
       ],
       [
-        49.51,
-        "In a separate monitor crash study,"
+        51.42,
+        "Acknowledging a stop leaves the drive locked."
       ],
       [
-        51.59,
-        "the longest observed stop took about four hundred and forty-five milliseconds."
+        54.47,
+        "After clearance and authorized rearming,"
+      ],
+      [
+        57.04,
+        "all twenty recovery drives completed."
       ]
     ],
     [
       [
-        56.47,
-        "Three studies produced two thousand nine hundred and sixteen verified recordings."
+        59.94,
+        "These are simulation results."
       ],
       [
-        61.67,
-        "That includes failures."
-      ],
-      [
-        63.49,
-        "Replay the evidence yourself."
+        62.2,
+        "Replay the commands, the stops, and the failures yourself."
       ]
     ]
   ]
