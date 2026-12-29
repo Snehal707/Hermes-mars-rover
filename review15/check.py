@@ -43,7 +43,21 @@ def check(root, pictures):
             lambda r: errors.append(r.url) if not r.url.startswith(base) else None,
         )
         page.set_default_timeout(6500)
-        page.goto(base)
+        # The default is light regardless of the device preference.
+        for preference in ("dark", "light"):
+            page.emulate_media(color_scheme=preference)
+            page.goto(base)
+            assert not page.evaluate(
+                'document.documentElement.classList.contains("dark")'
+            )
+            assert page.inner_text("#theme") == "Dark mode"
+            page.click("#theme")
+            assert page.evaluate('document.documentElement.classList.contains("dark")')
+            assert page.inner_text("#theme") == "Light mode"
+            page.reload()
+            assert not page.evaluate(
+                'document.documentElement.classList.contains("dark")'
+            )
         assert not errors, errors
         if page.locator("#draft").count():
             assert page.evaluate(

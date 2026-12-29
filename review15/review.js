@@ -48,7 +48,7 @@ function theme(dark){
  document.documentElement.classList.toggle("dark",dark);
  $("theme").textContent=dark?"Light mode":"Dark mode";
 }
-theme(matchMedia("(prefers-color-scheme: dark)").matches);
+theme(false);
 $("theme").onclick=()=>theme(!document.documentElement.classList.contains("dark"));
 function routeFlow(){
  const active=$("flow").selectedIndex;

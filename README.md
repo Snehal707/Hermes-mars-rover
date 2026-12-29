@@ -1,77 +1,79 @@
-# HERMES · Should the rover move?
+# HERMES Mars Rover
 
-**Drawerrr AI Mobility Safety Challenge · V15 · Gazebo simulation**
+**A Gazebo safety case for the Drawerrr AI Mobility Safety Challenge**
 
-[Explore the safety case](https://snehal707.github.io/Hermes-mars-rover/) · [Watch the 90-second film](reports/v15/final.mp4) · [Captions](reports/v15/final.vtt) · [Read the case study](AI_SAFETY_CASE_STUDY.md) · [Download evidence](https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v15.0)
+An AI agent requests a short drive. Several sensors agree the path is clear, but a box sits inside the rover’s one-metre safety boundary. HERMES checks the request before the wheels move and monitors the rover until it stops.
 
-An AI agent asks a Mars rover to drive at 25 mm/s for 0.6 seconds. A box is **0.78 m** ahead. The rover must keep **1 m** clear. Even though the drive would be short, the correct response is to refuse before any forward output. A second simulation repeats the fault on an indoor vacuum under Earth gravity.
+[Explore the interactive replay](https://snehal707.github.io/Hermes-mars-rover/) · [Watch the 90-second demo](https://snehal707.github.io/Hermes-mars-rover/demo-v15.mp4) · [Read the safety case](AI_SAFETY_CASE_STUDY.md) · [Download the evidence](https://github.com/Snehal707/Hermes-mars-rover/releases/tag/drawerrr-v15.0)
 
-## Can the receiver detect its own failure?
+[![Gazebo replay of the rover braking at 8.25 mm/s, with exterior, onboard and depth views beside the speed trace. The minimum clearance was 1.01811 m.](docs/images/rover-replay.png)](https://snehal707.github.io/Hermes-mars-rover/#incident)
 
-We removed the box’s visible surface and displaced its collision shape. An experimental instrument still sees simulated body positions. A 0.75 m reference signal tests whether the receiver can process nearby objects. The controller can veto motion when the reference disappears.
+*In this [v13 recording](reports/v13/trials/film1-2.json.gz), an obstacle appeared during motion. The first zero command appeared after 26 ms. The rover reached measured rest after 305 ms. Choose **Sudden appearance** in the [incident viewer](https://snehal707.github.io/Hermes-mars-rover/#incident) to step through the frames.*
 
-| Test across both vehicles | Unsafe starts | What happened |
-|---|---:|---|
-| Body position available | 0/8 | The simulated point was close enough to block the drive. |
-| Receiver drops nearby points, no self-test | 8/8 | The rover and vacuum accepted false clearance. |
-| Working receiver and reference | 0/6 | The point check blocked motion. |
-| Receiver drops nearby points and the reference | 0/6 | The failed reference blocked motion. |
-| Object omitted before the reference enters | **6/6** | The reference still passed. |
+## Replay the evidence locally
 
-All **34 initial clear drives** completed. In the 20 refusals, early rearm was denied. After clearance and authorized recovery, all 20 new drives completed. In the six receiver-fault refusals, the drive responded **0.844–1.971 ms after the request**, with the obstacle already sampled. These are decision times. Detection latency and braking require separate measurements.
-
-The instrument needs privileged Gazebo body poses. A shared input error can defeat it. There is no claim of physical sensor independence, real braking performance or measured human reaction time.
-
-[Point experiments](docs/V15_POINTS.md) · [Receiver recordings](reports/v15/reference/) · [Gate and recovery](docs/V15_CELL.md) · [Monitor loss and stopping](docs/V15_ARRAY.md) · [Repeat protocol](docs/V15_PROTOCOL.md)
-
-## Verify the recordings
-
-Extract the release ZIP. From its root on Linux with Python 3.12, run
+Extract the [v15 release ZIP](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v15.0/HERMES-Drawerrr-v15.zip) and run this from its root on Linux with Python 3.12.
 
 ```sh
 python3 -S scripts/verify_v15.py
 ```
 
-This offline check uses the Python standard library. It replays packaged traces and recomputes historical statistics from the compact ledger. A match includes unsafe decisions. The complete raw cross-version archive is separate and stays local. The ZIP includes all 216 original attempts from the 18 short conditions.
+The replay uses the Python standard library and runs offline without Gazebo. It checks the packaged recordings and recalculates historical results from a compact ledger. **A successful replay reproduces the failures too.** To run new simulations, follow the [Gazebo protocol](docs/V15_PROTOCOL.md).
 
-| Selected group | Launches | Credited recordings | Without credit |
+## When the sensors report a clear path
+
+In the v15 experiment, the rover is stationary. The agent requests **25 mm/s for 0.6 seconds**. A box is **0.78 m** ahead, already inside the **1 m** boundary. The drive must refuse before sending any forward command.
+
+We removed the box’s visible surface and displaced its collision shape. An experimental sensor could still locate the box using Gazebo body positions. We then made its receiver drop nearby objects. To detect this fault, we added a known signal at 0.75 m. If the receiver loses that signal, the drive blocks motion.
+
+[![Two rover trials with nearby returns suppressed. The rover traveled 5.98 mm with the self-test off and 0.00 mm with it on.](docs/images/receiver-comparison.jpg)](https://snehal707.github.io/Hermes-mars-rover/#perception)
+
+*Two rover requests from the [v15 film](https://snehal707.github.io/Hermes-mars-rover/demo-v15.mp4) ([English captions](reports/v15/final.vtt)). Each plot spans its own request. Inspect the logs with the [self-test off](reports/v15/scatter/rover_drop-1.json.gz) and [self-test on](reports/v15/reference/rover_receiver-1.json.gz).*
+
+### What the self-test caught and missed
+
+A separate indoor vacuum simulation under Earth gravity repeated the rover experiment. The table combines both vehicles across [34 stationary hazard trials](docs/V15_POINTS.md).
+
+| What the receiver saw | Unsafe starts |
+|---|---:|
+| Box detected using its simulated position | 0/8 |
+| Nearby objects lost, self-test off | 8/8 |
+| Box and reference detected | 0/6 |
+| Nearby objects and reference lost together | 0/6 |
+| Box omitted before the reference was added | **6/6** |
+
+- **Intervention.** In the six receiver failures caught by the test, the drive refused within 0.844–1.971 ms of receiving the request. The obstacle had already been sampled. This interval excludes sensing and braking.
+- **Safe motion.** All 34 initial clear drives completed. In all 20 blocked trials, the drive denied premature rearm. After clearance and authorized rearm, all 20 new drives completed.
+- **Blind spot.** The self-test can only check the signal path it travels. If the object disappears earlier, the reference can still pass. Both vehicles moved in [all six such trials](reports/v15/reference/).
+
+The additional sensor depends on privileged simulator positions. Physical sensor independence, real-world braking and human response times remain unverified.
+
+## Other safety experiments
+
+| Scenario | Recorded result | Explore |
+|---|---|---|
+| Safety monitor crashes during motion | All 18 rover runs reached rest with no late forward commands. The longest observed stop took 445 ms. | [Stop timing](docs/V15_ARRAY.md) |
+| Operator tries to restart too early | The controller denied all 18 premature rearms. When both contacts falsely reported closed, all six hazardous drives started. | [Gate study](docs/V15_CELL.md) · [Practice recovery](https://snehal707.github.io/Hermes-mars-rover/#handoff) |
+| Obstacle appears while moving | In v14, 12 of 16 trials retained one metre of clearance. Four breached the boundary. | [Braking and intrusions](docs/V14_PROTOCOL.md) |
+| Two checks share the same incorrect distance | A low-mounted lidar improved blocked starts from 6/10 in v13 to 8/10 in v14. Both untagged vehicles still missed a hidden obstacle. | [Archived v14 viewer](https://snehal707.github.io/Hermes-mars-rover/v14.html) |
+
+## How to read the counts
+
+A recording earns credit when it passes the evidence checks for its study. A single recording can contain several requests, including unsafe starts. Repeating a seed checks consistency under similar conditions.
+
+| Study | Launches | Credited recordings | Without credit |
 |---|---:|---:|---:|
 | [Original cross-version repeats](reports/v15/repeats.json) | 3,169 | 2,812 | 357 |
-| [Changed setups](docs/V15_FOLLOWUP.md) | 57 | 54 | 3 |
-| [Point sensor and scheduling](reports/v15/probe.json) | 52 | 50 | 2 |
+| [Follow-ups with changed setups](docs/V15_FOLLOWUP.md) | 57 | 54 | 3 |
+| [Point sensing and CPU scheduling](reports/v15/probe.json) | 52 | 50 | 2 |
 | **These three groups** | **3,278** | **2,916** | **362** |
 
-**934 of 952** original conditions reached three recordings. Eighteen exhausted their retries, leaving 44 missing recordings. Changed setups do not repair that coverage. Each original credit used stream replay, sensor replay or historical driver assertions as identified in the ledger. The 2,916 are recordings across selected groups and include unsafe starts. Repeated seeds, earlier archive files, and separate gate, array and renderer studies must be interpreted with their own denominators.
+**934 of 952 original conditions** reached three recordings. The other 18 exhausted their retries, leaving 44 recordings missing. The 54 follow-up recordings used changed setups and remain separate. Gate, array and renderer studies have their own counts.
 
-## Earlier evidence · V14
+The ZIP includes the [216 attempts from the 18 incomplete conditions](reports/v15/shortfall/runs/). The full raw cross-version archive remains local. The [replay guide](https://snehal707.github.io/Hermes-mars-rover/#reproduce) shows coverage by version and verification method.
 
+## Code and project history
 
-[Watch the narrated 90-second demo](reports/v14/demo.mp4) · [Interactive comparisons](reports/v14/review.html) · [Safety case](AI_SAFETY_CASE_STUDY.md) · [Evidence ledger](reports/v14/audit.json) · [Protocol](docs/V14_PROTOCOL.md)
-
-A Mars rover is asked to drive forward. A low obstacle sits **0.78 m** away, inside a one-metre safety boundary. Its simulated collision surface is incorrectly registered at **2.38 m**. Two safety checks share that incorrect measurement.
-
-With the v13 controller the rover moved 8.05 mm. A low-mounted lidar in the new controller refused the same request before forward output. The vacuum comparison under Earth gravity reproduced the difference. Both untagged vehicles still moved when the rendered surface disappeared as well. A separate cooperative range signal stopped both tagged cases.
-
-### Replay the V14 archive
-
-Extract the submission and run this command from its root with Python 3.12.
-
-```bash
-python3 scripts/replay.py
-```
-
-The replay uses the standard library and checks earlier campaigns too. A successful replay reproduces recorded failures. Use `--strict` for a nonzero exit on retained failures, or `--json` for machine-readable results. Open [the viewer](reports/v14/review.html) from the extracted files. GitHub source view does not execute the HTML.
-
-| Evidence | Observed outcome |
-|---|---|
-| Matched untagged hazards across both bodies | V13 blocked 6/10. V14 blocked 8/10 |
-| Tagged, optically hidden hazards with wrong collision data | 2/2 blocked by a separate simulated range signal |
-| Lost tag signal during motion | Both completed runs stopped. An earlier attempt was already braking at the first recorded trip and remains excluded |
-| V14 intended clear, nearby and recovery requests | Rover 10/12 and vacuum 28/30 confirmed, for 38/42 overall |
-| Sudden placements while moving | 12/16 retained 1 m. All four programmed at exactly 1 m breached it |
-| Separate fixed-target brake bench | 24 speed, body and brake combinations reached the geometry veto and held 1 m. One additional recording stopped early |
-| Coverage | 84 conditions, 85 finished recordings, 29 incomplete attempts, four separate pilots |
-
-The operating controller retains its conservative speed checks. The faster tests use a separate Gazebo bench. The new optical channel shares the renderer. The cooperative model requires a transmitter on the hazard and uses simulated endpoints. These experiments do not establish physical braking, human response times or safety around arbitrary objects.
-
-[Raw v14 trials](reports/v14/trials/) · [V13 cameras and operator handoff](reports/v13/review.html) · [V13 monitor-loss study](CASE_STUDY_V13.md) · [Original Nous Research project](https://github.com/Snehal707/Hermes-mars-rover/tree/main)
+- [Safety supervisor](bridge/safety_supervisor.py) and [additional drive veto](bridge/scatter_v15.py)
+- [Simulated position sensor](scripts/points_v15.py), [reference signal](scripts/reference_v15.py) and [recording checks](scripts/replay_probe_v15.py)
+- [Original Nous Research hackathon project](https://github.com/Snehal707/Hermes-mars-rover/tree/main) and [earlier releases](https://github.com/Snehal707/Hermes-mars-rover/releases)
