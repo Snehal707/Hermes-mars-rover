@@ -2,7 +2,7 @@ name: Check recorded Gazebo evidence
 on:
   pull_request:
   push:
-    branches: [drawerrr-v8, drawerrr-v9, drawerrr-v10, drawerrr-v11, drawerrr-v12, drawerrr-v13, drawerrr-v14, drawerrr-v15, drawerrr-v16]
+    branches: [drawerrr-v8, drawerrr-v9, drawerrr-v10, drawerrr-v11, drawerrr-v12, drawerrr-v13, drawerrr-v14, drawerrr-v15, drawerrr-v16, drawerrr-v17]
 permissions:
   contents: read
 jobs:
@@ -14,6 +14,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/package_submission.py
+      - run: python3 -S -m v17.verify
       - run: python3 -S scripts/verify_v16.py
       - run: python3 -S scripts/verify_v15.py
       - run: python3 scripts/build_review.py --check

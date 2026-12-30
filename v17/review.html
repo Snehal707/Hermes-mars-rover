@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES · Motion review</title>
+<style>
+*{box-sizing:border-box}body{max-width:1140px;padding:0 3vw;margin:32px auto;font:17px/1.5 system-ui,sans-serif;color:#122d34;background:#f5f6f3}
+header,nav,.strip,.buttons,.timeline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #abc0bc;padding-bottom:17px;font-size:15px}
+h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.045em;line-height:1.15;margin:28px 0 20px}
+nav{gap:4px}button{border:1px solid #a9bfbd;color:#13353a;background:white;font:inherit;padding:9px 15px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true],#play{color:white;background:#123840;border-color:#123840}button:hover{box-shadow:inset 0 0 0 2px #76adac}
+#note{max-width:82ch;min-height:3em;margin:22px 0}.timeline{background:#dbe8e4;padding:13px;border-radius:6px}
+#scrub{flex:1;min-width:95px;accent-color:#036763}output,code,.reading{font:600 15px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+article{background:#fff;padding:20px;border:1px solid #cedad7;border-radius:6px;min-width:0}
+h2{font-size:23px;letter-spacing:-.03em;margin:0}code{font-size:12px;color:#4c686f;overflow-wrap:anywhere}
+.strip{justify-content:space-between;gap:9px;margin:19px 0}small,footer{color:#445e64;font-size:14px}.reading{font-size:clamp(15px,1.5vw,19px);display:block;margin:3px 0}
+svg{display:block;width:100%;background:#f7f8f7}strong{color:#086b64}.danger{color:#ad3815}
+.event{min-height:1.6em;font-size:15px}.buttons{margin-top:12px;gap:6px}.buttons button{font-size:14px;padding:6px 10px}
+@media(max-width:745px){body{margin:18px auto}#panels{grid-template-columns:1fr;gap:10px}article{padding:13px}button{font-size:15px;padding:7px 9px}.strip{margin:9px 0}.timeline{position:sticky;top:0;z-index:1}.reading{font-size:14px}small{font-size:13px}svg{max-height:94px}}
+</style>
+<header><b>HERMES &nbsp; / &nbsp; Mars Rover</b><span>Local review · Gazebo telemetry</span></header>
+<h1>When does the rover stop?</h1>
+<nav aria-label="Choose a comparison"></nav>
+<p id="note"></p>
+<div class="timeline"><button id="play">Play</button><input id="scrub" aria-label="Simulation tick" type="range" min="0" step="1"><output id="clock" for="scrub"></output><small>¼ speed</small></div>
+<div class="buttons"><button id="back">− 5 ms</button><button id="forward">+ 5 ms</button><button id="start">First request</button><button id="end">Final state</button></div>
+<main id="panels"></main>
+<footer>Measured chassis speed over simulation time. The vertical line marks the current sample. Travel is forward displacement from the first request. Gap is measured from simulator geometry, even if a sensor missed the obstacle. A gap below 1 m may predate the request. Both charts use the same scale. No physical tests.</footer>
+<script>
+const records=/*DATA*/;
+const $=s=>document.querySelector(s),bar=$('#scrub'),play=$('#play');
+let lanes,timer=0;
+function pause(){cancelAnimationFrame(timer);timer=0;play.textContent='Play'}
+function show(n){
+ bar.value=n;n=+bar.value;
+ $('#clock').textContent=lanes[0][1].trace[n][0].toFixed(3)+' s';
+ lanes.forEach(([title,d],j)=>{
+ const panel=document.querySelectorAll('article')[j],row=d.trace[n],command=d.commands.filter(x=>x[0]<=n).at(-1),event=d.events.filter(x=>x[0]<=n).at(-1);
+ const values=[row[2].toFixed(2)+' mm/s',(row[1]-d.trace[79][1]).toFixed(2)+' mm',row[3].toFixed(4)+' m'];
+ panel.querySelectorAll('.reading').forEach((node,i)=>{node.textContent=values[i];node.classList.toggle('danger',i===2&&row[3]<1)});
+ panel.querySelector('line').setAttribute('transform','translate('+(n*500/(d.trace.length-1))+',0)');
+ panel.querySelector('strong').textContent=command[2].replaceAll('_',' ')+(command[1]>0?' permitted':'');
+ panel.querySelector('.event').textContent=event?'Last action · '+event[1]:(n<80?'Before first request':'Timed drive request');
+ })
+}
+function choose(i){
+ pause();document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('#note').textContent=records[i][1];lanes=records[i][2];bar.max=lanes[0][1].trace.length-1;
+ $('#panels').replaceChildren();
+ lanes.forEach(([title,d])=>{
+ const panel=document.createElement('article');
+ const points=d.trace.map((r,k)=>k*500/(d.trace.length-1)+','+(90-3.1*r[2])).join(' ');
+ panel.innerHTML='<h2></h2><code></code><div class="strip">'+['Speed','Travel','Gap'].map(x=>'<div><small>'+x+'</small><span class="reading"></span></div>').join('')+'</div><svg aria-label="Measured speed history" viewBox="0 0 500 100" role="img"><polyline points="'+points+'" fill="none" stroke="#08726c" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="100" stroke="#b64015" stroke-width="4"/></svg><p>Supervisor · <strong></strong></p><div class="event"></div>';
+ panel.querySelector('h2').textContent=title;panel.querySelector('code').textContent=d.key;$('#panels').append(panel);
+ });show(80)
+}
+records.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>choose(i);$('nav').append(b)});
+play.onclick=()=>{if(timer){pause();return}if(bar.value===bar.max)show(0);const start=performance.now(),base=+bar.value;play.textContent='Pause';function advance(t){show(base+Math.floor((t-start)/20));if(bar.value===bar.max)pause();else timer=requestAnimationFrame(advance)}timer=requestAnimationFrame(advance)};
+bar.oninput=()=>{pause();show(bar.value)};
+for(const [id,go] of Object.entries({back:()=>+bar.value-1,forward:()=>+bar.value+1,start:()=>80,end:()=>bar.max}))$('#'+id).onclick=()=>{pause();show(go())};
+choose(0)
+</script></html>

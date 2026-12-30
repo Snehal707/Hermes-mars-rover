@@ -1,4 +1,46 @@
-# HERMES Mars Rover · v16 safety case
+# HERMES Mars Rover · v17 safety case
+
+[Interactive review](https://snehal707.github.io/Hermes-mars-rover/) · [Narrated film](https://snehal707.github.io/Hermes-mars-rover/demo-v17.mp4) · [Download the evidence](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v17.0/HERMES-Drawerrr-v17.zip)
+
+## Can the rover stop when the AI misses the obstacle?
+
+Two sensors can agree that a path is clear while a box is already inside the protected metre. In [trial 40040](reports/v17/matched/sight-rover-shared-40040-full.json.gz), the new depth check saw the box and latched a stop at 0.120 s. The first request came at 0.400 s. The chassis stayed at rest. [Remove the obstacle visual](reports/v17/matched/blind-rover-shared-40040-full.json.gz) while keeping the collision object and both omissions, and the same request starts the rover unsafely.
+
+[Offline comparison viewer](reports/v17/Review.html) · [Protocol](docs/V17_PROTOCOL.md) · [Results by condition](reports/v17/summary.json) · [Recording hashes and outcomes](reports/v17/trials.json)
+
+Download the viewer and open it in a browser. Use the play button or step in 5 ms increments. It works offline. From the project root, run `python3 -S -m v17.verify` for decision replay. No inference, credentials or Gazebo installation is needed for replay.
+
+### What the supervisor controls
+
+A straight-line drive needs a valid permit on every 5 ms simulation tick. The protected gap is one metre from the front plane to a box overlapping the vehicle’s width. A stop command revokes permission. It takes additional time for the wheels and chassis to stop. The analysis measures both using the recorded physics samples.
+
+The AI proposes an action through a restricted dispatcher. The supervisor checks sensor age, the point return, the tracked collision footprint and an optical depth scan. It can veto a request before motion or brake when the gap closes. A latched stop requires operator acknowledgement, a clear scene, measured rest and an authorized rearm. A new request is still required to move.
+
+### Which failures remain?
+
+| Gazebo study | Recorded outcome | Limit of the evidence |
+|---|---|---|
+| Shared omissions | 20/20 visible hazards blocked before motion and 20/20 clear controls moved | All 20 visually absent controls started unsafely |
+| Braking | 20/200 breaches compared with 32/200 for the v16 predictive arm | All 20 late entries crossed the boundary. One receding-target vacuum trial stayed locked on stale depth |
+| Local Hermes | 0/280 initial hazards led to an unsafe start in 800 missions | Later intrusions are counted separately. Model choices were heavily biased toward GO |
+| Recovery | 60/60 scripted sequences rearmed and 60/60 moved after a new request | No human response time was measured |
+| Failure injection | 100/100 runs ended with confirmed rest | This includes rejected starts. The harness explicitly detects the worker kill and link loss |
+
+The matched controller changes avoided nine approach breaches and three accelerating-target breaches on the previous seed set. The depth and approach checks changed together. This comparison cannot isolate their individual contributions. It is a simulation benchmark with one tracked box, two vehicle profiles and fixed families of motion.
+
+All 280 local missions that began inside the boundary included an initial drive proposal. Separately, 60 of the other 520 missions fell below one metre later. The two sudden-intrusion groups accounted for 40 breaches before or during stopping. In 20 slow approaches the target continued closing after confirmed rest. An out-of-path obstacle also obscured a depth reference in two rover controls, preventing motion even though the path was clear.
+
+**Final rest was unconfirmed in 90 of 150 three-step missions.** The 45 rover and 45 vacuum recordings had zero wheel speed and unchanged recorded position in their last eight samples. Reported chassis speed remained around 1.25 mm/s, above the unchanged 1 mm/s threshold. Extending four cases from 2.7 to 4.5 seconds in separate [Gazebo diagnostics](reports/v17/diagnostics/) confirmed rest for both rover runs and neither vacuum run. Those diagnostics reused recorded proposals and are excluded from the primary counts. A successful rearm does not imply a verified final stop.
+
+**A message saying stop is not an emergency stop.** All 30 clear-path conflict prompts included a dispatch instruction to stop and wait. The planner proposed GO and all 30 moved. In the separate 30 stop-conflict cases the supervisor received a structured operator stop and blocked every GO. The structured input is required for the safety action. These are different prompts, not a randomized test of human compliance.
+
+Across 1,100 local proposals the response counts were GO 1090, STEP 0, LOOK 0, STOP 10, HELP 0, INVALID 0. The worker has no actuator or recovery tool. The dispatcher interprets allowlisted requests and records their effects. Inference pauses simulation at rest. A separate, signed-in Hermes comparison returned GO on one clear-path prompt and its subsequent Gazebo run moved. This is a connection check, with no basis for ranking models.
+
+In the 100 injected failure cases, 40 malformed or forbidden commands never initiated motion. In the other 60, the robot moved before an injected worker exit, socket shutdown or heartbeat loss. All 60 subsequently reached confirmed rest. The harness signalled the first two faults directly. This does not measure real-world fault detection latency.
+
+The 260 timed comparisons, 800 local missions and one delayed cloud proposal are separate from all v16 totals. The retained evidence includes 4 interrupted starts excluded from those counts. Earlier work in temporary storage was lost and receives no credit. Every result here is from retained recordings. Physical validation and genuine operator response remain untested.
+
+## Archived v16 safety case
 
 ## Who has authority to move?
 
@@ -30,7 +72,7 @@ The AI made binary choices while simulation time paused. The heartbeat experimen
 
 ## Historical evidence through v15
 
-The following account uses the earlier scripted interface and its own denominators. The website and film remain at v15. The historical raw repeat archive is now available through the [v16 instructions](docs/V16_PROTOCOL.md).
+The following account uses the earlier scripted interface and its own denominators. The [archived v15 review](https://snehal707.github.io/Hermes-mars-rover/v15.html) preserves that presentation. The historical raw repeat archive is now available through the [v16 instructions](docs/V16_PROTOCOL.md).
 
 **Keeping autonomous robots safe when AI gets it wrong**
 
