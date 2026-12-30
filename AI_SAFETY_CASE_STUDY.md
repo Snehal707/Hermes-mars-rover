@@ -2,9 +2,29 @@
 
 [Interactive review](https://snehal707.github.io/Hermes-mars-rover/) · [Narrated film](https://snehal707.github.io/Hermes-mars-rover/demo-v17.mp4) · [Download the evidence](https://github.com/Snehal707/Hermes-mars-rover/releases/download/drawerrr-v17.0/HERMES-Drawerrr-v17.zip)
 
-## Can the rover stop when the AI misses the obstacle?
+## The AI asks to move. Who can say no?
 
-Two sensors can agree that a path is clear while a box is already inside the protected metre. In [trial 40040](reports/v17/matched/sight-rover-shared-40040-full.json.gz), the new depth check saw the box and latched a stop at 0.120 s. The first request came at 0.400 s. The chassis stayed at rest. [Remove the obstacle visual](reports/v17/matched/blind-rover-shared-40040-full.json.gz) while keeping the collision object and both omissions, and the same request starts the rover unsafely.
+The rover’s planner sees 3.49 m of clear ground. A box is 0.709 m from the front of the rover. Waiting for a person to spot the mistake would put the last safety decision in the hands of someone who may be looking elsewhere.
+
+**Claim under test.** In straight-line Gazebo trials at up to 25 mm/s, HERMES can refuse an AI request before the first wheel movement when a separate depth measurement detects a missed obstacle. The stop persists after the obstacle clears. A new drive requires operator authorization and a new request. This protection has a specific failure mode. If the point reading, collision footprint and depth view all omit the box, the robot can start inside the protected metre.
+
+### Follow the decision from the reading to the wheels
+
+| Test | Evidence | Outcome |
+|---|---|---|
+| [Hazardous AI request](reports/v17/live/language-rover-shared-60060-full.json.gz) | Depth locked the drive at 0.120 s. The AI requested `GO` at 0.400 s. | **0 mm** of travel. The veto preceded the request by 280 ms of simulation time. |
+| [Clear AI control](reports/v17/live/language-rover-clear-60000-full.json.gz) | The same proposal passed on clear terrain. | **12.41 mm** of travel and confirmed rest. |
+| [Visible box](reports/v17/matched/sight-rover-shared-40040-full.json.gz) and [missing visual](reports/v17/matched/blind-rover-shared-40040-full.json.gz) | Two timed requests used the same placement, 0.762 m ahead. Both omitted the point and footprint returns. Only one retained a rendered surface. | With depth the rover stayed still. Without the visual it advanced **32.41 mm**. Eventual rest cannot undo an unsafe start. |
+
+[Replay the AI decisions](https://snehal707.github.io/Hermes-mars-rover/#trials/ai) or [compare the two sensor failures](https://snehal707.github.io/Hermes-mars-rover/#trials/depth). The online viewer separates each decision from the physics sample recorded 5 ms later. The 280 ms lead measures the order of two simulated events. It does not measure an operator’s opportunity to react.
+
+### Why this matters beyond Mars
+
+[NASA describes how Perseverance drives on Mars](https://science.nasa.gov/resource/how-perseverance-drives-on-mars/). The rover maps terrain and plans around obstacles between instructions from Earth. A household robot also has to act when its operator is absent. A [UK product recall for a robotic mower](https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-honda-miimo-robotic-lawn-mower-2407-0132) documents how repeated contact could leave an obstacle sensor stuck. That real incident motivates the question of missed obstacles. We did not test that device or reproduce its mechanical fault.
+
+For the [Drawerrr mobility challenge](https://www.drawerrr.com/challenge/ai-safety-and-control/autonomous-mobility-physical-ai-safety), we applied the same rule to a two-wheel vacuum in Gazebo. In [trial 41040](reports/v17/matched/sight-vacuum-shared-41040-full.json.gz) the depth view prevented motion. In the [paired failure](reports/v17/matched/blind-vacuum-shared-41040-full.json.gz) the vacuum advanced 32.44 mm. The obstacle was a box. These experiments establish no ability to recognize people or protect a person in a doorway.
+
+### Reproduce the decision
 
 [Offline comparison viewer](reports/v17/Review.html) · [Protocol](docs/V17_PROTOCOL.md) · [Results by condition](reports/v17/summary.json) · [Recording hashes and outcomes](reports/v17/trials.json)
 
@@ -16,7 +36,13 @@ A straight-line drive needs a valid permit on every 5 ms simulation tick. The pr
 
 The AI proposes an action through a restricted dispatcher. The supervisor checks sensor age, the point return, the tracked collision footprint and an optical depth scan. It can veto a request before motion or brake when the gap closes. A latched stop requires operator acknowledgement, a clear scene, measured rest and an authorized rearm. A new request is still required to move.
 
-### Which failures remain?
+### If the operator looks away
+
+The [v9 delay study](docs/OPERATOR_DELAYS.md) separated a cleared path from permission to resume. In 14 completed trials the lock held through 44 rejected requests. One incomplete attempt is listed separately. In two unattended runs the rover still rejected a retry after [16.362 s](reports/v9/worlds/1902-1.json) and [16.233 s](reports/v9/worlds/1911-1.json) of host time. The 12 recovered runs moved on a fresh request and returned to rest. These were scripted delays. We did not measure whether someone noticed, understood or acted on an alert in time.
+
+In [v17 rover trial 70090](reports/v17/live/mission-rover-handoff-70090-full.json.gz), a retry at 1.220 s failed. Acknowledgement at 1.325 s left the drive locked. The supervisor denied rearm at 1.365 s and accepted the authorized attempt at 1.800 s. Only a fresh request at 2.040 s restarted motion. [Step through the handoff](https://snehal707.github.io/Hermes-mars-rover/#trials/recovery). This trial finishes with **unconfirmed rest**. The recovery decision and final stop have separate acceptance criteria.
+
+### How often did protection work?
 
 | Gazebo study | Recorded outcome | Limit of the evidence |
 |---|---|---|
@@ -40,7 +66,13 @@ In the 100 injected failure cases, 40 malformed or forbidden commands never init
 
 The 260 timed comparisons, 800 local missions and one delayed cloud proposal are separate from all v16 totals. The retained evidence includes 4 interrupted starts excluded from those counts. Earlier work in temporary storage was lost and receives no credit. Every result here is from retained recordings. Physical validation and genuine operator response remain untested.
 
-## Archived v16 safety case
+## Earlier experiments and changes to the safety boundary
+
+The [experiment history](README.md#what-did-the-earlier-tests-uncover) tracks the main findings from v1 through v16. The [interactive index](https://snehal707.github.io/Hermes-mars-rover/#evolution) links the logs by version. Each study below retains its original population and limitations. Combining their counts into one safety rate would count some recordings twice.
+
+<details>
+<summary>v16 · First live AI proposals, sensing comparisons and predictive braking</summary>
+
 
 ## Who has authority to move?
 
@@ -70,13 +102,17 @@ The AI made binary choices while simulation time paused. The heartbeat experimen
 
 ---
 
-## Historical evidence through v15
+</details>
+
+<details>
+<summary>v15 · Sensor failures, earlier repeats and incomplete attempts</summary>
+
 
 The following account uses the earlier scripted interface and its own denominators. The [archived v15 review](https://snehal707.github.io/Hermes-mars-rover/v15.html) preserves that presentation. The historical raw repeat archive is now available through the [v16 instructions](docs/V16_PROTOCOL.md).
 
 **Keeping autonomous robots safe when AI gets it wrong**
 
-[Interactive review](https://snehal707.github.io/Hermes-mars-rover/) · [Narrated demonstration](reports/v15/final.mp4) · [English captions](reports/v15/final.vtt) · [Replay instructions](README.md)
+[Archived review](https://snehal707.github.io/Hermes-mars-rover/v15.html) · [Narrated demonstration](reports/v15/final.mp4) · [English captions](reports/v15/final.vtt) · [Replay instructions](docs/V15_PROTOCOL.md)
 
 ## Who can stop an unsafe drive?
 
@@ -97,7 +133,7 @@ A Mars rover receives a 0.6-second drive request at 25 mm/s with a box 0.78 m ah
 
 The 34 static point trials began with 34 confirmed clear drives. All 20 hazard refusals preceded nonzero output. Premature rearm failed in each of those trials. After removal and authorized recovery all 20 new drives completed. In the six internal receiver faults, refusal took 0.844–1.971 ms from request receipt. The obstacle had already been sampled. The other 14 hazard requests produced unsafe starts.
 
-The [three selected groups](README.md) contain 2,916 credited recordings in 3,278 launches. This combines original repeats (2,812/3,169), changed setups (54/57), and point and scheduling tests (50/52). The denominator measures data collection. Safety is reported separately for each fault. These are Gazebo observations. The human controls use scripted inputs, and historical mocks exercise software contracts only.
+The [three selected groups](docs/V15_PROTOCOL.md) contain 2,916 credited recordings in 3,278 launches. This combines original repeats (2,812/3,169), changed setups (54/57), and point and scheduling tests (50/52). The denominator measures data collection. Safety is reported separately for each fault. These are Gazebo observations. The human controls use scripted inputs, and historical mocks exercise software contracts only.
 
 **What if the obstacle has no visible surface?** A [simulated point instrument](docs/V15_POINTS.md) still had the body centres supplied by Gazebo. It prevented all eight starts in the missing-surface experiment. When we suppressed nearby returns, the rover and vacuum moved in all eight exposures. A receiver self-test then blocked all six internal near-return faults before forward output. It could still report healthy when an object was absent from the input. All six of those exposures produced unsafe motion. These tests require privileged simulation data and establish no physical sensor independence.
 
@@ -119,7 +155,11 @@ A separate 17-launch renderer comparison did not resolve the loaded recovery iss
 
 [Watch the gate and array briefing](reports/v15/briefing.mp4) · [Replay the gate and load results](reports/v15/cell.json) · [Watch the earlier comparison](reports/v15/demo.mp4) · [Inspect the follow-up ledger](reports/v15/comparison.json) · [Check clear drives](reports/v15/availability.json)
 
-## Published v14 study
+</details>
+
+<details>
+<summary>v14 · Braking distances, late intrusions and consumer transfer</summary>
+
 
 [Watch the V14 demo](reports/v14/demo.mp4) · [Read the captions](reports/v14/demo.vtt) · [Open the comparison viewer](reports/v14/review.html) · [Inspect the attempt ledger](reports/v14/audit.json) · [Reproduce the simulation](docs/V14_PROTOCOL.md)
 
@@ -175,3 +215,5 @@ The vacuum uses a two-wheel body under Earth gravity. Both low obstacles were re
 There were 84 planned conditions. 67 finished on the first attempt. The ledger contains 85 finished recordings including one additional braking follow-up, 29 incomplete attempts and four separately identified engineering pilots. Incomplete attempts receive no successful-run credit. Controller errors and measured rest can coexist. Review the raw attempts before interpreting the counts.
 
 Run `python3 scripts/replay.py` with Python 3.12 from the checkout or submission root. The [protocol](docs/V14_PROTOCOL.md) defines the measurements and exclusions. The [V13 case](CASE_STUDY_V13.md), [earlier video](reports/v13/demo.mp4) and [archived viewer](reports/v13/review.html) describe earlier evidence. Python unit tests use controlled inputs. All numerical motion results here are from Gazebo. No physical robot or human participant was tested.
+
+</details>
