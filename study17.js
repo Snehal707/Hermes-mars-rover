@@ -224,10 +224,10 @@ function menu(open){
  $("menu").setAttribute("aria-expanded",String(open));
 }
 $("menu").onclick=()=>{const open=$("menu").getAttribute("aria-expanded")!=="true";menu(open);if(open)nav.querySelector("[aria-current]").focus()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){menu(false);$("menu").focus()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){menu(false);if($("menu").offsetWidth)$("menu").focus()}});
 nav.onclick=()=>menu(false);
 function navigate(){
- const requested=location.hash.slice(1);
+ const requested=location.hash.slice(1).split("/")[0];
  const id=requested==="archive"?"reproduce":Object.hasOwn(pages,requested)?requested:"overview";
  menu(false);pause();
 

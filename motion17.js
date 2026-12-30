@@ -32,7 +32,10 @@ function pause(){
 function show(tick){
   bar.value=tick;
   const n=bar.valueAsNumber;
-  $('clock').textContent=lanes[0][1].trace[n][0].toFixed(3)+' s';
+  const stamp=lanes[0][1].trace[n][0];
+  $('clock').textContent=stamp.toFixed(3)+' s';
+  const decision=n===0?0:lanes[0][1].trace[n-1][0];
+  $('sampleTime').textContent='Decision at '+decision.toFixed(3)+' s · Measurements at '+stamp.toFixed(3)+' s';
   lanes.forEach(([,d],j)=>{
     const panel=$('panels').children[j],r=d.trace[n];
     const command=d.commands.filter(x=>x[0]<=n).at(-1);
@@ -45,7 +48,8 @@ function show(tick){
     panel.querySelector('line').setAttribute('transform','translate('+x+',0)');
     const marker=panel.querySelector('circle');
     marker.setAttribute('cx',x);marker.setAttribute('cy',90-3.1*r[2]);
-    panel.querySelector('.status').textContent=(reasons[command[2]]||command[2])+
+    panel.querySelector('.status').textContent=
+      (n===d.trace.length-1 && d.summary.unsafe_start?'Unsafe start':reasons[command[2]]||command[2])+
       (event?' · Last event '+event[1]:'')+
       (n===d.trace.length-1?(d.summary.confirmed?' · Rest confirmed':' · Rest unconfirmed'):'');
   });
@@ -64,14 +68,22 @@ function select(i){
   for(const [title,d] of lanes){
     const panel=document.createElement('div');panel.className='lane';
     panel.innerHTML='<h3></h3><div class="metrics"><span>Speed<b class="reading"></b></span><span>Travel<b class="reading"></b></span><span>Gap<b class="reading"></b></span></div>'+
-      '<svg role="img" viewBox="0 0 500 100" aria-label="Chassis speed over simulation time, with current sample marked"><polyline fill="none" stroke="currentColor" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="100" stroke="var(--accent)" stroke-width="3"/><circle r="6" fill="var(--accent)"/></svg><p class="status"></p>';
+      '<svg role="img" viewBox="-8 -8 516 116" aria-label="Chassis speed over simulation time, with current sample marked"><polyline fill="none" stroke="currentColor" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="100" stroke="var(--accent)" stroke-width="3"/><circle r="6" fill="var(--accent)"/></svg><p class="status"></p>';
     panel.querySelector('polyline').setAttribute('points',d.trace.map((r,k)=>k*500/(d.trace.length-1)+','+(90-3.1*r[2])).join(' '));
     panel.querySelector('h3').textContent=title;
     panel.append(link(d.key));$('panels').append(panel);
   }
   show(80);
 }
-pairs.forEach(([label],i)=>button('tabs',label,()=>select(i)));
+const routes=['depth','braking','late-entry','ai','recovery'];
+function openComparison(){
+  const [topic,name]=location.hash.slice(1).split('/');
+  if(topic==='trials')select(Math.max(0,routes.indexOf(name)));
+}
+pairs.forEach(([label],i)=>button('tabs',label,()=>{
+  select(i);
+  history.replaceState(null,'','#trials/'+routes[i]);
+}));
 $('play17').onclick=()=>{
   if(raf){pause();return}
   if(bar.value===bar.max)show(0);
@@ -86,8 +98,8 @@ $('play17').onclick=()=>{
 bar.oninput=()=>{pause();show(+bar.value)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
-select(0);
-for(const a of document.querySelectorAll('[data-pair]'))a.addEventListener('click',()=>select(Number(a.dataset.pair)));
+openComparison();
+window.addEventListener('hashchange',openComparison);
 return pause;
 })();
 window.addEventListener("hashchange",stopReplay);

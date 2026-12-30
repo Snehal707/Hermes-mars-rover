@@ -58,3 +58,19 @@ nav a{padding-block:6px}
 .library video,.library .pair{max-width:780px;margin-bottom:10px}
 .library video{background:#101e24}
 .library select{margin-left:10px}
+
+/* Separate the recorded cases so travel and speed remain easy to compare. */
+#panels{gap:clamp(22px,3vw,40px);padding:8px 0;background:var(--panel)}
+.lane{border:1px solid var(--line);border-radius:8px;padding:clamp(14px,1.35vw,22px);min-width:0}
+.lane h3{margin:0;line-height:1.25}
+.lane svg{overflow:hidden;margin:16px 0}
+.lane .status{margin-bottom:5px}
+#sampleTime{color:var(--muted);font-size:15px;margin:10px 0;font-variant-numeric:tabular-nums}
+.decisionStory{margin-block:42px}
+.decisionPath{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:28px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.decisionPath li{border-top:2px solid var(--accent);padding-top:16px;display:flex;flex-direction:column}
+.decisionPath h3{margin:0 0 8px}
+.decisionPath a{margin-top:auto}
+@media(max-width:1150px){.decisionPath{grid-template-columns:1fr;gap:20px}.decisionPath p{margin-bottom:8px}}
+@media(max-width:1040px){#panels{gap:28px}.lane svg{max-height:none}}
+@media(max-width:540px){.lane{padding:12px}.lane .status{font-size:15px}.lane a{font-size:13px}#trials .sheet{padding:10px}.lane h3{font-size:18px}#panels{gap:22px}}
